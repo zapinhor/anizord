@@ -1,6 +1,7 @@
 import type { GameText } from '@/data/text'
 
 export const TRADES = {
+  waiting: { pt: 'Trocas em aberto: {count}', en: 'Open trades: {count}' },
   received: { pt: 'Recebidas', en: 'Received' },
   sent: { pt: 'Enviadas', en: 'Sent' },
   create: { pt: 'Nova troca', en: 'New trade' },

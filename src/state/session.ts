@@ -3,7 +3,7 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { hasSession, signIn, signInWithGoogle, signOut, signUp } from '@/net/auth'
 import { GameError, ONLINE } from '@/net/request'
-import { rpc } from '@/net/rpc'
+import { quietRpc, rpc } from '@/net/rpc'
 import type { FightReward, FightStart, GameState, SlotItems } from '@/net/types'
 import { guestFinishFight, guestSaveRobot, guestStartFight, guestState } from './guest'
 
@@ -33,7 +33,7 @@ function update(next: Partial<Session>): void {
   listeners.forEach((listener) => listener())
 }
 
-function subscribe(listener: () => void): () => void {
+export function subscribe(listener: () => void): () => void {
   listeners.add(listener)
   return () => listeners.delete(listener)
 }
@@ -42,6 +42,8 @@ function subscribe(listener: () => void): () => void {
 const STALE_MS = 60_000
 let shownAt = 0
 let fighting = false
+let loads = 0
+let shownLoad = 0
 
 function wake(): void {
   if (document.visibilityState !== 'visible' || session.phase !== 'conta' || fighting || Date.now() - shownAt < STALE_MS) return
@@ -73,8 +75,13 @@ function isGuestRemembered(): boolean {
 }
 
 /** Busca o estado no banco e mostra. Logado sem jogador ainda: pede o nome. */
-async function loadAccount(): Promise<void> {
-  const game = await rpc('get_state', {})
+async function loadAccount(quiet = false): Promise<void> {
+  loads += 1
+  const turn = loads
+  const game = await (quiet ? quietRpc : rpc)('get_state', {})
+  // Uma resposta pedida antes não pode apagar a de um pedido mais novo.
+  if (turn < shownLoad) return
+  shownLoad = turn
   if (game) show(game)
   else update({ phase: 'sem-nome', game: null, error: null })
 }
@@ -116,10 +123,15 @@ export async function startGame(name: string): Promise<void> {
   show(await rpc('start_game', { p_name: name }))
 }
 
-export async function refresh(): Promise<void> {
+export async function refresh(quiet = false): Promise<void> {
   if (session.phase === 'convidado') update({ game: guestState() })
-  else if (session.phase === 'conta') await loadAccount()
+  else if (session.phase === 'conta') await loadAccount(quiet)
 }
+
+export const isLoggedIn = () => session.phase === 'conta'
+
+/** Logado, jogando e fora de uma luta: pode receber novidades. */
+export const canUpdate = () => isLoggedIn() && !fighting
 
 /** Faz uma ação no banco e atualiza a tela. Se a sessão caiu, volta para o login. */
 export async function act<T>(action: () => Promise<T>, thenRefresh = true): Promise<T> {

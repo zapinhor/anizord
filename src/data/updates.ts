@@ -11,6 +11,14 @@ export interface Update {
 export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-29',
+    title: { pt: 'Trocas na hora', en: 'Live trades' },
+    notes: [
+      { pt: 'Proposta, contraproposta, resposta e cancelamento aparecem sozinhos em poucos segundos, sem recarregar a página.', en: 'Offers, counter-offers, answers and cancellations show up by themselves within seconds, with no page reload.' },
+      { pt: 'O menu mostra quantas trocas você tem em aberto, e o sino acompanha.', en: 'The menu shows how many open trades you have, and the bell keeps up.' },
+    ],
+  },
+  {
+    date: '2026-12-29',
     title: { pt: 'Postos com nível, roleta e comitê de verdade', en: 'Leveled outposts, the wheel and a real committee' },
     notes: [
       { pt: 'Um botão só no início recebe as moedas e as caixas de todos os ciclos guardados. As caixas vão para "Para abrir", na Loja.', en: 'A single button on the home page claims the coins and boxes of every stored cycle. Boxes go to "Ready to open" in the Shop.' },

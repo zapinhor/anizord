@@ -45,7 +45,7 @@ function FriendRow({ friend, open, onOpen }: { friend: Friend; open: boolean; on
 function Friends() {
   const { t } = useLang()
   const wanted = useSearchParams().get('com')
-  const { data, error: loadError, reload } = useRemote(loadFriends)
+  const { data, error: loadError, reload } = useRemote(loadFriends, true)
   const { run, busy, error } = useAction()
   const [name, setName] = useState('')
   const [note, setNote] = useState<string | null>(null)

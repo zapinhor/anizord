@@ -69,6 +69,17 @@ export interface PlayerInfo {
 
 export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string }>>
 
+/** Resumo leve do que pode mudar por causa dos outros. */
+export interface Pulse {
+  readonly notices: number
+  readonly lastNotice: number
+  /** Propostas abertas que chegaram e que foram mandadas. */
+  readonly received: number
+  readonly sent: number
+  readonly trades: string
+  readonly social: number
+}
+
 export interface GameState {
   /** Segundos, no relógio do servidor. */
   readonly now: number
@@ -313,6 +324,7 @@ export interface Committee {
 export interface Rpc {
   start_game: [{ p_name: string }, GameState]
   get_state: [Record<string, never>, GameState | null]
+  get_pulse: [Record<string, never>, Pulse]
   claim_cycle: [Record<string, never>, { readonly coins: number; readonly boxes: number }]
   buy_packs: [{ p_kind: PackRef['kind']; p_pack: PackRef['pack']; p_count: number }, null]
   open_packs: [{ p_packs: readonly PackRef[] }, { readonly packs: readonly OpenedPack[] }]

@@ -9,7 +9,7 @@ import { TRADES } from '@/i18n/market'
 import { RANKING } from '@/i18n/ranking'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
-import { rpc } from '@/net/rpc'
+import { quietRpc, rpc } from '@/net/rpc'
 import type { Item, Offer } from '@/net/types'
 import { incomeSum, nameOf } from '@/state/items'
 import { act } from '@/state/session'
@@ -145,7 +145,7 @@ function TradeScene({ offer: { give, get, other }, opening, onClose }: TradeScen
   )
 }
 
-const loadOffers = () => rpc('get_offers', {})
+const loadOffers = () => quietRpc('get_offers', {})
 
 function Trades({ items }: { items: readonly Item[] }) {
   const { t } = useLang()
@@ -154,7 +154,7 @@ function Trades({ items }: { items: readonly Item[] }) {
   const [counter, setCounter] = useState<Offer | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const [scene, setScene] = useState<{ offer: Offer; opening: Opening } | null>(null)
-  const { data, error: loadError, reload } = useRemote(loadOffers)
+  const { data, error: loadError, reload } = useRemote(loadOffers, true)
   const { run, busy, error } = useAction()
 
   const change = (action: () => Promise<unknown>, done?: () => void) =>
@@ -178,6 +178,10 @@ function Trades({ items }: { items: readonly Item[] }) {
       },
     )
   }
+  const counted = (label: string, mine: boolean) => {
+    const open = data?.filter((offer) => offer.mine === mine && offer.status === 'aberta').length ?? 0
+    return open > 0 ? `${label} (${open})` : label
+  }
   const offers = data?.filter(({ mine }) => mine === (view === 'enviadas')) ?? []
 
   return (
@@ -191,8 +195,8 @@ function Trades({ items }: { items: readonly Item[] }) {
           setNote(null)
         }}
         options={[
-          { id: 'recebidas', label: t(TRADES.received) },
-          { id: 'enviadas', label: t(TRADES.sent) },
+          { id: 'recebidas', label: counted(t(TRADES.received), false) },
+          { id: 'enviadas', label: counted(t(TRADES.sent), true) },
           { id: 'nova', label: t(TRADES.create) },
         ]}
       />

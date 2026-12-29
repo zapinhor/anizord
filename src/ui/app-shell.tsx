@@ -10,12 +10,14 @@ import { LanguageSwitch } from '@/i18n/language-switch'
 import { FUSION, SHOP as SHOP_TEXT } from '@/i18n/collection'
 import { POST } from '@/i18n/places'
 import { COMMITTEE } from '@/i18n/committee'
+import { TRADES } from '@/i18n/market'
 import { NOTICES } from '@/i18n/social'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { fusionCount } from '@/state/fusion'
 import { useLoading } from '@/state/loading'
 import { isFull } from '@/state/posts'
+import { useOpenTrades, usePulse } from '@/state/pulse'
 import { logout, useSession } from '@/state/session'
 import { stockTotal } from '@/state/stock'
 import { Badge, Dialog } from './bits'
@@ -60,13 +62,14 @@ function useWaiting() {
   const items = phase === 'conta' ? game?.items : undefined
   const fusions = useMemo(() => (items ? fusionCount(items) : 0), [items])
   const mine = phase === 'conta' ? game : null
-  return { fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0 }
+  const trades = useOpenTrades()
+  return { trades: mine ? trades : 0, fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0 }
 }
 
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const { fusions, packs, social, posts, votes } = useWaiting()
+  const { fusions, packs, social, posts, votes, trades } = useWaiting()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -87,6 +90,7 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
                 {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="ml-auto" />}
                 {entry.href === '/postos/' && <Badge count={posts} text={POST.waiting} className="ml-auto" />}
                 {entry.href === '/comite/' && <Badge count={votes} text={COMMITTEE.waiting} className="ml-auto" />}
+                {entry.href === '/trocas/' && <Badge count={trades} text={TRADES.waiting} className="ml-auto" />}
                 {entry.href === '/amigos/' && <Badge count={social} text={NOTICES.socialWaiting} className="ml-auto" />}
               </Link>
             </li>
@@ -139,8 +143,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const { fusions, packs, social, posts, votes } = useWaiting()
+  const { fusions, packs, social, posts, votes, trades } = useWaiting()
   const loading = useLoading()
+  usePulse()
   useClickSound()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -189,7 +194,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <NavIcon id="menu" />
           {t(UI.menu)}
-          <Badge count={fusions + social + posts + votes} text={NOTICES.menuWaiting} className="absolute top-1 left-1/2 ml-1.5" />
+          <Badge count={fusions + social + posts + votes + trades} text={NOTICES.menuWaiting} className="absolute top-1 left-1/2 ml-1.5" />
         </button>
       </nav>
       {open && (

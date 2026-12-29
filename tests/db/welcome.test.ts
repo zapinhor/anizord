@@ -1,10 +1,14 @@
 import { randomUUID } from 'node:crypto'
-import { expect, it } from 'vitest'
+import { beforeAll, expect, it } from 'vitest'
 import { RULES } from '@/data/economy'
 import { openDb } from './helpers'
 
+let game: Awaited<ReturnType<typeof openDb>>
+beforeAll(async () => {
+  game = await openDb()
+})
+
 it('o presente de boas-vindas vale só para o número certo de contas', async () => {
-  const game = await openDb()
   const coinsOf = async (name: string) => (await (await game.player(name)).state()).player.coins
   expect(await coinsOf('Antes')).toBe(RULES.startCoins)
 

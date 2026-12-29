@@ -2,11 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { GameText } from '@/data/text'
+import { subscribeNews } from '@/state/pulse'
 import { codeOf } from '@/state/session'
 import { errorText } from './use-action'
 
-/** Busca dados ao abrir a tela e quando `reload` é chamado. `load` precisa ser estável. */
-export function useRemote<T>(load: () => Promise<T>) {
+/** Busca dados ao abrir a tela e quando `reload` é chamado. `load` precisa ser estável. `live` busca de novo a cada novidade. */
+export function useRemote<T>(load: () => Promise<T>, live = false) {
   const [data, setData] = useState<T | null>(null)
   const [error, setError] = useState<GameText | null>(null)
   const latest = useRef(0)
@@ -29,5 +30,6 @@ export function useRemote<T>(load: () => Promise<T>) {
       latest.current += 1
     }
   }, [reload])
+  useEffect(() => (live ? subscribeNews(() => void reload()) : undefined), [live, reload])
   return { data, error, reload }
 }

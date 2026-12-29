@@ -6,6 +6,9 @@ import type { Rpc } from './types'
 /** Chama uma função do banco. Ele confere tudo de novo: aqui só vai o pedido. */
 export const rpc = <T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> => tracked(call(name, args))
 
+/** Pedido que se repete sozinho: não mostra a barra de carregamento. */
+export const quietRpc = <T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> => call(name, args)
+
 async function call<T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> {
   if (!DATA_URL) throw new GameError('contas-desligadas')
   for (let attempt = 0; ; attempt += 1) {

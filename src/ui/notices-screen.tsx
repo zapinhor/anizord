@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { NOTICES } from '@/i18n/social'
 import { useLang } from '@/i18n/use-lang'
-import { rpc } from '@/net/rpc'
+import { quietRpc, rpc } from '@/net/rpc'
 import { timeAgo } from '@/state/news'
 import { noticeLine, type NoticeTopic } from '@/state/notices'
 import { act } from '@/state/session'
@@ -16,7 +16,7 @@ import { Tabs } from './tabs'
 import { useServerNow } from './time'
 import { useRemote } from './use-remote'
 
-const loadNotices = () => rpc('get_notices', {})
+const loadNotices = () => quietRpc('get_notices', {})
 const TOPICS = ['all', 'leiloes', 'trocas', 'amigos', 'medalhas', 'comite'] as const
 
 function Notices() {
@@ -24,7 +24,7 @@ function Notices() {
   const now = useServerNow()
   const [topic, setTopic] = useState<NoticeTopic | 'all'>('all')
   const [fresh, setFresh] = useState(false)
-  const { data, error } = useRemote(loadNotices)
+  const { data, error } = useRemote(loadNotices, true)
   // A lista aberta continua marcando os novos; no banco eles já viram lidos.
   const until = data?.find(({ read }) => !read)?.id
   useEffect(() => {
