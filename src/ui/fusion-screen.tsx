@@ -108,11 +108,11 @@ function Fusion({ game }: { game: GameState }) {
       setResult({ title: t(FUSION.result), used: chosen, opening: openingOf(made.items, items) })
     })
   }
-  const fuseAll = (skip: readonly string[]) => {
+  const fuseAll = (skip: readonly string[], mix: boolean) => {
     setAsking(false)
     void run(async () => {
-      const pair = plans.find(({ key }) => !skip.includes(key))?.used.slice(0, 2) ?? []
-      const made = await act(() => rpc('fuse_all', { p_skip: skip }))
+      const pair = planOf(items, mix).find(({ key }) => !skip.includes(key))?.used.slice(0, 2) ?? []
+      const made = await act(() => rpc('fuse_all', { p_skip: skip, p_mix: mix }))
       const best = stacksOf(made.items).flatMap((stack) => stack.items)
       setPicked([])
       setResult({
@@ -157,7 +157,7 @@ function Fusion({ game }: { game: GameState }) {
           </Button>
         )}
       </section>
-      {asking && <FuseAllDialog plans={plans} onConfirm={fuseAll} onClose={() => setAsking(false)} />}
+      {asking && <FuseAllDialog items={items} onConfirm={fuseAll} onClose={() => setAsking(false)} />}
       {rolling && (
         <Dialog title={t(FUSION.rollTitle)} onClose={() => setRolling(false)}>
           <p className="max-w-xl text-lg">{t(FUSION.rollText, { count: chance, rest: 100 - chance })}</p>

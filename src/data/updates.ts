@@ -11,10 +11,11 @@ export interface Update {
 export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-29',
-    title: { pt: 'Trocas na hora', en: 'Live trades' },
+    title: { pt: 'Trocas na hora e brilhantes no Fundir todas', en: 'Live trades and foils in Fuse all' },
     notes: [
       { pt: 'Proposta, contraproposta, resposta e cancelamento aparecem sozinhos em poucos segundos, sem recarregar a página.', en: 'Offers, counter-offers, answers and cancellations show up by themselves within seconds, with no page reload.' },
       { pt: 'O menu mostra quantas trocas você tem em aberto, e o sino acompanha.', en: 'The menu shows how many open trades you have, and the bell keeps up.' },
+      { pt: '"Fundir todas" também junta brilhante com comum quando sobra uma de cada. Antes de arriscar o brilho, aparece um aviso.', en: '"Fuse all" also pairs a foil with a regular card when one of each is left. You are warned before risking any foil.' },
     ],
   },
   {

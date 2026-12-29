@@ -1,5 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { EDITION_IDS, EDITIONS } from '@/data/editions'
+import { SET_IDS } from '@/data/sets'
+import { SLOT_IDS } from '@/data/slots'
 import { fusionCount, planOf } from '@/state/fusion'
 import { incomeOf } from '@/state/items'
 import { openDb, robotSlots, type ItemRow, type Player } from './helpers'
@@ -99,8 +101,8 @@ describe('fundir todas', () => {
     await iris.give('piloto', '85')
     await iris.call('set_lock', { p_item: locked, p_locked: true })
     const before = await iris.state()
-    const expected = fusionCount(before.items)
-    const plans = planOf(before.items)
+    const plans = planOf(before.items, false)
+    const expected = plans.reduce((sum, { fusions }) => sum + fusions, 0)
     const { count, items } = await iris.call<{ count: number; items: ItemRow[] }>('fuse_all', {})
     expect(count).toBe(expected)
     expect(items.filter(({ ref }) => ref === 'farol:cabeca').map(({ level }) => level)).toEqual([4])
@@ -118,6 +120,17 @@ describe('fundir todas', () => {
     expect(after.items.some(({ id }) => id === locked)).toBe(true)
     for (const slot of Object.values(after.robot.slots)) expect(after.items.some(({ id }) => id === slot.pilot) && after.items.some(({ id }) => id === slot.part)).toBe(true)
     await expect(iris.call('fuse_all', {})).rejects.toThrow('nada-a-fundir')
+  })
+
+  it('com p_mix, junta as sobras: mesmo total da tela, e o brilho vai a sorteio', async () => {
+    const lia = await game.player('EdiLia')
+    for (let copy = 0; copy < 60; copy += 1) await lia.give('peca', `${SET_IDS[copy % 8]}:${SLOT_IDS[copy % 5]}`, 3, false, copy < 40)
+    const before = await lia.state()
+    const { count, items } = await lia.call<{ count: number; items: ItemRow[] }>('fuse_all', { p_mix: true })
+    expect(count).toBe(fusionCount(before.items))
+    expect(count).toBeGreaterThan(planOf(before.items, false).reduce((sum, { fusions }) => sum + fusions, 0))
+    expect(items.some(({ special }) => special)).toBe(true)
+    expect(fusionCount((await lia.state()).items)).toBe(0)
   })
 
   it('junta brilhante só com brilhante e deixa de fora o que o jogador pediu', async () => {

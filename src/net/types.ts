@@ -330,7 +330,7 @@ export interface Rpc {
   open_packs: [{ p_packs: readonly PackRef[] }, { readonly packs: readonly OpenedPack[] }]
   fuse: [{ p_items: readonly string[] }, Drawn]
   /** p_skip: cartas que ficam de fora, como "piloto:17". */
-  fuse_all: [{ p_skip: readonly string[] }, Drawn & { readonly count: number }]
+  fuse_all: [{ p_skip: readonly string[]; p_mix: boolean }, Drawn & { readonly count: number }]
   spin_wheel: [Record<string, never>, Drawn & { readonly prize: string }]
   set_lock: [{ p_item: string; p_locked: boolean }, null]
   set_wish: [{ p_kind: CardKind; p_ref: string; p_on: boolean }, null]

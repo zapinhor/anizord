@@ -70,15 +70,27 @@ describe('mesa de fusão', () => {
 describe('quantas fusões dá para fazer', () => {
   it('conta a cascata e ignora travadas, em uso, especiais e coringas', () => {
     expect(fusionCount(Array.from({ length: 9 }, () => card('17')))).toBe(4 + 2 + 1)
-    expect(fusionCount([card('17'), card('17', 1, { special: true })])).toBe(0)
+    expect(fusionCount([card('17'), card('17', 1, { special: true })])).toBe(1)
     expect(fusionCount([card('17', 1, { special: true }), card('17', 1, { special: true })])).toBe(1)
     expect(fusionCount([card('17'), card('17', 1, { locked: true }), card('40'), card('40', 1, { busy: 'robo' })])).toBe(0)
     expect(fusionCount([card('17', 5), card('17', 5), joker(), joker(), card('27', 3, { edition: 'aurora' }), card('27', 3, { edition: 'aurora' })])).toBe(0)
   })
 
+  it('sem misturar, a sobra brilhante fica; misturando, vira um par de sorteio', () => {
+    const three = [card('17', 2, { special: true }), card('17', 2), card('17', 2)]
+    expect(planOf(three, false)[0]).toMatchObject({ fusions: 1, risky: 0 })
+    const pair = [card('17', 2, { special: true }), card('17', 2)]
+    expect(planOf(pair, false)).toEqual([])
+    expect(planOf(pair)[0]).toMatchObject({ fusions: 1, risky: 1, made: [{ level: 3, special: true }] })
+    // Duas de cada: cada lado forma o seu par, e só o de cima é sorteio.
+    const four = [card('17', 1, { special: true }), card('17', 1, { special: true }), card('17'), card('17')]
+    expect(planOf(four)[0]).toMatchObject({ fusions: 3, risky: 1 })
+    expect(planOf(four, false)[0]).toMatchObject({ fusions: 2, risky: 0 })
+  })
+
   it('mostra só as cartas que somem e o que nasce delas', () => {
     const foils = [card('17', 1, { special: true }), card('17', 1, { special: true })]
-    const [plan, ...rest] = planOf([card('17'), card('17'), card('17'), card('17'), ...foils, card('17', 2), card('40')])
+    const [plan, ...rest] = planOf([card('17'), card('17'), card('17'), card('17'), ...foils, card('17', 2), card('40')], false)
     expect(rest).toEqual([])
     // As 4 comuns viram 2 de nível 2, que com a que já existia dão uma de nível 3 e sobra uma. As brilhantes só se juntam entre si.
     expect(plan?.used).toHaveLength(7)

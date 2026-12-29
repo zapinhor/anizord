@@ -29,16 +29,18 @@ export interface FusionPlan {
   readonly key: string
   /** Cartas da coleção que somem. */
   readonly used: readonly Item[]
-  /** O que sobra no lugar delas, já no nível final. */
+  /** O que sobra no lugar delas, já no nível final. Com sorteio de brilho, é o resultado mais provável. */
   readonly made: readonly Item[]
   readonly fusions: number
+  /** Quantas dessas fusões juntam uma brilhante com uma comum e podem perder o brilho. */
+  readonly risky: number
 }
 
 /**
  * O que o "Fundir todas" faz com cada carta, contando os pares que nascem das próprias fusões. Mesma conta de fuse_all:
- * brilhante só com brilhante e comum só com comum, para nenhum brilho ir a sorteio sem a pessoa pedir.
+ * primeiro brilhante com brilhante e comum com comum. Com `mix`, a sobra de cada lado forma um último par, que é sorteio.
  */
-export function planOf(items: readonly Item[]): FusionPlan[] {
+export function planOf(items: readonly Item[], mix = true): FusionPlan[] {
   const cards = new Map<string, Item[]>()
   for (const item of items) {
     if (item.kind === 'coringa' || !canFuse(item) || !knownOf(item)) continue
@@ -48,30 +50,35 @@ export function planOf(items: readonly Item[]): FusionPlan[] {
     else cards.set(key, [item])
   }
   return [...cards].flatMap(([key, same]) => {
+    const own = new Set(same)
     const used: Item[] = []
     const made: Item[] = []
-    let fusions = 0
-    for (const foil of [true, false]) {
-      const line = same.filter(({ special }) => Boolean(special) === foil)
-      let risen: Item[] = []
-      for (let level = 1; level < MAX_LEVEL; level += 1) {
-        const own = line.filter((item) => item.level === level)
-        const pool = [...own, ...risen]
-        const pairs = Math.floor(pool.length / 2)
-        const gone = pool.slice(0, pairs * 2)
-        used.push(...gone.filter((item) => own.includes(item)))
-        made.push(...risen.filter((item) => !gone.includes(item)))
-        risen = gone.slice(0, pairs).map((item, index) => ({
-          ...item,
-          id: `${key}:${String(foil)}:${level + 1}:${index}`,
-          level: level + 1,
-          bound: item.bound || (gone[index + pairs]?.bound ?? false),
-        }))
-        fusions += pairs
+    let [fusions, risky] = [0, 0]
+    let risen: Item[] = []
+    for (let level = 1; level < MAX_LEVEL; level += 1) {
+      const pool = [...same.filter((item) => item.level === level), ...risen]
+      const born: Item[] = []
+      const alone: Item[] = []
+      const join = (first: Item, second: Item) => {
+        used.push(...[first, second].filter((item) => own.has(item)))
+        born.push({ ...first, id: `${key}:${level + 1}:${born.length}`, level: level + 1, bound: first.bound || second.bound })
+        fusions += 1
       }
-      made.push(...risen)
+      for (const foil of [true, false]) {
+        const line = pool.filter(({ special }) => Boolean(special) === foil)
+        const pairs = Math.floor(line.length / 2)
+        line.slice(0, pairs).forEach((item, index) => join(item, line[index + pairs] ?? item))
+        alone.push(...line.slice(pairs * 2))
+      }
+      const [foil, plain] = alone
+      if (mix && foil && plain) {
+        join(foil, plain)
+        risky += 1
+      } else made.push(...alone.filter((item) => !own.has(item)))
+      risen = born
     }
-    return fusions > 0 ? [{ key, used, made, fusions }] : []
+    made.push(...risen)
+    return fusions > 0 ? [{ key, used, made, fusions, risky }] : []
   })
 }
 
