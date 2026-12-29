@@ -41,7 +41,7 @@ export const coins: Sound = (kit) => {
   ;[A5, D6, F6].forEach((freq, index) => kit.tone({ at: 0.2 + index * 0.07, freq, length: 0.32, gain: 0.07 }))
 }
 
-/** Pacote caindo na mesa. */
+/** Caixa caindo na mesa. */
 export const drop: Sound = (kit) => {
   kit.hiss({ length: 0.3, gain: 0.07, filter: 'bandpass', freq: 2400, to: 500, attack: 0.14 })
   thump(kit, 0.27, 0.28)
@@ -59,11 +59,19 @@ const hit = (kit: Kit) => {
   ;[D5 / 2, A5 / 2, D5, E6 / 2].forEach((freq, index) => kit.tone({ at: 0.03 + index * 0.02, freq, length: 0.85, gain: 0.07 }))
 }
 
-/** Papel laminado rasgando. */
-export const tear: Sound = (kit) => {
+/** Galáxia nascendo de um ponto: sopro que abre e notas de vidro. */
+export const warp: Sound = (kit) => {
+  kit.hiss({ length: 0.55, gain: 0.08, filter: 'bandpass', freq: 300, to: 3600, q: 1.6, attack: 0.3 })
+  kit.tone({ freq: 90, to: 330, length: 0.5, gain: 0.12, type: 'sine', attack: 0.2 })
+  ;[A5, E6, A6].forEach((freq, index) => kit.tone({ at: 0.32 + index * 0.06, freq, length: 0.4, gain: 0.035, type: 'sine' }))
+}
+
+/** Big bang: o baque, um trovão que desce e estrelas para todo lado. */
+export const bang: Sound = (kit) => {
   hit(kit)
-  for (let index = 0; index < 7; index += 1) kit.hiss({ at: index * 0.026, length: 0.05, gain: 0.13, filter: 'bandpass', freq: 1500 + index * 620, q: 1.4 })
-  sparkle(kit, 8, 0.12, 0.5)
+  kit.tone({ freq: 70, to: 28, length: 1.1, gain: 0.4, type: 'sine', attack: 0.004 })
+  kit.hiss({ length: 0.9, gain: 0.16, filter: 'lowpass', freq: 2600, to: 120 })
+  sparkle(kit, 14, 0.1, 0.8)
 }
 
 /** Tampa de caixa voando. */

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { play } from '@/audio/engine'
-import { charge, clang, deal, drop, FLIP, hands, merge, orbit, swap, tear } from '@/audio/sounds'
+import { bang, charge, clang, deal, drop, FLIP, hands, merge, orbit, swap, warp } from '@/audio/sounds'
 import { RARITY_IDS, type RarityId } from '@/data/rarities'
 import { useReducedMotion } from '@/state/preferences'
 import { beatsOf, LENGTH, type Beat, type OpeningKind } from './opening-timeline'
@@ -10,8 +10,10 @@ import { useParticles } from './use-particles'
 
 const CREAM = '#FFF0D2'
 const GATHER_EVERY = 70
-const HIT = { pacote: tear, caixa: clang, fusao: merge, troca: swap } as const
-const ENTER = { pacote: drop, caixa: drop, fusao: deal(2), troca: hands } as const
+/** Mais do que isto de baralho sendo dado vira barulho. */
+const DEAL_SOUNDS = 10
+const HIT = { universo: bang, caixa: clang, fusao: merge, troca: swap } as const
+const ENTER = { universo: warp, caixa: drop, fusao: deal(2), troca: hands } as const
 
 export interface OpeningCard {
   readonly rarity: RarityId
@@ -29,20 +31,33 @@ const centerOf = (element: Element | null | undefined) => {
   return box ? { x: box.left + box.width / 2, y: box.top + box.height / 2 } : { x: window.innerWidth / 2, y: window.innerHeight * 0.42 }
 }
 
+interface Point {
+  readonly x: number
+  readonly y: number
+}
+
+/** Centro de cada pacote na tela ou, sem pacote, do que estiver no palco. */
+function sourcesOf(source: HTMLElement | null): Point[] {
+  const packs = [...(source?.querySelectorAll('[data-pack]') ?? [])]
+  return packs.length > 0 ? packs.map(centerOf) : [centerOf(source)]
+}
+
 /** Conduz a cena: a cada momento toca o som, solta as partículas e diz à tela o que mostrar. */
-export function useOpening(kind: OpeningKind, color: string, cards: readonly OpeningCard[], stage: RefObject<HTMLElement | null>, source: RefObject<HTMLElement | null>) {
+export function useOpening(kind: OpeningKind, color: string, cards: readonly OpeningCard[], packs: number, stage: RefObject<HTMLElement | null>, source: RefObject<HTMLElement | null>) {
   const calm = useReducedMotion()
   const front = useParticles()
   const back = useParticles()
   const [scene, setScene] = useState<Scene>(() => (calm ? { phase: 'fim', flipped: cards.length } : { phase: 'cair', flipped: 0 }))
   const stop = useRef<() => void>(() => undefined)
+  /** De onde cada pacote estourou, para as cartas saltarem de lá. */
+  const origins = useRef<readonly Point[]>([])
   const [ahead, behind] = [front.particles, back.particles]
   /** Os dados da abertura não mudam depois que a cena começa. */
-  const script = useRef({ kind, color, cards })
+  const script = useRef({ kind, color, cards, packs })
 
   useEffect(() => {
     if (calm) return
-    const { kind: from, color: main, cards: drawn } = script.current
+    const { kind: from, color: main, cards: drawn, packs: count } = script.current
     const best = RARITY_IDS.find((id) => drawn.some(({ rarity }) => rarity === id)) ?? 'comum'
     const omen = best === 'lendario' || best === 'epico' ? (drawn.find(({ rarity }) => rarity === best)?.color ?? main) : null
     const timers: number[] = []
@@ -62,23 +77,27 @@ export function useOpening(kind: OpeningKind, color: string, cards: readonly Ope
       let lit = false
       gathering = window.setInterval(() => {
         const share = Math.min(1, (performance.now() - began) / length)
-        const { x, y } = centerOf(source.current)
+        const spots = sourcesOf(source.current)
         // Perto do fim, a cor da melhor carta entrega que vem coisa boa.
         const colors = omen && share > 0.55 ? [omen, omen, CREAM] : [main, CREAM]
-        ahead.gather(x, y, colors, 3 + Math.round(share * 8), 190 + share * 120)
+        for (const { x, y } of spots) ahead.gather(x, y, colors, Math.ceil((3 + share * 8) / spots.length), (190 + share * 120) / Math.sqrt(spots.length))
         if (lit || share < 0.5) return
         lit = true
-        behind.shine(x, y, omen ?? main, 330, (length * 0.5) / 1000)
+        for (const { x, y } of spots) behind.shine(x, y, omen ?? main, 330 / Math.sqrt(spots.length), (length * 0.5) / 1000)
       }, GATHER_EVERY)
     }
 
     const breakOpen = () => {
-      const { x, y } = centerOf(source.current)
+      const spots = sourcesOf(source.current)
+      const less = Math.sqrt(spots.length)
+      origins.current = spots
       play(HIT[from])
-      behind.ring(x, y, CREAM, 420)
-      behind.ring(x, y, omen ?? main, 250, 0.4)
-      behind.shine(x, y, omen ?? main, 520, 0.7)
-      ahead.burst(x, y, [main, omen ?? main, CREAM, '#53FFDF'], 54, 980)
+      for (const { x, y } of spots) {
+        behind.ring(x, y, CREAM, 420 / less)
+        behind.ring(x, y, omen ?? main, 250 / less, 0.4)
+        behind.shine(x, y, omen ?? main, 520 / less, 0.7)
+        ahead.burst(x, y, [main, omen ?? main, CREAM, '#53FFDF'], Math.round(54 / less), 980)
+      }
       shake(13)
     }
 
@@ -107,12 +126,12 @@ export function useOpening(kind: OpeningKind, color: string, cards: readonly Ope
         window.clearInterval(gathering)
         hush()
       } else if (beat.kind === 'romper') breakOpen()
-      else if (beat.kind === 'sair') play(deal(drawn.length))
+      else if (beat.kind === 'sair') play(deal(Math.min(DEAL_SOUNDS, drawn.length)))
       else if (beat.kind === 'virar') flip(beat.index)
       setScene((now) => ({ phase: beat.kind, flipped: beat.kind === 'virar' ? beat.index + 1 : beat.kind === 'fim' ? drawn.length : now.flipped }))
     }
 
-    for (const beat of beatsOf(from, drawn.map(({ rarity }) => rarity))) timers.push(window.setTimeout(() => enter(beat), beat.at))
+    for (const beat of beatsOf(from, drawn.map(({ rarity }) => rarity), count)) timers.push(window.setTimeout(() => enter(beat), beat.at))
     const halt = () => {
       timers.forEach((timer) => window.clearTimeout(timer))
       window.clearInterval(gathering)
@@ -129,5 +148,5 @@ export function useOpening(kind: OpeningKind, color: string, cards: readonly Ope
   }, [ahead, behind, calm, source, stage])
 
   const skip = useCallback(() => stop.current(), [])
-  return { ...scene, skip, front: front.canvas, back: back.canvas }
+  return { ...scene, skip, origins, front: front.canvas, back: back.canvas }
 }

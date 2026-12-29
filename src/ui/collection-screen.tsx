@@ -85,7 +85,7 @@ function Collection({ game }: { game: GameState }) {
           { id: 'pilotos', label: t(COLLECTION.pilots) },
           { id: 'pecas', label: t(COLLECTION.parts) },
           { id: 'sets', label: t(COLLECTION.sets) },
-          { id: 'universos', label: t(COLLECTION.universes) },
+          { id: 'universos', label: t(COLLECTION.animes) },
         ]}
       />
       {view === 'sets' ? (

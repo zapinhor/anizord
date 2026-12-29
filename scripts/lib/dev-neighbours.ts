@@ -8,7 +8,7 @@ import type { LocalDb } from './local-db'
 
 /** Jogadores fictícios do servidor local, para testar trocas, leilões e ranking. */
 const NAMES = ['Bolacha', 'TioParafuso', 'DonaFaisca'] as const
-const COINS = 20_000
+const COINS = 60_000
 
 export interface Neighbour {
   readonly id: string
@@ -55,6 +55,8 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
 /** Quem chega ganha moedas, itens repetidos, uma brilhante, coringas de todo tipo, cartas de cada nível, especiais prontas e uma proposta de troca. */
 export async function greet(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
   await db.pg.query('update game.player set coins = $2, pending = 53 where id = $1', [player, COINS])
+  // Já com o que abrir: dois universos e uma caixa.
+  await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2), ($1, 'piloto', 'magia', 1), ($1, 'peca', 'geral', 2)`, [player])
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'farol:cabeca', 1)

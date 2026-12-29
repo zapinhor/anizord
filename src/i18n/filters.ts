@@ -1,7 +1,7 @@
 import type { GameText } from '@/data/text'
 
 export const FILTERS = {
-  search: { pt: 'Buscar por carta, universo ou set', en: 'Search by card, universe or set' },
+  search: { pt: 'Buscar por carta, anime ou set', en: 'Search by card, anime or set' },
   sort: { pt: 'Ordenar por', en: 'Sort by' },
   nivel: { pt: 'Nível', en: 'Level' },
   renda: { pt: 'Renda', en: 'Income' },
@@ -14,7 +14,7 @@ export const FILTERS = {
   open: { pt: 'Filtros', en: 'Filters' },
   clear: { pt: 'Limpar filtros', en: 'Clear filters' },
   kind: { pt: 'Cartas', en: 'Cards' },
-  group: { pt: 'Universo ou set', en: 'Universe or set' },
+  group: { pt: 'Anime ou set', en: 'Anime or set' },
   type: { pt: 'Tipo', en: 'Type' },
   rarity: { pt: 'Raridade', en: 'Rarity' },
   finish: { pt: 'Acabamento', en: 'Finish' },

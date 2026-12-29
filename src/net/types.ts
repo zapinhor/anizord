@@ -1,5 +1,5 @@
 import type { EditionId } from '@/data/editions'
-import type { PartPack, PilotPack } from '@/data/packs'
+import type { PackRef } from '@/data/packs'
 import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
 
@@ -66,12 +66,18 @@ export interface GameState {
   readonly nextCycleAt: number
   readonly player: PlayerInfo
   readonly items: readonly Item[]
+  readonly packs: readonly Stock[]
   readonly robot: { readonly name: string; readonly slots: Partial<SlotItems> }
   readonly campaign: readonly number[]
   readonly offersWaiting: number
   readonly wishes: readonly CardRef[]
   readonly gigs: readonly Gig[]
 }
+
+/** Universo ou caixa comprado e ainda fechado. */
+export type Stock = PackRef & { readonly count: number }
+
+export type OpenedPack = PackRef & Drawn
 
 export interface Drawn {
   readonly items: readonly Item[]
@@ -161,8 +167,8 @@ export interface Rpc {
   start_game: [{ p_name: string }, GameState]
   get_state: [Record<string, never>, GameState | null]
   claim_cycle: [Record<string, never>, { coins: number }]
-  open_pilot_pack: [{ p_pack: PilotPack['id'] }, Drawn]
-  open_part_pack: [{ p_pack: PartPack['id'] }, Drawn]
+  buy_packs: [{ p_kind: PackRef['kind']; p_pack: PackRef['pack']; p_count: number }, null]
+  open_packs: [{ p_packs: readonly PackRef[] }, { readonly packs: readonly OpenedPack[] }]
   fuse: [{ p_items: readonly string[] }, Drawn]
   fuse_all: [Record<string, never>, Drawn & { readonly count: number }]
   open_cycle_box: [Record<string, never>, Drawn]

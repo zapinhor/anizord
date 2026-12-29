@@ -142,6 +142,7 @@ export function guestState(): GameState {
     robot: { name: save.name, slots: save.slots },
     campaign: save.campaign,
     offersWaiting: 0,
+    packs: [],
     wishes: [],
     gigs: [],
   }

@@ -19,6 +19,7 @@ export interface State {
   now: number
   player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number }
   items: ItemRow[]
+  packs: { kind: 'piloto' | 'peca'; pack: string; count: number }[]
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
   campaign: number[]
   offersWaiting: number
@@ -45,6 +46,12 @@ export async function openDb() {
       id,
       call: <T = unknown>(fn: string, args?: Record<string, unknown>) => db.rpc(id, fn, args) as Promise<T>,
       state: () => db.rpc(id, 'get_state') as Promise<State>,
+      /** Compra um pacote e abre em seguida. */
+      openPack: async (kind: 'piloto' | 'peca', pack: string) => {
+        await db.rpc(id, 'buy_packs', { p_kind: kind, p_pack: pack, p_count: 1 })
+        const { packs } = (await db.rpc(id, 'open_packs', { p_packs: [{ kind, pack }] })) as { packs: { items: ItemRow[] }[] }
+        return packs[0]?.items ?? []
+      },
       give: async (kind: ItemRow['kind'], ref: string, level = 1, bound = false, special = false, edition: ItemRow['edition'] = null) => {
         const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, $5, $6, $7) as id', [id, kind, ref, level, bound, special, edition])
         const row = rows[0]

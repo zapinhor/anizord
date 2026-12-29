@@ -17,7 +17,7 @@ const syncOf = (pilots: number) => percentOf(SYNC.tiers.find((tier) => tier.pilo
 const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>>> = {
   ciclo: { hours: RULES.cycleSeconds / 3600, cycles: RULES.maxCycles },
   caixa: { cards: RULES.cardsPerPack },
-  loja: { cards: RULES.cardsPerPack },
+  loja: { cards: RULES.cardsPerPack, open: RULES.packsPerOpening },
   poder: { power: percentOf(MATCH_BONUS.power), slot: percentOf(MATCH_BONUS.slot) },
   sincronia: { two: syncOf(2), three: syncOf(3), five: syncOf(5) },
   par: { max: MAX_LEVEL },

@@ -220,7 +220,7 @@ function Gigs({ game }: { game: GameState }) {
           }}
         />
       )}
-      {opening && <OpeningScene title={t(GIGS.ready)} wrapped={{ look: cycleBoxLook(NAV.gigs) }} opening={opening} onClose={() => setOpening(null)} />}
+      {opening && <OpeningScene title={t(GIGS.ready)} wrapped={{ packs: [{ look: cycleBoxLook(NAV.gigs), items: opening.items }] }} opening={opening} onClose={() => setOpening(null)} />}
     </div>
   )
 }

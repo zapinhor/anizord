@@ -87,7 +87,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
             {known.kind === 'piloto' ? (
               <>
                 <Fact label={t(COLLECTION.rarity)}>{t(RARITIES[known.pilot.rarity].label)}</Fact>
-                <Fact label={t(COLLECTION.universe)}>{known.pilot.animeName}</Fact>
+                <Fact label={t(COLLECTION.anime)}>{known.pilot.animeName}</Fact>
                 <Fact label={t(COLLECTION.power)}>
                   {t(CLASSES[known.pilot.classId].label)}: {t(CLASSES[known.pilot.classId].description).toLowerCase()}
                 </Fact>

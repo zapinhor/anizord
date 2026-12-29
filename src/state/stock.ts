@@ -1,0 +1,37 @@
+import { RULES } from '@/data/economy'
+import { PART_PACKS, PILOT_PACKS, type PackRef } from '@/data/packs'
+import type { Stock } from '@/net/types'
+
+export const packKey = ({ kind, pack }: PackRef) => `${kind}:${pack}`
+
+/** A ordem da loja: universos primeiro, depois as caixas. */
+const ORDER: readonly string[] = [...PILOT_PACKS.map(({ id }) => `piloto:${id}`), ...PART_PACKS.map(({ id }) => `peca:${id}`)]
+
+/** O que está guardado, na ordem da loja. Ignora o que esta versão do site não conhece. */
+export const sortStock = (packs: readonly Stock[]): Stock[] =>
+  packs.filter((stock) => ORDER.includes(packKey(stock))).sort((a, b) => ORDER.indexOf(packKey(a)) - ORDER.indexOf(packKey(b)))
+
+export const stockTotal = (packs: readonly Stock[]) => packs.reduce((sum, { count }) => sum + count, 0)
+
+export const stockOf = (packs: readonly Stock[], ref: PackRef) => packs.find((stock) => packKey(stock) === packKey(ref))?.count ?? 0
+
+/** Quantos daquele ainda dá para pôr na fila. */
+export const leftOf = (packs: readonly Stock[], queue: readonly PackRef[], ref: PackRef) =>
+  stockOf(packs, ref) - queue.filter((picked) => packKey(picked) === packKey(ref)).length
+
+/** Fila pronta para quem não escolheu nada: um de cada vez, misturando o que houver, até o limite. */
+export function autoQueue(packs: readonly Stock[], limit: number = RULES.packsPerOpening): PackRef[] {
+  const queue: PackRef[] = []
+  const sorted = sortStock(packs)
+  while (queue.length < limit) {
+    const round = sorted.filter((stock) => leftOf(packs, queue, stock) > 0).slice(0, limit - queue.length)
+    if (round.length === 0) break
+    for (const { kind, pack } of round) queue.push({ kind, pack } as PackRef)
+  }
+  return queue.sort((a, b) => ORDER.indexOf(packKey(a)) - ORDER.indexOf(packKey(b)))
+}
+
+/** Fila sem o que já não existe mais: o jogador pode ter aberto em outra aba. */
+export function trimQueue(packs: readonly Stock[], queue: readonly PackRef[]): PackRef[] {
+  return queue.filter((ref, index) => leftOf(packs, queue.slice(0, index), ref) > 0)
+}

@@ -11,6 +11,8 @@ insert into game.rule (key, value) values
   ('partPackPrice', 400),
   ('statPackPrice', 520),
   ('cardsPerPack', 5),
+  ('maxPacksPerBuy', 999),
+  ('packsPerOpening', 5),
   ('pilotsPerCycleBox', 3),
   ('specialIncome', 2),
   ('winCoins', 18),

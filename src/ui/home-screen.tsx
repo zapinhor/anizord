@@ -78,7 +78,7 @@ function BoxPanel({ game }: { game: GameState }) {
         {boxes > 0 ? t(BOX.open, { count: boxes }) : t(BOX.empty)}
       </Button>
       {opening && (
-        <OpeningScene key={opening.items[0]?.id} title={t(BOX.title)} wrapped={{ look: cycleBoxLook(BOX.title) }} opening={opening} onClose={() => setOpening(null)}>
+        <OpeningScene key={opening.items[0]?.id} title={t(BOX.title)} wrapped={{ packs: [{ look: cycleBoxLook(BOX.title), items: opening.items }] }} opening={opening} onClose={() => setOpening(null)}>
           <ErrorNote error={error} />
           {boxes > 0 && (
             <Button tone="gold" disabled={busy} onClick={open}>

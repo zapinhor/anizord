@@ -1,4 +1,64 @@
-/* Cena de abertura: pacotes, caixas, fusão e troca. Os tempos vêm de src/ui/opening-timeline.ts, em --length. */
+/* Cena de abertura: universos, caixas, fusão e troca. Os tempos vêm de src/ui/opening-timeline.ts, em --length. */
+
+@keyframes galaxy-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes leap-bob {
+  50% {
+    translate: 0 -4%;
+  }
+}
+@utility galaxy-spin {
+  animation: galaxy-spin 60s linear infinite;
+}
+@utility leap-bob {
+  animation: leap-bob 3.2s ease-in-out infinite;
+}
+
+/* Universo se abrindo: nasce de um ponto, gira cada vez mais, encolhe e explode. */
+@keyframes galaxy-in {
+  from {
+    transform: scale(0) rotate(-220deg);
+  }
+  70% {
+    transform: scale(1.16) rotate(14deg);
+  }
+}
+@keyframes galaxy-charge {
+  60% {
+    transform: rotate(200deg) scale(1.1);
+    filter: brightness(1.15);
+  }
+  85% {
+    transform: rotate(560deg) scale(1.2);
+    filter: brightness(1.5);
+  }
+  to {
+    transform: rotate(900deg) scale(0.3);
+    filter: brightness(2.2);
+  }
+}
+@keyframes galaxy-bang {
+  from {
+    transform: scale(0.3);
+    filter: brightness(2.2);
+  }
+  to {
+    transform: scale(3.4) rotate(60deg);
+    opacity: 0;
+  }
+}
+@utility scene-galaxy-in {
+  animation: galaxy-in var(--length) var(--late, 0ms) cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@utility scene-galaxy-charge {
+  animation: galaxy-charge var(--length) cubic-bezier(0.5, 0, 0.9, 0.6) both;
+}
+@utility scene-galaxy-bang {
+  animation: galaxy-bang var(--length) cubic-bezier(0.1, 0.7, 0.4, 1) both;
+}
 
 @keyframes pack-drop {
   from {
@@ -206,7 +266,7 @@
 }
 
 @utility scene-pack-drop {
-  animation: pack-drop var(--length) cubic-bezier(0.5, 0, 0.6, 1) both;
+  animation: pack-drop var(--length) var(--late, 0ms) cubic-bezier(0.5, 0, 0.6, 1) both;
 }
 @utility scene-pack-charge {
   animation: pack-charge var(--length) linear both;

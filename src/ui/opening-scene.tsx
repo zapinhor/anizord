@@ -1,25 +1,28 @@
 'use client'
 
-import { useEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type ReactNode } from 'react'
 import { SHOP } from '@/i18n/collection'
 import { PACKS } from '@/i18n/packs'
 import { useLang } from '@/i18n/use-lang'
 import type { Item } from '@/net/types'
 import { nameOf } from '@/state/items'
 import { Button } from './button'
-import { byTension, LENGTH, type Beat, type OpeningKind } from './opening-timeline'
-import { halfOf, PackArt, type PackLook } from './pack-art'
 import type { Opening } from './opening'
+import { leap, lengthOf, OpeningPacks, type ScenePack } from './opening-packs'
+import { byTension, dealStep, isMany, LENGTH, type Beat, type OpeningKind } from './opening-timeline'
 import { CardFront, colorOf, FlipCard, isExtra, stampOf, tensionOf } from './reveal-card'
 import { SwapHands, type Swap } from './swap-hands'
+import { Galaxy } from './universe-art'
 import { useOpening } from './use-opening'
 
-/** O que se abre: uma embalagem, os itens que vão se fundir ou os dois lados de uma troca. */
-export type Wrapped = { readonly look: PackLook } | { readonly used: readonly Item[] } | { readonly swap: Swap }
+/** O que se abre: universos e caixas, os itens que vão se fundir ou os dois lados de uma troca. */
+export type Wrapped = { readonly packs: readonly ScenePack[] } | { readonly used: readonly Item[] } | { readonly swap: Swap }
 
-const kindOf = (wrapped: Wrapped): OpeningKind => ('look' in wrapped ? wrapped.look.kind : 'used' in wrapped ? 'fusao' : 'troca')
+/** Com universo e caixa juntos, a cena é a do universo. */
+const kindOf = (wrapped: Wrapped): OpeningKind =>
+  'packs' in wrapped ? (wrapped.packs.some(({ look }) => look.kind === 'universo') ? 'universo' : 'caixa') : 'used' in wrapped ? 'fusao' : 'troca'
 const COLOR = { fusao: '#53FFDF', troca: '#FF93D2' } as const
-const HIT_WORD = { pacote: PACKS.rip, caixa: PACKS.clang, fusao: PACKS.fused, troca: PACKS.swapped } as const
+const HIT_WORD = { universo: PACKS.bang, caixa: PACKS.clang, fusao: PACKS.fused, troca: PACKS.swapped } as const
 /** Largura da carta e da fileira por quantidade: cabe em 360 px sem rolar. */
 const CARD = [
   '',
@@ -29,39 +32,14 @@ const CARD = [
   'w-32 sm:w-44',
   'w-[min(6.5rem,calc((100dvh-16rem)/3.3))] sm:w-[min(9rem,calc((100dvh-16rem)/3.3))] lg:w-[min(11rem,calc((100dvh-16rem)/1.6))]',
   'w-[min(6.5rem,calc((100dvh-16rem)/3.3))] sm:w-[min(9rem,calc((100dvh-16rem)/3.3))] lg:w-[min(9rem,calc((100dvh-16rem)/1.6))] xl:w-[min(11rem,calc((100dvh-16rem)/1.6))]',
-  'w-[min(6.5rem,calc((100dvh-16rem)/4.8))] sm:w-[min(9rem,calc((100dvh-16rem)/4.8))] lg:w-[min(7.75rem,calc((100dvh-16rem)/1.6))] xl:w-[min(10rem,calc((100dvh-16rem)/1.6))]',
+  'w-[min(6.5rem,calc((100dvh-18rem)/4.8))] sm:w-[min(9rem,calc((100dvh-18rem)/4.8))] lg:w-[min(7.75rem,calc((100dvh-16rem)/1.6))] xl:w-[min(10rem,calc((100dvh-16rem)/1.6))]',
 ] as const
+/** Vários pacotes juntos: tudo na tela durante a cena; no fim, no celular, cartas maiores que rolam, com as melhores em cima. */
+const MANY = 'w-[min(calc((100vw-1rem)/6-0.375rem),calc((100dvh-15rem)/9.6))] sm:w-[min(calc((100vw-2rem)/7-0.625rem),calc((100dvh-16rem)/8))] lg:w-[min(calc((100vw-3rem)/var(--columns)-0.625rem),calc((100dvh-18rem)/4.8))] short:w-[min(calc(100vw/13-0.5rem),calc((100dvh-8.5rem)/4.8))]'
+const MANY_END = 'w-[calc((100vw-1rem)/4-0.5rem)] sm:w-[calc((100vw-2rem)/7-0.625rem)] lg:w-[min(calc((100vw-3rem)/var(--columns)-0.625rem),calc((100dvh-18rem)/4.8))] short:w-[calc(100vw/10-0.625rem)]'
 const SHORT_CARD = 'short:w-[min(8rem,12vw,calc((100dvh-9.5rem)/1.6))]'
 const TRIO = 'max-w-84 sm:max-w-xl lg:max-w-none'
 const ROW = ['', '', '', '', 'max-w-72 sm:max-w-none', TRIO, TRIO, TRIO] as const
-
-const lengthOf = (milliseconds: number) => ({ '--length': `${milliseconds}ms` }) as CSSProperties
-
-function Pack({ look, phase }: { look: PackLook; phase: Beat['kind'] }) {
-  const open = phase === 'romper'
-  if (open) {
-    return (
-      <>
-        <span className="scene-pack-body absolute inset-0" style={lengthOf(LENGTH.romper)}>
-          <span className="block" style={halfOf(look.kind, 'corpo')}>
-            <PackArt look={look} />
-          </span>
-        </span>
-        <span className="scene-pack-lid absolute inset-0" style={lengthOf(LENGTH.romper)}>
-          <span className="block" style={halfOf(look.kind, 'tampa')}>
-            <PackArt look={look} />
-          </span>
-        </span>
-      </>
-    )
-  }
-  const motion = phase === 'cair' ? 'scene-pack-drop' : phase === 'carregar' ? 'scene-pack-charge' : 'scale-114 brightness-200'
-  return (
-    <span className={`block ${motion}`} style={lengthOf((phase === 'cair' ? LENGTH.cair : LENGTH.carregar)[look.kind])}>
-      <PackArt look={look} />
-    </span>
-  )
-}
 
 function Merging({ used, phase }: { used: readonly Item[]; phase: Beat['kind'] }) {
   if (phase === 'romper') return null
@@ -95,21 +73,22 @@ interface OpeningSceneProps {
   readonly children?: ReactNode
 }
 
-/** Abertura em tela cheia: a embalagem cai, carrega, rasga, e as cartas viram da mais comum à mais rara. */
+/** Abertura em tela cheia: a galáxia gira e explode (ou a caixa cai e estoura), as cartas saltam e viram da mais comum à mais rara. */
 export function OpeningScene({ title, note, wrapped, opening, onClose, children }: OpeningSceneProps) {
   const { t } = useLang()
   const dialog = useRef<HTMLDialogElement>(null)
   const stage = useRef<HTMLDivElement>(null)
   const source = useRef<HTMLDivElement>(null)
   const kind = kindOf(wrapped)
-  const color = 'look' in wrapped ? wrapped.look.color : 'used' in wrapped ? COLOR.fusao : COLOR.troca
+  const packs = 'packs' in wrapped ? wrapped.packs : null
+  const color = packs ? (packs[0]?.look.color ?? COLOR.fusao) : 'used' in wrapped ? COLOR.fusao : COLOR.troca
   // As extras ficam para o fim: são a surpresa.
   const items = useMemo(
     () => [opening.items.filter((item) => !isExtra(item)), opening.items.filter(isExtra)].flatMap((group) => byTension(group, tensionOf)),
     [opening.items],
   )
   const cards = useMemo(() => items.map((item) => ({ rarity: tensionOf(item), color: colorOf(item), stamp: stampOf(item) })), [items])
-  const { phase, flipped, skip, front, back } = useOpening(kind, color, cards, stage, source)
+  const { phase, flipped, skip, front, back, origins } = useOpening(kind, color, cards, packs?.length ?? 1, stage, source)
 
   useEffect(() => {
     const element = dialog.current
@@ -117,6 +96,16 @@ export function OpeningScene({ title, note, wrapped, opening, onClose, children 
     return () => element?.close()
   }, [])
 
+  const leapt = useRef(false)
+  useLayoutEffect(() => {
+    if (phase !== 'sair' || !packs || leapt.current) return
+    leapt.current = true
+    const owner = new Map(packs.flatMap((pack, index) => pack.items.map(({ id }) => [id, index] as const)))
+    leap(stage.current?.querySelectorAll('[data-card]') ?? [], (index) => origins.current[owner.get(items[index]?.id ?? '') ?? 0], dealStep(items.length))
+  }, [items, origins, packs, phase])
+
+  const many = isMany(items.length)
+  const space = packs?.map(({ look }) => look).find((look) => look.kind === 'universo')
   const over = phase === 'fim'
   const dealt = phase === 'sair' || phase === 'virar' || over
   const current = phase === 'virar' ? cards[flipped - 1] : undefined
@@ -138,29 +127,39 @@ export function OpeningScene({ title, note, wrapped, opening, onClose, children 
     >
       <div ref={stage} className="absolute inset-0 flex flex-col">
         <div aria-hidden="true" className="scene-dots absolute inset-0 opacity-35" style={{ color: star?.color ?? color }} />
+        {dealt && space?.kind === 'universo' && (
+          <span aria-hidden="true" className="absolute top-[45%] left-1/2 block w-[min(130vw,150dvh)] -translate-1/2 opacity-30">
+            <Galaxy id={space.id} />
+          </span>
+        )}
         <canvas ref={back} aria-hidden="true" className="absolute inset-0 size-full" />
         <h2 className={`relative px-3 pt-5 text-center font-display text-3xl leading-tight transition-opacity duration-300 sm:pt-8 sm:text-5xl short:pt-2 short:text-2xl ${over ? '' : 'opacity-0'}`}>{title}</h2>
         {note && <p className={`relative mx-3 mt-1 line-clamp-3 max-w-2xl shrink-0 rounded-lg bg-ink px-3 text-center text-lg leading-snug sm:mx-auto short:line-clamp-1 transition-opacity duration-300 ${over ? '' : 'opacity-0'}`}>{note}</p>}
-        <div className="relative flex min-h-0 flex-1 items-center justify-center px-2">
+        <div className={`relative flex min-h-0 flex-1 px-2 ${many && over ? 'overflow-y-auto overscroll-contain py-3' : 'items-center justify-center'}`}>
           {!dealt && 'swap' in wrapped && (
             <div ref={source} aria-hidden="true" className="scene-table absolute inset-0">
               <SwapHands swap={wrapped.swap} phase={phase} />
             </div>
           )}
-          {!dealt && !('swap' in wrapped) && (
-            <div ref={source} aria-hidden="true" className="relative aspect-[5/7] w-48 sm:w-60 short:w-32">
-              {'look' in wrapped ? <Pack look={wrapped.look} phase={phase} /> : <Merging used={wrapped.used} phase={phase} />}
+          {!dealt && packs && (
+            <div ref={source} aria-hidden="true">
+              <OpeningPacks packs={packs} kind={kind} phase={phase} />
             </div>
           )}
-          <ul className={`flex flex-wrap justify-center gap-x-3 gap-y-4 sm:gap-5 short:max-w-none short:flex-nowrap short:gap-3 ${ROW[items.length] ?? TRIO} ${dealt ? '' : 'invisible absolute'}`}>
+          {!dealt && 'used' in wrapped && (
+            <div ref={source} aria-hidden="true" className="relative aspect-[5/7] w-48 sm:w-60 short:w-32">
+              <Merging used={wrapped.used} phase={phase} />
+            </div>
+          )}
+          <ul className={`flex justify-center ${many && over ? 'flex-wrap-reverse sm:flex-wrap short:flex-wrap-reverse!' : 'flex-wrap'} ${many ? 'm-auto gap-1.5 sm:gap-2.5 short:gap-1.5' : `gap-x-3 gap-y-4 sm:gap-5 short:max-w-none short:flex-nowrap short:gap-3 ${ROW[items.length] ?? TRIO}`} ${dealt ? '' : 'invisible absolute'}`} style={{ '--columns': Math.ceil(items.length / 3) } as CSSProperties}>
             {items.map((item, index) => (
               <li
                 key={item.id}
                 data-card=""
-                className={`${CARD[items.length] ?? CARD[7]} ${SHORT_CARD} transition duration-300 ${dealt ? 'scene-deal' : ''} ${star && index !== flipped - 1 ? 'opacity-35' : ''} ${star && index === flipped - 1 ? 'z-10' : ''}`}
-                style={{ animationDelay: `${index * LENGTH.sairCadaCarta}ms`, '--turn': `${(index - (items.length - 1) / 2) * 24}deg` } as CSSProperties}
+                className={`${many ? (over ? MANY_END : MANY) : `${CARD[items.length] ?? CARD[7]} ${SHORT_CARD}`} transition duration-300 ${dealt && !packs ? 'scene-deal' : ''} ${star && index !== flipped - 1 ? 'opacity-35' : ''} ${star && index === flipped - 1 ? 'z-10' : ''}`}
+                style={{ animationDelay: `${index * dealStep(items.length)}ms`, '--turn': `${(index - (items.length - 1) / 2) * 24}deg` } as CSSProperties}
               >
-                <span className={`block transition-transform duration-300 ${star && index === flipped - 1 ? 'scale-115' : ''}`}>
+                <span className={`block transition-transform duration-300 ${star && index === flipped - 1 ? (many ? 'scale-220 sm:scale-170' : 'scale-115') : ''}`}>
                   <FlipCard item={item} fresh={item.kind === 'coringa' ? undefined : opening.fresh?.has(item.id)} shown={index < flipped} />
                 </span>
               </li>

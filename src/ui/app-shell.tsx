@@ -7,11 +7,12 @@ import { GAME_NAME } from '@/config'
 import type { GameText } from '@/data/text'
 import { ACCOUNT } from '@/i18n/account'
 import { LanguageSwitch } from '@/i18n/language-switch'
-import { FUSION } from '@/i18n/collection'
+import { FUSION, SHOP as SHOP_TEXT } from '@/i18n/collection'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { fusionCount } from '@/state/fusion'
 import { logout, useSession } from '@/state/session'
+import { stockTotal } from '@/state/stock'
 import { Dialog } from './bits'
 import { NavIcon, type IconId } from './icons'
 import { SoundSwitch, useClickSound } from './sound-switch'
@@ -46,20 +47,21 @@ const BOTTOM = [HOME, WORKSHOP, FIGHT, SHOP]
 
 const same = (pathname: string, href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
 
-/** Fusões prontas para o aviso do menu. Sem conta não dá para fundir. */
-function useFusions(): number {
+/** Avisos do menu: pacotes fechados e fusões prontas. Sem conta não há nenhum dos dois. */
+function useWaiting() {
   const { phase, game } = useSession()
   const items = phase === 'conta' ? game?.items : undefined
-  return useMemo(() => (items ? fusionCount(items) : 0), [items])
+  const fusions = useMemo(() => (items ? fusionCount(items) : 0), [items])
+  return { fusions, packs: phase === 'conta' && game ? stockTotal(game.packs) : 0 }
 }
 
-function Badge({ count, className = '' }: { count: number; className?: string }) {
+function Badge({ count, text, className = '' }: { count: number; text: GameText; className?: string }) {
   const { t } = useLang()
   if (count === 0) return null
   return (
     <span className={`min-w-6 rounded-full border-2 border-night bg-[#FF3B4E] px-1.5 text-center text-sm leading-snug font-bold text-white tabular-nums ${className}`}>
       <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
-      <span className="sr-only">{t(FUSION.waiting, { count })}</span>
+      <span className="sr-only">{t(text, { count })}</span>
     </span>
   )
 }
@@ -67,7 +69,7 @@ function Badge({ count, className = '' }: { count: number; className?: string })
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const fusions = useFusions()
+  const { fusions, packs } = useWaiting()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -84,7 +86,8 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
               >
                 <NavIcon id={entry.icon} />
                 {t(entry.label)}
-                {entry.href === '/fundir/' && <Badge count={fusions} className="ml-auto" />}
+                {entry.href === '/fundir/' && <Badge count={fusions} text={FUSION.waiting} className="ml-auto" />}
+                {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="ml-auto" />}
               </Link>
             </li>
           )
@@ -130,7 +133,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const fusions = useFusions()
+  const { fusions, packs } = useWaiting()
   useClickSound()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -162,10 +165,11 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={entry.href}
               href={entry.href}
               aria-current={active ? 'page' : undefined}
-              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-bold ${active ? 'text-gold' : 'text-soft'}`}
+              className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-bold ${active ? 'text-gold' : 'text-soft'}`}
             >
               <NavIcon id={entry.icon} />
               {t(entry.label)}
+              {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="absolute top-1 left-1/2 ml-1.5" />}
             </Link>
           )
         })}
@@ -177,7 +181,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <NavIcon id="menu" />
           {t(UI.menu)}
-          <Badge count={fusions} className="absolute top-1 left-1/2 ml-1.5" />
+          <Badge count={fusions} text={FUSION.waiting} className="absolute top-1 left-1/2 ml-1.5" />
         </button>
       </nav>
       {open && (

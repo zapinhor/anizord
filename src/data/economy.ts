@@ -11,9 +11,9 @@ export const RULES = {
   cycleSeconds: 4 * 60 * 60,
   /** Ciclos que se acumulam sem o jogador entrar. */
   maxCycles: 6,
-  /** Dá para abrir um pacote geral logo de cara. */
+  /** Dá para abrir um Multiverso logo de cara. */
   startCoins: 700,
-  /** Pacote de pilotos: geral e de um poder só. */
+  /** Universo de pilotos: o Multiverso e os de um poder só. */
   pilotPackPrice: 700,
   powerPackPrice: 900,
   /** Caixa de peças: geral e de um atributo só. */
@@ -21,6 +21,9 @@ export const RULES = {
   statPackPrice: 520,
   /** Cartas que todo pacote e toda caixa trazem. As extras vêm além destas. */
   cardsPerPack: 5,
+  /** Quantos dá para comprar por vez e quantos se abrem juntos. */
+  maxPacksPerBuy: 999,
+  packsPerOpening: 5,
   /** Caixa grátis do ciclo: as outras cartas, até completar, são peças. */
   pilotsPerCycleBox: 3,
   /** Quantas vezes a carta brilhante rende mais que a comum. */

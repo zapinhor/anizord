@@ -99,7 +99,7 @@ export function CardFilterBar({ filters, onChange, kind, without = [] }: CardFil
               />
             </Field>
           )}
-          <Field label={t(kind === 'piloto' ? COLLECTION.universe : kind === 'peca' ? COLLECTION.setName : FILTERS.group)}>
+          <Field label={t(kind === 'piloto' ? COLLECTION.anime : kind === 'peca' ? COLLECTION.setName : FILTERS.group)}>
             <Select
               label={t(FILTERS.group)}
               value={filters.group}

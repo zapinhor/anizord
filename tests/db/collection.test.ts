@@ -68,7 +68,7 @@ describe('ciclo de 4 horas', () => {
     const duda = await game.player('Duda')
     const before = (await duda.state()).player.income
     await game.advance(4)
-    await duda.call('open_part_pack', { p_pack: 'geral' })
+    await duda.openPack('peca', 'geral')
     const { player } = await duda.state()
     expect(player.pending).toBe(before)
     expect(player.income).toBe(incomeOf((await duda.state()).items) + totalBonus((await duda.state()).items))
@@ -82,7 +82,7 @@ describe('lojas', () => {
     const counts = new Set<number>()
     const animes = new Set<number | undefined>()
     for (let i = 0; i < 40; i++) {
-      const { items } = await eva.call<{ items: ItemRow[] }>('open_pilot_pack', { p_pack: 'geral' })
+      const items = await eva.openPack('piloto', 'geral')
       counts.add(items.length)
       const base = items.filter((item) => !isExtra(item))
       expect(base).toHaveLength(RULES.cardsPerPack)
@@ -95,19 +95,19 @@ describe('lojas', () => {
     expect(counts.size).toBeGreaterThan(1)
     expect(animes.size).toBeGreaterThan(5)
     expect((await eva.state()).player.coins).toBe(0)
-    await expect(eva.call('open_pilot_pack', { p_pack: 'geral' })).rejects.toThrow('sem-moedas')
+    await expect(eva.openPack('piloto', 'geral')).rejects.toThrow('sem-moedas')
   })
 
   it('pacote de poder só entrega pilotos daquele poder, em cada um dos poderes', async () => {
     const nina = await game.player('Nina')
     await nina.setCoins(RULES.powerPackPrice * CLASS_IDS.length)
     for (const id of CLASS_IDS) {
-      const { items } = await nina.call<{ items: ItemRow[] }>('open_pilot_pack', { p_pack: id })
+      const items = await nina.openPack('piloto', id)
       const pilots = items.filter(({ kind }) => kind === 'piloto')
       expect(pilots.map((item) => PILOT_BY_ID.get(Number(item.ref))?.classId)).toEqual(pilots.map(() => id))
     }
     expect((await nina.state()).player.coins).toBe(0)
-    for (const p_pack of ['nada', '', null]) await expect(nina.call('open_pilot_pack', { p_pack })).rejects.toThrow('pacote-invalido')
+    for (const p_pack of ['nada', '', null]) await expect(nina.call('buy_packs', { p_kind: 'piloto', p_pack, p_count: 1 })).rejects.toThrow('pacote-invalido')
   })
 
   it('a raridade sai na chance anunciada, em qualquer poder', async () => {
@@ -129,12 +129,11 @@ describe('lojas', () => {
     }
     const fabio = await game.player('Fabio')
     await fabio.setCoins(RULES.partPackPrice + RULES.statPackPrice * 30)
-    const mixed = await fabio.call<{ items: ItemRow[] }>('open_part_pack', { p_pack: 'geral' })
-    expectParts(mixed.items)
+    expectParts(await fabio.openPack('peca', 'geral'))
     for (const pack of PART_PACKS.filter(({ id }) => id !== 'geral')) {
       const sets = new Set<string>()
       for (let i = 0; i < 10; i++) {
-        const { items } = await fabio.call<{ items: ItemRow[] }>('open_part_pack', { p_pack: pack.id })
+        const items = await fabio.openPack('peca', pack.id)
         expectParts(items)
         for (const { ref } of items.filter(({ kind }) => kind === 'peca')) {
           const set = parsePartRef(ref)!.setId
@@ -145,7 +144,7 @@ describe('lojas', () => {
       expect(sets.size).toBeGreaterThan(1)
     }
     expect((await fabio.state()).player.coins).toBe(0)
-    await expect(fabio.call('open_part_pack', { p_pack: 'guardiao' })).rejects.toThrow('pacote-invalido')
+    await expect(fabio.openPack('peca', 'guardiao')).rejects.toThrow('pacote-invalido')
   })
 })
 

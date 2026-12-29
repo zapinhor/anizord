@@ -13,9 +13,9 @@ export interface PilotPack extends PackInfo {
   readonly id: 'geral' | ClassId
 }
 
-/** Pacotes de pilotos: qualquer anime, com as mesmas chances de raridade. */
+/** Universos de pilotos: qualquer anime, com as mesmas chances de raridade. */
 export const PILOT_PACKS: readonly PilotPack[] = [
-  { id: 'geral', label: { pt: 'Pacote geral', en: 'General pack' }, text: { pt: 'Pode sair qualquer piloto do jogo.', en: 'Any pilot in the game can come out.' } },
+  { id: 'geral', label: { pt: 'Multiverso', en: 'Multiverse' }, text: { pt: 'Pode saltar qualquer piloto do jogo.', en: 'Any pilot in the game can leap out.' } },
   { id: 'ataque', label: { pt: 'Ataque', en: 'Attack' }, text: { pt: 'Quem resolve no soco.', en: 'The ones who settle it with a punch.' } },
   { id: 'resistencia', label: { pt: 'Defesa', en: 'Defense' }, text: { pt: 'Quem aguenta apanhar em pé.', en: 'The ones who take a beating standing up.' } },
   { id: 'velocidade', label: { pt: 'Velocidade', en: 'Speed' }, text: { pt: 'Quem bate antes de você piscar.', en: 'The ones who hit before you blink.' } },
@@ -41,6 +41,9 @@ export const PART_PACKS: readonly PartPack[] = [
   { id: 'defesa', stats: ['hp'], label: { pt: 'Caixa de defesa', en: 'Defense box' }, text: { pt: 'Só peças que dão Casco.', en: 'Only parts that give Hull.' } },
   { id: 'velocidade', stats: ['haste', 'dodge'], label: { pt: 'Caixa de velocidade', en: 'Speed box' }, text: { pt: 'Só peças que dão Ritmo ou Esquiva.', en: 'Only parts that give Tempo or Dodge.' } },
 ]
+
+/** Um universo ou uma caixa, do jeito que o banco conhece. */
+export type PackRef = { readonly kind: 'piloto'; readonly pack: PilotPack['id'] } | { readonly kind: 'peca'; readonly pack: PartPack['id'] }
 
 /** Peso de cada peça na caixa: os pontos que ela tem nos atributos prometidos. */
 export function partWeights({ stats }: PartPack): { ref: PartRef; weight: number }[] {

@@ -10,7 +10,7 @@ import { copiesOf } from '@/state/fusion'
 import { incomeOf, stacksOf } from '@/state/items'
 import { openingOf } from '@/ui/opening'
 import { beatsOf, byTension, HOLD, LENGTH } from '@/ui/opening-timeline'
-import { partPackLook, pilotPackLook } from '@/ui/pack-art'
+import { partPackLook, universeLook } from '@/ui/pack-art'
 import { stampOf, tensionOf } from '@/ui/reveal-card'
 
 const item = (id: string, ref: string) => ({ id, ref }) as Item
@@ -22,22 +22,36 @@ describe('ordem da abertura', () => {
   })
 
   it('segue cair, carregar, segurar, romper, sair, virar e fim, sem voltar no tempo', () => {
-    const beats = beatsOf('pacote', ['comum', 'lendario'])
+    const beats = beatsOf('universo', ['comum', 'lendario'])
     expect(beats.map(({ kind }) => kind)).toEqual(['cair', 'carregar', 'segurar', 'romper', 'sair', 'virar', 'virar', 'fim'])
     expect(beats.every(({ at }, index) => index === 0 || at > (beats[index - 1]?.at ?? 0))).toBe(true)
-    expect(beats[3]?.at).toBe(LENGTH.cair.pacote + LENGTH.carregar.pacote + LENGTH.segurar)
+    expect(beats[3]?.at).toBe(LENGTH.cair.universo + LENGTH.carregar.universo + LENGTH.segurar)
   })
 
   it('na troca, mostra os dois lados por mais tempo antes de girar', () => {
     const [enter, spin] = beatsOf('troca', ['comum'])
     expect([enter?.kind, spin?.kind, spin?.at]).toEqual(['cair', 'carregar', LENGTH.cair.troca])
-    expect(LENGTH.cair.troca).toBeGreaterThan(LENGTH.cair.pacote * 3)
+    expect(LENGTH.cair.troca).toBeGreaterThan(LENGTH.cair.caixa * 3)
   })
 
   it('segura a tela por mais tempo na carta mais rara', () => {
     const last = (rarity: RarityId) => beatsOf('caixa', [rarity]).at(-1)?.at ?? 0
     expect(last('lendario') - last('comum')).toBe(HOLD.lendario - HOLD.comum)
     expect(last('lendario')).toBeLessThan(5000)
+  })
+})
+
+describe('cinco de uma vez', () => {
+  const many = Array.from({ length: 35 }, (): RarityId => 'comum')
+
+  it('35 cartas comuns passam em menos de 10 segundos, e a lendária ainda para a cena', () => {
+    const last = (rarities: readonly RarityId[]) => beatsOf('universo', rarities, 5).at(-1)?.at ?? 0
+    expect(last(many)).toBeLessThan(10_000)
+    expect(last([...many, 'lendario']) - last(many)).toBeGreaterThan(1200)
+  })
+
+  it('espera o último pacote cair antes de carregar', () => {
+    expect(beatsOf('universo', many, 5)[1]?.at).toBe(LENGTH.cair.universo + 4 * LENGTH.cairCadaPacote)
   })
 })
 
@@ -49,10 +63,10 @@ describe('novo ou repetido', () => {
 })
 
 describe('embalagens', () => {
-  it('todo pacote de pilotos mostra rosto, e o geral mostra três animes', () => {
-    for (const pack of PILOT_PACKS) expect(pilotPackLook(pack).pilots.length).toBe(pack.id === 'geral' ? 3 : 1)
+  it('de todo universo saltam três cartas, e no Multiverso são três animes', () => {
+    for (const pack of PILOT_PACKS) expect(universeLook(pack).pilots).toHaveLength(3)
     const general = PILOT_PACKS.find(({ id }) => id === 'geral')
-    expect(general && new Set(pilotPackLook(general).pilots.map(({ animeId }) => animeId)).size).toBe(3)
+    expect(general && new Set(universeLook(general).pilots.map(({ animeId }) => animeId)).size).toBe(3)
   })
 
   it('toda caixa mostra uma peça', () => {

@@ -4,7 +4,7 @@ export const PACKS = {
   skip: { pt: 'Pular', en: 'Skip' },
   opening: { pt: 'Abrindo…', en: 'Opening…' },
   result: { pt: 'Saiu: {names}', en: 'You got: {names}' },
-  rip: { pt: 'RASG!', en: 'RIP!' },
+  bang: { pt: 'BIG BANG!', en: 'BIG BANG!' },
   clang: { pt: 'CLANG!', en: 'CLANG!' },
   fused: { pt: 'KRAK!', en: 'KRAK!' },
   swapped: { pt: 'TROCA!', en: 'TRADE!' },
