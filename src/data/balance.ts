@@ -3,6 +3,9 @@ import type { RarityId } from './rarities'
 
 /** Números gerais do jogo. Tempos em segundos, distâncias em metros da arena. */
 
+/** Suba a cada mudança que altere o resultado de uma luta com a mesma seed. */
+export const BATTLE_VERSION = 1
+
 export const ENERGY = {
   base: 14,
   /** O tronco não gasta energia: ele aumenta o limite. */

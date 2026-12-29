@@ -135,19 +135,22 @@ function step(battle: Battle): void {
  * seed dão sempre a mesma lista. Lança erro se algum robô não puder lutar.
  */
 export function simulateBattle(a: RobotBuild, b: RobotBuild, seed: number): BattleEvent[] {
+  requireCrew(a)
+  requireCrew(b)
   const battle: Battle = {
     tick: 0,
     rng: createRng(seed),
     events: [],
     halfWidth: BATTLE.arenaHalfWidth,
     fighters: {
-      a: createFighter('a', buildProfile(requireCrew(a))),
-      b: createFighter('b', buildProfile(requireCrew(b))),
+      a: createFighter('a', buildProfile(a)),
+      b: createFighter('b', buildProfile(b)),
     },
   }
   const robot = (build: RobotBuild, { profile, x }: Fighter) => ({
     name: build.name,
     pilots: { ...build.pilots },
+    parts: build.parts,
     maxHp: profile.maxHp,
     x,
   })

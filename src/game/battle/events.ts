@@ -1,5 +1,6 @@
 import type { SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
+import type { RobotParts } from '../parts'
 
 export type Side = 'a' | 'b'
 export type Source = SlotId | 'fusao'
@@ -10,6 +11,7 @@ export type EndReason = 'nocaute' | 'arena' | 'tempo'
 export interface StartingRobot {
   readonly name: string
   readonly pilots: Readonly<Record<SlotId, number>>
+  readonly parts: RobotParts
   readonly maxHp: number
   readonly x: number
 }

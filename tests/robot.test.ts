@@ -82,11 +82,13 @@ describe('sincronia', () => {
   })
 
   it('aumenta vida e dano', () => {
-    const pair = buildProfile(crew('goku', 'gohan', 'sasuke', 'law', 'levi'))
-    const synced = buildProfile(crew('goku', 'gohan', 'trunks', 'piccolo', 'vegeta'))
-    expect(synced.maxHp).toBe(Math.round(545 * 1.3))
-    expect(synced.damage).toBeCloseTo(1.3)
-    expect(pair.maxHp).toBe(Math.round(545 * 1.08))
+    const pair = buildProfile(build('goku', 'gohan', 'sasuke', 'law', 'levi'))
+    const trio = buildProfile(build('goku', 'gohan', 'trunks', 'law', 'levi'))
+    const full = buildProfile(build('goku', 'gohan', 'trunks', 'piccolo', 'vegeta'))
+    expect(full.maxHp / pair.maxHp).toBeCloseTo(1.3 / 1.08, 2)
+    // A dupla e o trio têm cinco classes: Caos Total soma 10% de dano.
+    expect(full.damage / pair.damage).toBeCloseTo(1.3 / 1.08 / 1.1)
+    expect(trio.damage / pair.damage).toBeCloseTo(1.15 / 1.08)
   })
 
   it('Caos Total exige cinco classes diferentes', () => {

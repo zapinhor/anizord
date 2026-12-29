@@ -12,7 +12,10 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "pilots": "tsx scripts/fetch-pilots.ts"
+    "pilots": "tsx scripts/fetch-pilots.ts",
+    "db:catalog": "tsx scripts/build-catalog.ts",
+    "balance": "tsx scripts/balance.ts",
+    "balance:campaign": "tsx scripts/campaign.ts"
   },
   "dependencies": {
     "next": "^16.5.3",
@@ -20,10 +23,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@tailwindcss/turbopack": "^4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "better-auth": "^1.7.32",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.3",
     "tailwindcss": "^4.3.5",

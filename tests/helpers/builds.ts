@@ -1,3 +1,6 @@
+import type { SetId } from '@/data/sets'
+import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { RobotPart } from '@/game/parts'
 import type { RobotBuild } from '@/game/robot'
 
 /** Ids do AniList usados nos testes. */
@@ -12,11 +15,30 @@ export const ID = {
 
 type PilotName = keyof typeof ID
 
-/** Ordem: cabeça, tronco, braço direito, braço esquerdo, pernas. */
+const everySlot = <T>(value: T) => Object.fromEntries(SLOT_IDS.map((slot) => [slot, value])) as Record<SlotId, T>
+
+/** Mesmo robô com todas as peças de um set. */
+export function withSet(robot: RobotBuild, set: SetId, level = 1): RobotBuild {
+  return { ...robot, parts: everySlot<RobotPart>({ set, level }) }
+}
+
+export function withPilotLevel(robot: RobotBuild, level: number): RobotBuild {
+  return { ...robot, levels: everySlot(level) }
+}
+
+/** Peças misturadas, sem bônus de set. Ordem: cabeça, tronco, braço direito, braço esquerdo, pernas. */
 export function build(...names: [PilotName, PilotName, PilotName, PilotName, PilotName]): RobotBuild {
   const [cabeca, tronco, bracoDireito, bracoEsquerdo, pernas] = names
   return {
     name: names.join('-'),
+    levels: everySlot(1),
+    parts: {
+      cabeca: { set: 'guardiao', level: 1 },
+      tronco: { set: 'perfurador', level: 1 },
+      bracoDireito: { set: 'farol', level: 1 },
+      bracoEsquerdo: { set: 'curinga', level: 1 },
+      pernas: { set: 'relampago', level: 1 },
+    },
     pilots: {
       cabeca: ID[cabeca],
       tronco: ID[tronco],

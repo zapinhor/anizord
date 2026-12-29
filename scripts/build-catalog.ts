@@ -1,0 +1,84 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { ANIMES } from '../src/data/animes'
+import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
+import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, UNIVERSE_COUNT } from '../src/data/economy'
+import { OPPONENTS } from '../src/data/opponents'
+import { PILOTS } from '../src/data/pilots'
+import { RARITY_IDS } from '../src/data/rarities'
+import { PART_REFS, parsePartRef } from '../src/data/sets'
+import { opponentBuild } from '../src/game/opponent-build'
+import { toSnapshot } from '../src/game/snapshot'
+
+const FILE = fileURLToPath(new URL('../db/catalog.sql', import.meta.url))
+
+const quote = (value: string | number) => (typeof value === 'number' ? String(value) : `'${value.replaceAll("'", "''")}'`)
+const rows = (lines: readonly (readonly (string | number)[])[]) =>
+  lines.map((line) => `  (${line.map(quote).join(', ')})`).join(',\n')
+
+function upsert(table: string, columns: readonly string[], keys: readonly string[], lines: readonly (readonly (string | number)[])[]): string {
+  const rest = columns.filter((column) => !keys.includes(column))
+  const update = rest.length > 0 ? `do update set ${rest.map((column) => `${column} = excluded.${column}`).join(', ')}` : 'do nothing'
+  return `insert into ${table} (${columns.join(', ')}) values\n${rows(lines)}\non conflict (${keys.join(', ')}) ${update};`
+}
+
+/** SQL do catálogo: pilotos, peças, rendas e regras vindos de src/data. */
+export function catalogSql(): string {
+  const income = LEVELS.flatMap((level) => [
+    ...RARITY_IDS.map((rarity) => ['piloto', rarity, level, pilotIncome(rarity, level)] as const),
+    ['peca', 'peca', level, partIncome(level)] as const,
+  ])
+  const parts = PART_REFS.map((ref) => {
+    const parsed = parsePartRef(ref)
+    if (!parsed) throw new Error(`Peça inválida: ${ref}`)
+    return [ref, parsed.setId, parsed.slot] as const
+  })
+  return [
+    '-- Gerado por "npm run db:catalog" a partir de src/data. Não edite à mão.',
+    'begin;',
+    upsert('game.rule', ['key', 'value'], ['key'], [
+      ...Object.entries(RULES),
+      ['energyBase', ENERGY.base],
+      ['battleVersion', BATTLE_VERSION],
+    ]),
+    upsert('game.anime', ['id', 'label'], ['id'], ANIMES.map(({ id, label }) => [id, label])),
+    upsert(
+      'game.pilot',
+      ['id', 'anime_id', 'name', 'rarity', 'cost', 'torso_bonus', 'weight'],
+      ['id'],
+      PILOTS.map((pilot) => [
+        pilot.id,
+        pilot.animeId,
+        pilot.name,
+        pilot.rarity,
+        pilot.cost,
+        ENERGY.torsoBonus[pilot.rarity],
+        RARITY_WEIGHT[pilot.rarity],
+      ]),
+    ),
+    upsert('game.part', ['ref', 'set_id', 'slot'], ['ref'], parts),
+    upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
+    upsert('game.universe_count', ['count', 'percent'], ['count'], UNIVERSE_COUNT.map(({ count, percent }) => [count, percent])),
+    upsert('game.auction_hours', ['hours'], ['hours'], AUCTION_HOURS.map((hours) => [hours])),
+    upsert(
+      'game.npc',
+      ['stage', 'name', 'trophies', 'robot'],
+      ['stage'],
+      OPPONENTS.map((opponent) => [
+        opponent.stage,
+        opponent.name.pt,
+        opponent.trophies,
+        JSON.stringify(toSnapshot(opponentBuild(opponent))),
+      ]),
+    ),
+    'commit;',
+    '',
+  ].join('\n\n')
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const sql = catalogSql()
+  const before = await readFile(FILE, 'utf8').catch(() => '')
+  await writeFile(FILE, sql)
+  console.log(before === sql ? 'Catálogo já estava em dia.' : `Catálogo gravado em ${FILE}`)
+}

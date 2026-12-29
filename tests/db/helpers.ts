@@ -1,0 +1,61 @@
+import { randomUUID } from 'node:crypto'
+import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { LocalDb } from '../../scripts/lib/local-db'
+
+export interface ItemRow {
+  id: string
+  kind: 'piloto' | 'peca'
+  ref: string
+  level: number
+  bound: boolean
+  busy: 'leilao' | 'robo' | null
+}
+
+export interface State {
+  nextCycleAt: number
+  now: number
+  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number }
+  items: ItemRow[]
+  robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
+  campaign: number[]
+  offersWaiting: number
+}
+
+/** Banco novo com o relógio na mão do teste. */
+export async function openDb() {
+  const db = await LocalDb.create()
+  await db.pg.exec(`
+    create table game.test_clock (shift interval not null);
+    insert into game.test_clock values ('0');
+    create or replace function game.clock() returns timestamptz language sql volatile set search_path = ''
+      as $$ select clock_timestamp() + shift from game.test_clock $$;
+  `)
+  const player = async (name: string) => {
+    const id = randomUUID()
+    await db.rpc(id, 'start_game', { p_name: name })
+    return {
+      id,
+      call: <T = unknown>(fn: string, args?: Record<string, unknown>) => db.rpc(id, fn, args) as Promise<T>,
+      state: () => db.rpc(id, 'get_state') as Promise<State>,
+      give: async (kind: ItemRow['kind'], ref: string, level = 1, bound = false) => {
+        const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, $5) as id', [id, kind, ref, level, bound])
+        const row = rows[0]
+        if (!row) throw new Error('item não criado')
+        return row.id
+      },
+      setCoins: (coins: number) => db.pg.query('update game.player set coins = $2 where id = $1', [id, coins]),
+    }
+  }
+  return {
+    db,
+    player,
+    advance: (hours: number) => db.pg.query(`update game.test_clock set shift = shift + make_interval(secs => $1)`, [hours * 3600]),
+  }
+}
+
+export type Player = Awaited<ReturnType<Awaited<ReturnType<typeof openDb>>['player']>>
+
+/** Pedido de montagem com os itens que já estão no robô. */
+export function robotSlots(state: State) {
+  return Object.fromEntries(SLOT_IDS.map((slot) => [slot, { ...state.robot.slots[slot] }])) as State['robot']['slots']
+}

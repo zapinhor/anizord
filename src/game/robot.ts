@@ -1,11 +1,17 @@
 import { ENERGY } from '@/data/balance'
+import { isLevel } from '@/data/levels'
 import { PILOT_BY_ID, type Pilot } from '@/data/pilots'
+import { isSetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { RobotParts } from './parts'
 
-/** Robô montado: um id de piloto do AniList em cada encaixe. */
+/** Robô montado: um piloto (id do AniList) e uma peça em cada encaixe. */
 export interface RobotBuild {
   readonly name: string
   readonly pilots: Readonly<Record<SlotId, number>>
+  /** Nível de cada piloto. */
+  readonly levels: Readonly<Record<SlotId, number>>
+  readonly parts: RobotParts
 }
 
 export type Crew = Readonly<Record<SlotId, Pilot>>
@@ -13,6 +19,8 @@ export type Crew = Readonly<Record<SlotId, Pilot>>
 export type BuildIssue =
   | { readonly code: 'piloto-desconhecido'; readonly slot: SlotId }
   | { readonly code: 'piloto-repetido'; readonly slot: SlotId }
+  | { readonly code: 'nivel-invalido'; readonly slot: SlotId }
+  | { readonly code: 'peca-invalida'; readonly slot: SlotId }
   | { readonly code: 'energia-excedida'; readonly cost: number; readonly limit: number }
 
 export interface EnergyUse {
@@ -51,6 +59,9 @@ export function checkBuild(build: RobotBuild): BuildIssue[] {
     if (!PILOT_BY_ID.has(id)) issues.push({ code: 'piloto-desconhecido', slot })
     else if (seen.has(id)) issues.push({ code: 'piloto-repetido', slot })
     seen.add(id)
+    const part = build.parts[slot]
+    if (!isLevel(build.levels[slot])) issues.push({ code: 'nivel-invalido', slot })
+    if (!isSetId(part.set) || !isLevel(part.level)) issues.push({ code: 'peca-invalida', slot })
   }
   const crew = crewOf(build)
   if (crew) {
