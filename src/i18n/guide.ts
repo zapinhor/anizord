@@ -1,0 +1,94 @@
+import type { GameText } from '@/data/text'
+
+/** Ordem e texto da página "Como jogar". O desenho de cada cartão fica em src/ui/guide-art.tsx. */
+export type GuideId =
+  | 'robo' | 'ciclo' | 'caixa' | 'loja'
+  | 'poder' | 'set' | 'energia' | 'sincronia'
+  | 'par' | 'mistura' | 'album' | 'bicos'
+  | 'luta' | 'campanha' | 'ranking' | 'desafio'
+  | 'troca' | 'leilao' | 'trava' | 'desejo'
+
+export interface GuideCard {
+  readonly id: GuideId
+  readonly title: GameText
+  readonly text: GameText
+}
+
+export const GUIDE_INTRO: GameText = {
+  pt: 'Monte um robô com pilotos e peças, faça a coleção render e mande o robô brigar.',
+  en: 'Build a mecha from pilots and parts, make your collection earn coins and send the mecha to fight.',
+}
+
+export const GUIDE: readonly { readonly title: GameText; readonly cards: readonly GuideCard[] }[] = [
+  {
+    title: { pt: 'Primeiro ciclo', en: 'First cycle' },
+    cards: [
+      { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
+      { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Tudo o que você tem rende moedas por ciclo. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Everything you own makes coins each cycle. Up to {cycles} cycles are stored while you are away.' } },
+      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com um piloto e uma peça.', en: 'Each cycle also brings a box with one pilot and one part.' } },
+      { id: 'loja', title: { pt: 'Universos e caixas', en: 'Universes and boxes' }, text: { pt: 'Um universo traz de 2 a 5 pilotos do mesmo anime. Uma caixa de peças traz 3 diferentes.', en: 'A universe gives 2 to 5 pilots from one anime. A part box gives 3 different parts.' } },
+    ],
+  },
+  {
+    title: { pt: 'Montar bem', en: 'Building well' },
+    cards: [
+      { id: 'poder', title: { pt: 'Cada um no seu lugar', en: 'Everyone in their place' }, text: { pt: 'O piloto rende +{power}% na peça do poder dele e +{slot}% na parte do corpo em que é melhor.', en: 'A pilot does +{power}% on a part of their power and +{slot}% in their best body part.' } },
+      { id: 'set', title: { pt: 'Bônus de set', en: 'Set bonus' }, text: { pt: '3 peças do mesmo set dão metade do bônus. As 5 dão tudo.', en: '3 parts of the same set give half the bonus. All 5 give it in full.' } },
+      { id: 'energia', title: { pt: 'Conta de luz', en: 'Power bill' }, text: { pt: 'Piloto raro gasta mais energia. O do tronco não gasta e ainda aumenta o limite.', en: 'Rare pilots use more energy. The torso pilot uses none and raises the limit.' } },
+      { id: 'sincronia', title: { pt: 'Amigos de elenco', en: 'Castmates' }, text: { pt: 'Pilotos do mesmo anime dão casco e dano: {two}% com 2, {three}% com 3 e {five}% com 5.', en: 'Pilots from the same anime add hull and damage: {two}% with 2, {three}% with 3 and {five}% with 5.' } },
+    ],
+  },
+  {
+    title: { pt: 'Crescer', en: 'Growing' },
+    cards: [
+      { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. O máximo é {max}.', en: 'Two equal ones of the same level become one, a level higher. The top level is {max}.' } },
+      { id: 'mistura', title: { pt: 'Três diferentes viram surpresa', en: 'Three different ones, one surprise' }, text: { pt: 'Três do mesmo tipo e nível viram um sorteado, um nível acima.', en: 'Three of the same kind and level become a random one, a level higher.' } },
+      { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Universo completo: +{universe}. Dobra a cada nível.', en: 'Full set: +{set} coins per cycle. Full universe: +{universe}. Doubles with each level.' } },
+      { id: 'bicos', title: { pt: 'Bicos', en: 'Odd jobs' }, text: { pt: 'Piloto parado pode trabalhar por alguns ciclos e trazer moedas, peça ou outro piloto.', en: 'Idle pilots can work for a few cycles and bring coins, a part or another pilot.' } },
+    ],
+  },
+  {
+    title: { pt: 'Lutar', en: 'Fighting' },
+    cards: [
+      { id: 'luta', title: { pt: 'Ele briga sozinho', en: 'It fights on its own' }, text: { pt: 'Você monta, ele resolve. A arena fecha aos {press} segundos e a luta acaba em {max}.', en: 'You build, it handles the rest. The arena closes at {press} seconds and the fight ends by {max}.' } },
+      { id: 'campanha', title: { pt: 'Campanha', en: 'Campaign' }, text: { pt: '{stages} oponentes, um de cada vez. A primeira vitória em cada um paga moedas.', en: '{stages} opponents, one at a time. The first win against each one pays coins.' } },
+      { id: 'ranking', title: { pt: 'Ranking', en: 'Ranking' }, text: { pt: 'Lute contra robôs de outros jogadores por troféus. {paid} lutas por ciclo pagam moedas, e {wins} vitórias dão um piloto.', en: 'Fight other players’ mechas for trophies. {paid} fights per cycle pay coins, and {wins} wins earn a pilot.' } },
+      { id: 'desafio', title: { pt: 'Link de desafio', en: 'Challenge link' }, text: { pt: 'Copie o link do seu robô e mande para um amigo. Ele luta mesmo sem conta.', en: 'Copy your mecha link and send it to a friend. They can fight without an account.' } },
+    ],
+  },
+  {
+    title: { pt: 'Comunidade', en: 'Community' },
+    cards: [
+      { id: 'troca', title: { pt: 'Trocas', en: 'Trades' }, text: { pt: 'Até {side} itens de cada lado. Dá para aceitar, recusar ou responder. Vence em {hours} horas.', en: 'Up to {side} items on each side. Accept, decline or counter. Expires in {hours} hours.' } },
+      { id: 'leilao', title: { pt: 'Leilões', en: 'Auctions' }, text: { pt: 'As moedas saem no lance e voltam se alguém cobrir. A casa fica com {fee}% da venda.', en: 'Coins leave with your bid and return if you are outbid. The house keeps {fee}% of the sale.' } },
+      { id: 'trava', title: { pt: 'Trava', en: 'Lock' }, text: { pt: 'Ninguém pode pedir um item travado, e ele não some em fusão.', en: 'No one can ask for a locked item, and it cannot be lost in a fusion.' } },
+      { id: 'desejo', title: { pt: 'Lista de desejos', en: 'Wishlist' }, text: { pt: 'Marque o que procura. Quem tem consegue achar você, e você vê quem tem.', en: 'Mark what you are after. Owners can find you, and you can see who has it.' } },
+    ],
+  },
+]
+
+export const ABOUT = {
+  whatTitle: { pt: 'O que é', en: 'What it is' },
+  what: {
+    pt: '{game} é um jogo gratuito de fã: cinco pilotos de anime viram as partes de um robô, e os robôs brigam sozinhos. Não vende nada e não tem anúncio.',
+    en: '{game} is a free fan game: five anime pilots become the parts of a mecha, and the mechas fight on their own. It sells nothing and has no ads.',
+  },
+  fanTitle: { pt: 'Projeto de fã', en: 'Fan project' },
+  fan: {
+    pt: 'Não tem ligação com autores, estúdios, editoras ou donos das obras citadas. Nomes de personagens e de obras pertencem aos seus donos. O jogo não usa imagens dos personagens: cada piloto aparece só pelo nome e pelo símbolo do poder.',
+    en: 'It has no connection to the authors, studios, publishers or owners of the works mentioned. Character and work names belong to their owners. The game uses no character images: each pilot appears only by name and power symbol.',
+  },
+  dataTitle: { pt: 'De onde vêm os dados', en: 'Where the data comes from' },
+  data: {
+    pt: 'Nomes, obras e número de favoritos vêm do AniList. O jogo guarda uma cópia, e seu navegador não consulta o AniList enquanto você joga.',
+    en: 'Names, works and favorite counts come from AniList. The game keeps a copy, and your browser does not contact AniList while you play.',
+  },
+  anilist: { pt: 'Abrir o AniList', en: 'Open AniList' },
+  artTitle: { pt: 'Desenhos', en: 'Artwork' },
+  art: { pt: 'Robôs, cenários e ícones são originais, desenhados por código para este jogo.', en: 'Mechas, scenery and icons are original, drawn by code for this game.' },
+  accountTitle: { pt: 'Sua conta', en: 'Your account' },
+  account: {
+    pt: 'Com conta, o banco guarda seu e-mail, o nome de piloto, a coleção e as lutas. Os outros jogadores veem o nome, os troféus, o robô, os desejos e os itens que dá para trocar; o e-mail, não. Sem conta, tudo fica só neste navegador.',
+    en: 'With an account, the database stores your email, pilot name, collection and fights. Other players see your name, trophies, mecha, wishes and tradable items, but not your email. Without an account, everything stays in this browser only.',
+  },
+} as const satisfies Record<string, GameText>

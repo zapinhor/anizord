@@ -38,6 +38,7 @@ export const NAV = {
   gigs: { pt: 'Bicos', en: 'Odd jobs' },
   trades: { pt: 'Trocas', en: 'Trades' },
   auctions: { pt: 'Leilões', en: 'Auctions' },
+  guide: { pt: 'Como jogar', en: 'How to play' },
   about: { pt: 'Sobre', en: 'About' },
   login: { pt: 'Entrar', en: 'Sign in' },
   logout: { pt: 'Sair', en: 'Sign out' },

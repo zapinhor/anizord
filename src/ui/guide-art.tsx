@@ -1,0 +1,187 @@
+'use client'
+
+import type { ReactNode } from 'react'
+import type { ClassId } from '@/data/classes'
+import type { SetId } from '@/data/sets'
+import type { SlotId } from '@/data/slots'
+import type { GuideId } from '@/i18n/guide'
+import { wholeSet, type SetBySlot } from '@/render/svg'
+import { CoinIcon } from './bits'
+import { ClassBadge } from './class-icon'
+import { PartArt, RobotArt } from './robot-art'
+
+const INK = '#181324'
+const MIXED: SetBySlot = { cabeca: 'curinga', tronco: 'perfurador', bracoDireito: 'farol', bracoEsquerdo: 'guardiao', pernas: 'relampago' }
+
+/** Desenho simples no traço do jogo: contorno grosso e cor chapada. */
+function Sketch({ children, className = 'w-24 min-w-0' }: { children: ReactNode; className?: string }) {
+  return (
+    <svg viewBox="0 0 120 80" aria-hidden="true" className={className} stroke={INK} strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" fill="none">
+      {children}
+    </svg>
+  )
+}
+
+const Row = ({ children }: { children: ReactNode }) => <div className="flex w-full items-center justify-center gap-2 text-ink">{children}</div>
+const Sign = ({ children }: { children: string }) => <span className="shrink-0 font-display text-4xl whitespace-nowrap">{children}</span>
+const Part = ({ set, slot }: { set: SetId; slot: SlotId }) => <PartArt set={set} slot={slot} className="w-20 min-w-0" />
+const Power = ({ id }: { id: ClassId }) => <ClassBadge id={id} className="w-14 min-w-0" />
+const Level = ({ value }: { value: number }) => <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink font-display text-xl text-gold">{value}</span>
+const Fighter = ({ set, flip = false }: { set: SetId; flip?: boolean }) => <RobotArt sets={wholeSet(set)} label="" className={`w-24 min-w-0 ${flip ? '-scale-x-100' : ''}`} />
+const Sheet = ({ children }: { children: ReactNode }) => <span className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg border-3 border-ink bg-white">{children}</span>
+
+const ART: Readonly<Record<GuideId, () => ReactNode>> = {
+  robo: () => <RobotArt sets={MIXED} label="" className="w-36" />,
+  ciclo: () => (
+    <Row>
+      <Sketch>
+        <circle cx="60" cy="40" r="32" fill="#fff" />
+        <path d="M60 40V8a32 32 0 0 1 27.7 48z" fill="#53FFDF" />
+        <path d="M60 18v22l14 9M60 8v5M92 40h-5M60 72v-5M28 40h5" />
+      </Sketch>
+      <CoinIcon className="size-14 shrink-0" />
+    </Row>
+  ),
+  caixa: () => (
+    <Sketch className="w-44">
+      <path d="M28 34l32-12 32 12v30L60 76 28 64z" fill="#FFC01C" />
+      <path d="M60 46l32-12v30L60 76z" fill="#E48A00" />
+      <path d="M28 34l32 12 32-12M60 46v30M28 34l-10-10 32-12 10 10M92 34l10-10L70 12 60 22" fill="#FFF0D2" />
+      <path d="M60 10V2M44 9l-4-6M76 9l4-6" />
+    </Sketch>
+  ),
+  loja: () => (
+    <Row>
+      <Power id="caos" />
+      <Power id="laser" />
+      <Part set="farol" slot="bracoDireito" />
+    </Row>
+  ),
+  poder: () => (
+    <Row>
+      <Power id="resistencia" />
+      <Sign>+</Sign>
+      <Part set="guardiao" slot="bracoEsquerdo" />
+    </Row>
+  ),
+  set: () => <RobotArt sets={wholeSet('espectro')} label="" className="w-36" />,
+  energia: () => (
+    <Sketch className="w-44">
+      <path d="M22 22h68v36H22zM90 32h8v16h-8" fill="#fff" />
+      <path d="M28 28h12v24H28zM44 28h12v24H44z" fill="#53FFDF" />
+      <path d="M78 26L64 42h9l-3 13 14-16h-9z" fill="#FFC01C" strokeWidth="3" />
+    </Sketch>
+  ),
+  sincronia: () => (
+    <Row>
+      <Power id="velocidade" />
+      <Power id="ataque" />
+      <Power id="magia" />
+    </Row>
+  ),
+  par: () => (
+    <Row>
+      <Part set="curinga" slot="cabeca" />
+      <Sign>×2 =</Sign>
+      <Level value={2} />
+    </Row>
+  ),
+  mistura: () => (
+    <Row>
+      <Power id="cura" />
+      <Power id="maldicao" />
+      <Power id="caos" />
+      <Sign>?</Sign>
+    </Row>
+  ),
+  album: () => (
+    <Sketch className="w-44">
+      <path d="M44 4h14l8 24H50zM76 4H62l-8 24h16z" fill="#FF5924" />
+      <path d="M60 24l22 11v22L60 76 38 57V35z" fill="#53FFDF" />
+      <path d="M60 34v32M48 42l12 7 12-7" strokeWidth="3" />
+    </Sketch>
+  ),
+  bicos: () => (
+    <Row>
+      <Power id="velocidade" />
+      <Sketch>
+        <path d="M24 28h72v42H24z" fill="#E0A066" />
+        <path d="M46 28V16h28v12M24 46h72" />
+        <path d="M54 42h12v10H54z" fill="#FFC01C" />
+      </Sketch>
+    </Row>
+  ),
+  luta: () => (
+    <Row>
+      <Fighter set="perfurador" />
+      <Fighter set="guardiao" flip />
+    </Row>
+  ),
+  campanha: () => (
+    <Row>
+      <Level value={1} />
+      <Level value={2} />
+      <Level value={3} />
+      <Fighter set="campanario" flip />
+    </Row>
+  ),
+  ranking: () => (
+    <Sketch className="w-44">
+      <path d="M40 10h40v22a20 20 0 0 1-40 0z" fill="#FFC01C" />
+      <path d="M40 16H26v6a14 14 0 0 0 14 14M80 16h14v6a14 14 0 0 1-14 14M60 52v12M42 72h36v-8H42z" />
+    </Sketch>
+  ),
+  desafio: () => (
+    <Row>
+      <Fighter set="relampago" />
+      <Sketch>
+        <path d="M52 50l-10 10a13 13 0 0 1-18-18l14-14a13 13 0 0 1 18 0M68 30l10-10a13 13 0 0 1 18 18L82 52a13 13 0 0 1-18 0M48 52l24-24" strokeWidth="7" />
+      </Sketch>
+    </Row>
+  ),
+  troca: () => (
+    <Row>
+      <Part set="socorro" slot="cabeca" />
+      <Sketch>
+        <path d="M20 28h62l-14-14M100 54H38l14 14" strokeWidth="8" />
+      </Sketch>
+      <Part set="farol" slot="cabeca" />
+    </Row>
+  ),
+  leilao: () => (
+    <Row>
+      <Part set="espectro" slot="tronco" />
+      <Sketch>
+        <path d="M34 24l22-16 22 30-22 16z" fill="#E0A066" />
+        <path d="M66 38l34 24" strokeWidth="9" />
+        <path d="M22 72h48" strokeWidth="8" />
+      </Sketch>
+    </Row>
+  ),
+  trava: () => (
+    <Row>
+      <Sheet>
+        <PartArt set="guardiao" slot="cabeca" className="w-14" />
+      </Sheet>
+      <Sketch>
+        <path d="M44 36V24a16 16 0 0 1 32 0v12" strokeWidth="7" />
+        <path d="M34 36h52v38H34z" fill="#FFC01C" />
+        <path d="M60 50v10" strokeWidth="7" />
+      </Sketch>
+    </Row>
+  ),
+  desejo: () => (
+    <Row>
+      <Sheet>
+        <Power id="laser" />
+      </Sheet>
+      <Sketch>
+        <path d="M60 6l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#FFC01C" />
+      </Sketch>
+    </Row>
+  ),
+}
+
+export function GuideArt({ id }: { id: GuideId }) {
+  return <div className="halftone flex h-40 items-center justify-center overflow-hidden px-3">{ART[id]()}</div>
+}

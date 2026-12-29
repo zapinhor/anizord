@@ -15,6 +15,7 @@ import * as workshop from '@/i18n/workshop'
 import * as battle from '@/i18n/battle'
 import * as systems from '@/i18n/systems'
 import { JOBS } from '@/data/jobs'
+import * as guide from '@/i18n/guide'
 import * as ranking from '@/i18n/ranking'
 import { ERRORS, NAV, UI } from '@/i18n/ui'
 
@@ -28,7 +29,7 @@ function collect(value: unknown): GameText[] {
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 
 describe('textos em português e inglês', () => {
-  const texts = collect([UI, NAV, ERRORS, { ...account }, { ...collection }, { ...market }, { ...workshop }, { ...battle }, { ...ranking }, { ...systems }, JOBS, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
+  const texts = collect([UI, NAV, ERRORS, { ...account }, { ...collection }, { ...market }, { ...workshop }, { ...battle }, { ...ranking }, { ...systems }, { ...guide }, JOBS, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
 
   it('todo texto tem as duas versões preenchidas', () => {
     expect(texts.length).toBeGreaterThan(200)

@@ -37,7 +37,7 @@ const GROUPS: readonly { readonly label: GameText; readonly entries: readonly En
       { href: '/leiloes/', label: NAV.auctions, icon: 'martelo' },
     ],
   },
-  { label: NAV.otherGroup, entries: [{ href: '/sobre/', label: NAV.about, icon: 'info' }] },
+  { label: NAV.otherGroup, entries: [{ href: '/como-jogar/', label: NAV.guide, icon: 'ajuda' }, { href: '/sobre/', label: NAV.about, icon: 'info' }] },
 ]
 const BOTTOM = [HOME, WORKSHOP, FIGHT, SHOP]
 
