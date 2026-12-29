@@ -9,6 +9,8 @@ import { SLOT_LABELS } from '@/data/slots'
 import type { GameText } from '@/data/text'
 import { detectLang, isLang, translate } from '@/i18n/translate'
 import * as account from '@/i18n/account'
+import * as collection from '@/i18n/collection'
+import * as market from '@/i18n/market'
 import { ERRORS, NAV, UI } from '@/i18n/ui'
 
 /** Junta todo objeto { pt, en } que existir dentro dos dados. */
@@ -21,7 +23,7 @@ function collect(value: unknown): GameText[] {
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 
 describe('textos em português e inglês', () => {
-  const texts = collect([UI, NAV, ERRORS, { ...account }, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
+  const texts = collect([UI, NAV, ERRORS, { ...account }, { ...collection }, { ...market }, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
 
   it('todo texto tem as duas versões preenchidas', () => {
     expect(texts.length).toBeGreaterThan(200)

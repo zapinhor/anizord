@@ -5,6 +5,7 @@ import { jwt } from 'better-auth/plugins'
 import { spawn } from 'node:child_process'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http'
+import { greet, seedNeighbours } from './lib/dev-neighbours'
 import { LocalDb } from './lib/local-db'
 
 /**
@@ -16,6 +17,7 @@ const SITE = 'http://localhost:3000'
 const BASE = `http://localhost:${PORT}`
 
 const db = await LocalDb.create()
+const neighbours = await seedNeighbours(db)
 const auth = betterAuth({
   baseURL: BASE,
   basePath: '/auth',
@@ -44,7 +46,10 @@ async function handleRpc(request: IncomingMessage, response: ServerResponse, nam
   const { payload } = await auth.api.verifyJWT({ body: { token } })
   if (!payload?.sub) return send(response, 401, { message: 'JWT inválido' })
   try {
-    send(response, 200, await db.rpc(payload.sub, name, JSON.parse((await readBody(request)) || '{}') as Record<string, unknown>))
+    const args = JSON.parse((await readBody(request)) || '{}') as Record<string, unknown>
+    const result = await db.rpc(payload.sub, name, args)
+    if (name === 'start_game') await greet(db, neighbours, payload.sub, String(args.p_name))
+    send(response, 200, result)
   } catch (error) {
     const { code, message } = error as { code?: string; message?: string }
     send(response, code === '42501' ? 403 : 400, { code: code ?? 'XX000', message: message ?? 'erro' })

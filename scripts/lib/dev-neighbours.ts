@@ -1,0 +1,54 @@
+import { randomUUID } from 'node:crypto'
+import { SET_IDS } from '@/data/sets'
+import { SLOT_IDS } from '@/data/slots'
+import { PILOTS } from '@/data/pilots'
+import type { LocalDb } from './local-db'
+
+/** Jogadores fictícios do servidor local, para testar trocas, leilões e ranking. */
+const NAMES = ['Bolacha', 'TioParafuso', 'DonaFaisca'] as const
+const COINS = 5000
+
+export interface Neighbour {
+  readonly id: string
+  readonly items: readonly string[]
+}
+
+async function give(db: LocalDb, owner: string, kind: 'piloto' | 'peca', ref: string, level: number): Promise<string> {
+  const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, false) as id', [owner, kind, ref, level])
+  const id = rows[0]?.id
+  if (!id) throw new Error('item não criado')
+  return id
+}
+
+const partRef = (index: number) => `${SET_IDS[index % SET_IDS.length] ?? 'guardiao'}:${SLOT_IDS[index % SLOT_IDS.length] ?? 'cabeca'}`
+
+export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
+  const neighbours: Neighbour[] = []
+  for (const [index, name] of NAMES.entries()) {
+    const id = randomUUID()
+    await db.rpc(id, 'start_game', { p_name: name })
+    await db.pg.query('update game.player set trophies = trophies + $2, wins = $3 where id = $1', [id, 40 - index * 30, 9 - index * 2])
+    const pilot = PILOTS[index * 4]
+    const items = [
+      await give(db, id, 'piloto', String(pilot?.id), 1),
+      await give(db, id, 'peca', partRef(index), 2),
+      await give(db, id, 'peca', partRef(index + 3), 1),
+      await give(db, id, 'peca', partRef(index + 9), 3),
+    ]
+    await db.rpc(id, 'create_auction', { p_item: items[0], p_price: 120 + index * 80, p_hours: 4 })
+    await db.rpc(id, 'create_auction', { p_item: items[1], p_price: 40, p_hours: 12 })
+    neighbours.push({ id, items: items.slice(2) })
+  }
+  return neighbours
+}
+
+/** Quem chega ganha moedas, itens repetidos para fundir e uma proposta de troca. */
+export async function greet(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
+  await db.pg.query('update game.player set coins = $2, pending = 53 where id = $1', [player, COINS])
+  const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
+  await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
+  await give(db, player, 'peca', 'farol:cabeca', 1)
+  await give(db, player, 'peca', 'socorro:pernas', 1)
+  const sender = neighbours[0]
+  if (sender?.items[0]) await db.rpc(sender.id, 'create_offer', { p_player: name, p_give: [sender.items[0]], p_want: [gift] })
+}

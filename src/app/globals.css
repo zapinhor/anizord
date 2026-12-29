@@ -12,6 +12,11 @@
   --color-gold: #ffc01c;
   --color-energy: #53ffdf;
   --color-alert: #ff9d85;
+  --color-comum: #c9bbc6;
+  --color-raro: #5bb8ff;
+  --color-epico: #ee7ade;
+  --color-lendario: #ffc01c;
+  --color-peca: #e0c7a5;
   --font-display: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
   --font-sans: var(--font-barlow), 'Arial Narrow', sans-serif;
   --shadow-block: 0 4px 0 #0d0916;
