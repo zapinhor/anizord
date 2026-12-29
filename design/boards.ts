@@ -1,7 +1,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { EDITION_IDS, EDITIONS, skinOf, type EditionId } from '../src/data/editions'
+import { ROMAN } from '../src/data/levels'
 import { SET_IDS, SETS, type SetId } from '../src/data/sets'
 import { SLOT_IDS, SLOT_LABELS, type SlotId } from '../src/data/slots'
+import { effectSvg } from '../src/render/card-effect'
+import { FRAME_COLORS, frameSvg, type FrameId } from '../src/render/card-frame'
 import { partSvg, robotSvg, wholeSet } from '../src/render/svg'
+import { JokerArt } from '../src/ui/joker-art'
 
 /** Gera as pranchetas do canvas "Anizord: robôs e telas" com o mesmo desenho do jogo. */
 const out = process.argv[2]
@@ -96,5 +103,22 @@ const auctions = phone('Anizord: leilões', `${phoneTop('Leilões')}
 <main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 14px">${button('Anunciar um item')}${lots.map(([set, slot, level, price, time]) => `<section style="${PANEL}; padding: 10px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center">${icon(set, slot, 92)}<div style="display: flex; flex-direction: column; gap: 5px"><h2 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.15">${SLOT_LABELS[slot].pt} ${SETS[set].label.pt}</h2><span style="color: #C9BBC6">Nível ${level}. Termina em ${time}</span><div style="display: flex; justify-content: space-between; align-items: center">${coin(price)}<span style="background: #53FFDF; color: #181324; border-radius: 10px; padding: 9px 14px; font-weight: 700">Dar lance</span></div></div></section>`).join('')}</main>
 ${phoneNav('Menu')}`)
 
-const boards = { Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions }
+/** Imagem embutida: cada desenho fica isolado, sem conflito de ids na prancheta. */
+const picture = (svg: string, style: string) => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(svg)}" style="position: absolute; ${style}">`
+const STAGES: Readonly<Record<EditionId, string>> = { aurora: '#D5F7F0', blindada: '#DCE5F0', magma: '#FFD38A', eclipse: '#E7C6FF' }
+const card = (frame: FrameId, art: string, tag: string, name: string, detail: string, edition: EditionId | null) => `<div style="position: relative; width: 176px; height: 264px">
+<div style="position: absolute; inset: 4% 6%; overflow: hidden; border-radius: 7px; ${edition ? `background: ${STAGES[edition]}` : STAGE}">${art}<div style="position: absolute; left: 0; right: 0; bottom: 0; min-height: 21%; padding: 4px 9px 7px 14px; box-sizing: border-box; background: #0D0916; border-top: 3px solid ${FRAME_COLORS[frame].base}"><b style="display: block; font-size: 17px; line-height: 1.1">${name}</b><span style="color: #C9BBC6; font-size: 14px">${detail}</span></div></div>
+${picture(frameSvg(frame), 'left: -6%; top: -4%; width: 112%; height: 108%')}<span style="position: absolute; top: 7%; ${edition && tag !== 'S' ? 'left' : 'right'}: 9%; padding: 0 6px; background: ${FRAME_COLORS[frame].light}; color: #0D0916; border: 2px solid #0D0916; border-radius: 6px; font-size: 14px; font-weight: 700">${tag}</span></div>`
+const partArt = (set: SetId, slot: SlotId, edition: EditionId | null) =>
+  `<div style="padding: 16% 6% 0">${partSvg(skinOf(set, edition), slot, 'width="142" height="142" aria-hidden="true"')}</div>${edition ? picture(effectSvg(edition), 'inset: 0; width: 100%; height: 100%') : ''}`
+const jokerArt = (edition: EditionId | null) => `<div style="position: absolute; inset: 0 0 20%">${renderToStaticMarkup(createElement(JokerArt, { edition })).replace('<svg', '<svg width="100%" height="100%"')}</div>`
+const row = (title: string, text: string, cards: string) =>
+  `<section style="display: flex; flex-direction: column; gap: 18px"><div><h2 style="margin: 0; ${DISPLAY}; font-size: 24px">${title}</h2><p style="margin: 2px 0 0; color: #C9BBC6">${text}</p></div><div style="display: grid; grid-template-columns: repeat(5, 176px); gap: 58px">${cards}</div></section>`
+const cardsBoard = page('Anizord: cartas', 1280, 1240, `padding: 36px 64px; display: flex; flex-direction: column; gap: 34px">
+<h1 style="margin: 0; ${DISPLAY}; font-size: 34px; line-height: 1.1">Cartas: níveis, especiais e coringas</h1>
+${row('Níveis I a V', 'A moldura muda com o nível. Os pacotes só trazem nível I.', ([1, 2, 3, 4, 5] as const).map((level) => card(level, partArt('guardiao', 'cabeca', null), `NV ${ROMAN[level - 1]}`, 'Cabeça', 'Guardião', null)).join(''))}
+${row('Especiais', 'Não têm nível: mostram S e rendem um valor próprio.', EDITION_IDS.map((edition) => card(edition, partArt('guardiao', 'cabeca', edition), 'S', EDITIONS[edition].label.pt, `Rende ${EDITIONS[edition].partIncome} por ciclo`, edition)).join(''))}
+${row('Coringas', 'O comum vale uma cópia. Os outros são raríssimos e só fundem com uma carta do nível exato.', [card('coringa', jokerArt(null), 'Comum', 'Coringa', 'Vale uma cópia', null), ...EDITION_IDS.map((edition) => card(edition, jokerArt(edition), EDITIONS[edition].label.pt, 'Coringa', `Funde com nível ${ROMAN[EDITIONS[edition].level - 1]}`, edition))].join(''))}`)
+
+const boards = { Cartas: cardsBoard, Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions }
 for (const [name, html] of Object.entries(boards)) writeFileSync(`${out}/project/${name}.dc.html`, html)
