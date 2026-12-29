@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { EDITION_IDS, EDITIONS } from '@/data/editions'
-import { fusionCount } from '@/state/fusion'
+import { fusionCount, planOf } from '@/state/fusion'
 import { incomeOf } from '@/state/items'
 import { openDb, robotSlots, type ItemRow, type Player } from './helpers'
 
@@ -100,11 +100,18 @@ describe('fundir todas', () => {
     await iris.call('set_lock', { p_item: locked, p_locked: true })
     const before = await iris.state()
     const expected = fusionCount(before.items)
+    const plans = planOf(before.items)
     const { count, items } = await iris.call<{ count: number; items: ItemRow[] }>('fuse_all', {})
     expect(count).toBe(expected)
     expect(items.filter(({ ref }) => ref === 'farol:cabeca').map(({ level }) => level)).toEqual([4])
     const after = await iris.state()
     expect(fusionCount(after.items)).toBe(0)
+    // O pop-up promete exatamente o que o banco faz.
+    const shape = (list: readonly { ref: string; level: number; special?: boolean }[]) => list.map(({ ref, level, special }) => `${ref}:${level}:${String(special)}`).sort()
+    const gone = before.items.filter(({ id }) => after.items.every((item) => item.id !== id))
+    const born = after.items.filter(({ id }) => before.items.every((item) => item.id !== id))
+    expect(shape(plans.flatMap(({ used }) => used))).toEqual(shape(gone))
+    expect(shape(plans.flatMap(({ made }) => made))).toEqual(shape(born))
     expect(after.items.filter(({ ref, level }) => ref === '40' && level === 5).length).toBe(before.items.filter(({ ref, level }) => ref === '40' && level === 5).length)
     expect(after.items.filter(({ kind }) => kind === 'coringa')).toHaveLength(2)
     expect(after.items.filter(({ edition }) => edition)).toHaveLength(2)

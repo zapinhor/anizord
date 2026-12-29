@@ -7,17 +7,18 @@ import { FUSION } from '@/i18n/collection'
 import { EDITION } from '@/i18n/editions'
 import { FILTERS } from '@/i18n/filters'
 import { PACKS } from '@/i18n/packs'
-import { NAV, UI } from '@/i18n/ui'
+import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { GameState, Item } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
-import { canFuse, copiesOf, fits, fusionCount, place } from '@/state/fusion'
+import { canFuse, copiesOf, fits, place, planOf } from '@/state/fusion'
 import { knownOf, stacksOf } from '@/state/items'
 import { act } from '@/state/session'
-import { Dialog, ErrorNote } from './bits'
+import { ErrorNote } from './bits'
 import { Button } from './button'
 import { CardFilterBar } from './card-filters'
+import { FuseAllDialog } from './fuse-all-dialog'
 import { FusionTable } from './fusion-table'
 import { ItemCard } from './item-card'
 import { openingOf, type Opening } from './opening'
@@ -73,7 +74,8 @@ function Fusion({ game }: { game: GameState }) {
 
   const free = useMemo(() => items.filter(canFuse), [items])
   const jokers = free.filter(({ kind }) => kind === 'coringa')
-  const total = useMemo(() => fusionCount(items), [items])
+  const plans = useMemo(() => planOf(items), [items])
+  const total = plans.reduce((sum, { fusions }) => sum + fusions, 0)
   const chosen = picked.flatMap((id) => free.find((item) => item.id === id) ?? [])
 
   const copies = useMemo(() => {
@@ -143,19 +145,7 @@ function Fusion({ game }: { game: GameState }) {
           </Button>
         )}
       </section>
-      {asking && (
-        <Dialog title={t(FUSION.allTitle)} onClose={() => setAsking(false)}>
-          <p className="text-lg">{t(FUSION.allText, { count: total })}</p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Button tone="gold" onClick={fuseAll}>
-              {t(FUSION.all)} ({total})
-            </Button>
-            <Button tone="plain" onClick={() => setAsking(false)}>
-              {t(UI.cancel)}
-            </Button>
-          </div>
-        </Dialog>
-      )}
+      {asking && <FuseAllDialog plans={plans} total={total} onConfirm={fuseAll} onClose={() => setAsking(false)} />}
       {result && <OpeningScene title={result.title} note={result.note} wrapped={{ used: result.used }} opening={result.opening} onClose={() => setResult(null)} />}
     </div>
   )

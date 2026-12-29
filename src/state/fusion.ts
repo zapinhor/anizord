@@ -24,26 +24,52 @@ export function copiesOf(items: readonly Item[]): Stack[] {
   })
 }
 
-/** Quantas fusões de pares dá para fazer agora, contando as que nascem das próprias fusões. Mesma conta de fuse_all. */
-export function fusionCount(items: readonly Item[]): number {
-  const copies = new Map<string, number[]>()
+export interface FusionPlan {
+  readonly key: string
+  /** Cartas da coleção que somem. */
+  readonly used: readonly Item[]
+  /** O que sobra no lugar delas, já no nível final. */
+  readonly made: readonly Item[]
+  readonly fusions: number
+}
+
+/** O que o "Fundir todas" faz com cada carta, contando os pares que nascem das próprias fusões. Mesma conta de fuse_all. */
+export function planOf(items: readonly Item[]): FusionPlan[] {
+  const cards = new Map<string, Item[]>()
   for (const item of items) {
     if (item.kind === 'coringa' || !canFuse(item) || !knownOf(item)) continue
     const key = `${item.kind}:${item.ref}`
-    const levels = copies.get(key) ?? Array.from({ length: MAX_LEVEL }, () => 0)
-    levels[item.level - 1] = (levels[item.level - 1] ?? 0) + 1
-    copies.set(key, levels)
+    const same = cards.get(key)
+    if (same) same.push(item)
+    else cards.set(key, [item])
   }
-  let total = 0
-  for (const levels of copies.values()) {
-    let risen = 0
-    for (const count of levels.slice(0, MAX_LEVEL - 1)) {
-      risen = Math.floor((count + risen) / 2)
-      total += risen
+  return [...cards].flatMap(([key, same]) => {
+    const used: Item[] = []
+    const made: Item[] = []
+    let risen: Item[] = []
+    let fusions = 0
+    for (let level = 1; level < MAX_LEVEL; level += 1) {
+      const own = same.filter((item) => item.level === level)
+      const pool = [...own, ...risen].sort((a, b) => Number(b.special ?? false) - Number(a.special ?? false))
+      const pairs = Math.floor(pool.length / 2)
+      const gone = pool.slice(0, pairs * 2)
+      used.push(...gone.filter((item) => own.includes(item)))
+      made.push(...risen.filter((item) => !gone.includes(item)))
+      // Brilhantes na frente: cada uma faz par com uma comum enquanto houver, e o par sai brilhante.
+      risen = gone.slice(0, pairs).map((item, index) => ({
+        ...item,
+        id: `${key}:${level + 1}:${index}`,
+        level: level + 1,
+        bound: item.bound || (gone[index + pairs]?.bound ?? false),
+      }))
+      fusions += pairs
     }
-  }
-  return total
+    return fusions > 0 ? [{ key, used, made: [...made, ...risen], fusions }] : []
+  })
 }
+
+/** Quantas fusões de pares dá para fazer agora. */
+export const fusionCount = (items: readonly Item[]) => planOf(items).reduce((total, { fusions }) => total + fusions, 0)
 
 export type Recipe = 'par' | 'mistura' | 'coringa' | 'especial'
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { GAME_TEXT } from './text'
 import type { Item } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks } from '@/state/filters'
-import { copiesOf, fits, fusionCount, place, recipeOf, resultOf } from '@/state/fusion'
+import { copiesOf, fits, fusionCount, place, planOf, recipeOf, resultOf } from '@/state/fusion'
 import { stacksOf } from '@/state/items'
 
 let next = 0
@@ -60,6 +60,17 @@ describe('quantas fusões dá para fazer', () => {
     expect(fusionCount([card('17'), card('17', 1, { special: true })])).toBe(1)
     expect(fusionCount([card('17'), card('17', 1, { locked: true }), card('40'), card('40', 1, { busy: 'robo' })])).toBe(0)
     expect(fusionCount([card('17', 5), card('17', 5), joker(), joker(), card('27', 3, { edition: 'aurora' }), card('27', 3, { edition: 'aurora' })])).toBe(0)
+  })
+
+  it('mostra só as cartas que somem e o que nasce delas', () => {
+    const foil = card('17', 1, { special: true })
+    const [plan, ...rest] = planOf([card('17'), card('17'), card('17'), card('17'), foil, card('17', 2), card('40')])
+    expect(rest).toEqual([])
+    // Das 5 de nível 1 sobra uma comum; as 2 de nível 2 que nascem fundem com a que já existia, e sobra uma.
+    expect(plan?.used).toHaveLength(5)
+    expect(plan?.used).toContain(foil)
+    expect(plan?.made.map(({ level, special }) => [level, special]).sort()).toEqual([[2, false], [3, true]])
+    expect(plan?.fusions).toBe(3)
   })
 })
 

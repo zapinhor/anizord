@@ -8,7 +8,7 @@ import type { LocalDb } from './local-db'
 
 /** Jogadores fictícios do servidor local, para testar trocas, leilões e ranking. */
 const NAMES = ['Bolacha', 'TioParafuso', 'DonaFaisca'] as const
-const COINS = 5000
+const COINS = 20_000
 
 export interface Neighbour {
   readonly id: string
@@ -58,6 +58,9 @@ export async function greet(db: LocalDb, neighbours: readonly Neighbour[], playe
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'farol:cabeca', 1)
+  // Repetidas para o "Fundir todas": uma em cascata, uma com brilhante e outras simples.
+  for (let copy = 0; copy < 5; copy++) await give(db, player, 'piloto', String(PILOTS[20]?.id), 1)
+  for (const index of [22, 24, 26, 28]) for (let copy = 0; copy < 2; copy++) await give(db, player, 'piloto', String(PILOTS[index]?.id), 1, index === 22 && copy === 0)
   await give(db, player, 'peca', 'socorro:pernas', 1)
   await give(db, player, 'piloto', String(PILOTS[0]?.id), 1, true)
   for (let index = 0; index < 3; index++) await give(db, player, 'coringa', 'coringa', 1)
