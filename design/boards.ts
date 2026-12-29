@@ -9,56 +9,13 @@ import { effectSvg } from '../src/render/card-effect'
 import { FRAME_COLORS, frameSvg, type FrameId } from '../src/render/card-frame'
 import { partSvg, robotSvg, wholeSet } from '../src/render/svg'
 import { JokerArt } from '../src/ui/joker-art'
+import { button, coin, DISPLAY, icon, mixed, page, PANEL, phone, phoneNav, phoneTop, picture, STAGE } from './kit'
+import { placeBoards } from './places'
 
 /** Gera as pranchetas do canvas "Anizord: robôs e telas" com o mesmo desenho do jogo. */
 const out = process.argv[2]
 if (!out) throw new Error('Uso: npx tsx design/boards.ts <pasta>')
 mkdirSync(`${out}/project`, { recursive: true })
-
-const DISPLAY = `font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; letter-spacing: .01em`
-const PANEL = 'background: #302640; border: 3px solid #0D0916; border-radius: 14px; box-shadow: 0 5px 0 #0D0916'
-const mixed: Readonly<Record<SlotId, SetId>> = { cabeca: 'farol', tronco: 'guardiao', bracoDireito: 'curinga', bracoEsquerdo: 'relampago', pernas: 'espectro' }
-
-/** Fundo claro com retícula: no escuro o contorno do robô some. */
-const STAGE = 'background: radial-gradient(circle, #E9CFA6 1.6px, transparent 2px) 0 0 / 11px 11px, #FFF0D2'
-
-const page = (title: string, w: number, h: number, body: string) => `<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<title>${title}</title>
-<script src="./support.js"></script>
-</head>
-<body>
-<x-dc>
-<helmet>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&amp;family=Barlow+Semi+Condensed:wght@500;600;700&amp;display=swap">
-<style>
-body{margin:0}
-a{color:#FFC01C}a:hover{color:#FFE08A}
-</style>
-</helmet>
-<div style="width: ${w}px; height: ${h}px; box-sizing: border-box; overflow: hidden; background: #181324; color: #fff; font: 600 16px/1.35 'Barlow Semi Condensed', 'Arial Narrow', sans-serif; ${body}
-</div>
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":${w},"height":${h}}}'>
-class Component extends DCLogic {
-renderVals() { return {}; }
-}
-</script>
-</body>
-</html>
-`
-const icon = (set: SetId, slot: SlotId, size: number) => partSvg(set, slot, `width="${size}" height="${size}" aria-hidden="true" style="${STAGE}; border-radius: 9px; padding: 5px; box-sizing: border-box; justify-self: center"`)
-const button = (text: string, color = '#FF5924', ink = '#181324', extra = '') =>
-  `<div style="display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; background: ${color}; color: ${ink}; border: 3px solid #0D0916; border-radius: 14px; box-shadow: 0 5px 0 #0D0916; font-weight: 700; font-size: 18px; ${extra}">${text}</div>`
-const coin = (amount: string) =>
-  `<span style="display: inline-flex; align-items: center; gap: 7px; background: #0D0916; border-radius: 99px; padding: 5px 14px 5px 6px; font-weight: 700; font-size: 17px; color: #FFC01C"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="#FFC01C" stroke="#8A5B00" stroke-width="2"></circle><path d="M11 6L12.6 9.6L16.4 9.9L13.5 12.4L14.4 16.1L11 14L7.6 16.1L8.5 12.4L5.6 9.9L9.4 9.6Z" fill="#8A5B00"></path></svg>${amount}</span>`
-const phone = (title: string, body: string) => page(title, 390, 844, `display: flex; flex-direction: column">\n${body}`)
-const phoneTop = (title: string, coins = '1.240') =>
-  `<header style="display: flex; justify-content: space-between; align-items: center; padding: 18px 16px 12px"><h1 style="margin: 0; ${DISPLAY}; font-size: 26px; line-height: 1.1">${title}</h1>${coin(coins)}</header>`
-const phoneNav = (active: string) =>
-  `<nav aria-label="Principal" style="flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); height: 66px; background: #0D0916; border-top: 3px solid #0D0916">${['Início', 'Oficina', 'Lutar', 'Loja', 'Menu'].map((name) => `<span style="display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700; color: ${name === active ? '#FFC01C' : '#C9BBC6'}">${name}</span>`).join('')}</nav>`
 
 const mechas = page('Anizord: 8 mechas', 1280, 880, `padding: 32px; display: flex; flex-direction: column; gap: 18px">
 <h1 style="margin: 0; ${DISPLAY}; font-size: 34px; line-height: 1.1">8 sets, 40 peças, qualquer mistura</h1>
@@ -103,8 +60,6 @@ const auctions = phone('Anizord: leilões', `${phoneTop('Leilões')}
 <main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 14px">${button('Anunciar um item')}${lots.map(([set, slot, level, price, time]) => `<section style="${PANEL}; padding: 10px 14px; display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center">${icon(set, slot, 92)}<div style="display: flex; flex-direction: column; gap: 5px"><h2 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.15">${SLOT_LABELS[slot].pt} ${SETS[set].label.pt}</h2><span style="color: #C9BBC6">Nível ${level}. Termina em ${time}</span><div style="display: flex; justify-content: space-between; align-items: center">${coin(price)}<span style="background: #53FFDF; color: #181324; border-radius: 10px; padding: 9px 14px; font-weight: 700">Dar lance</span></div></div></section>`).join('')}</main>
 ${phoneNav('Menu')}`)
 
-/** Imagem embutida: cada desenho fica isolado, sem conflito de ids na prancheta. */
-const picture = (svg: string, style: string) => `<img alt="" src="data:image/svg+xml,${encodeURIComponent(svg)}" style="position: absolute; ${style}">`
 const STAGES: Readonly<Record<EditionId, string>> = { aurora: '#D5F7F0', blindada: '#DCE5F0', magma: '#FFD38A', eclipse: '#E7C6FF' }
 const card = (frame: FrameId, art: string, tag: string, name: string, detail: string, edition: EditionId | null) => `<div style="position: relative; width: 176px; height: 264px">
 <div style="position: absolute; inset: 4% 6%; overflow: hidden; border-radius: 7px; ${edition ? `background: ${STAGES[edition]}` : STAGE}">${art}<div style="position: absolute; left: 0; right: 0; bottom: 0; min-height: 21%; padding: 4px 9px 7px 14px; box-sizing: border-box; background: #0D0916; border-top: 3px solid ${FRAME_COLORS[frame].base}"><b style="display: block; font-size: 17px; line-height: 1.1">${name}</b><span style="color: #C9BBC6; font-size: 14px">${detail}</span></div></div>
@@ -120,5 +75,5 @@ ${row('Níveis I a V', 'A moldura muda com o nível. Os pacotes só trazem níve
 ${row('Especiais', 'Não têm nível: mostram S e rendem um valor próprio.', EDITION_IDS.map((edition) => card(edition, partArt('guardiao', 'cabeca', edition), 'S', EDITIONS[edition].label.pt, `Rende ${EDITIONS[edition].partIncome} por ciclo`, edition)).join(''))}
 ${row('Coringas', 'O comum vale uma cópia. Os outros são raríssimos e só fundem com uma carta do nível exato.', [card('coringa', jokerArt(null), 'Comum', 'Coringa', 'Vale uma cópia', null), ...EDITION_IDS.map((edition) => card(edition, jokerArt(edition), EDITIONS[edition].label.pt, 'Coringa', `Funde com nível ${ROMAN[EDITIONS[edition].level - 1]}`, edition))].join(''))}`)
 
-const boards = { Cartas: cardsBoard, Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions }
+const boards = { Cartas: cardsBoard, Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions, ...placeBoards }
 for (const [name, html] of Object.entries(boards)) writeFileSync(`${out}/project/${name}.dc.html`, html)
