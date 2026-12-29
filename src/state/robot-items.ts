@@ -16,7 +16,7 @@ export function snapshotOf(items: readonly Item[], robot: RobotItems): RobotSnap
     const pilot = byId.get(robot.slots[slot]?.pilot ?? '')
     const part = byId.get(robot.slots[slot]?.part ?? '')
     if (pilot?.kind !== 'piloto' || part?.kind !== 'peca') return null
-    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level }
+    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}) }
   }
   const snapshot = { name: robot.name, slots }
   return fromSnapshot(snapshot) ? snapshot : null

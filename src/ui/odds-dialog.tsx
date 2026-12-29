@@ -1,6 +1,7 @@
 'use client'
 
-import { drawOdds, EXTRA_COUNT, RULES } from '@/data/economy'
+import { drawOdds, EXTRA_CARDS, EXTRA_COUNT, RULES } from '@/data/economy'
+import { EDITION_IDS, EDITIONS } from '@/data/editions'
 import { partWeights, pilotsOfPack, type PartPack, type PilotPack } from '@/data/packs'
 import { RARITIES } from '@/data/rarities'
 import { parsePartRef } from '@/data/sets'
@@ -20,9 +21,14 @@ const faded = (owned: boolean) => (owned ? '' : 'opacity-45 grayscale')
 
 const EXTRA_PERCENT = EXTRA_COUNT.reduce((sum, { count, percent }) => (count > 0 ? sum + percent : sum), 0)
 
+const EXTRA_WEIGHT = EXTRA_CARDS.reduce((sum, { weight }) => sum + weight, 0)
+/** Parte de cada tipo entre as cartas extras, em %. */
+const shareOf = (id: (typeof EXTRA_CARDS)[number]['id']) => ((EXTRA_CARDS.find((card) => card.id === id)?.weight ?? 0) * 100) / EXTRA_WEIGHT
+
 function ExtrasNote() {
   const { t } = useLang()
-  return <p className="text-soft">{t(PACKS.extras, { base: RULES.cardsPerPack, percent: EXTRA_PERCENT, special: 100 - RULES.jokerPercent, joker: RULES.jokerPercent })}</p>
+  const editions = EDITION_IDS.map((id) => `${t(EDITIONS[id].label)} ${shareOf(id)}%`).join(', ')
+  return <p className="text-soft">{t(PACKS.extras, { base: RULES.cardsPerPack, percent: EXTRA_PERCENT, special: shareOf('brilhante'), joker: shareOf('coringa'), editions })}</p>
 }
 
 export function PilotOdds({ pack, items, onClose }: { pack: PilotPack; items: readonly Item[]; onClose: () => void }) {

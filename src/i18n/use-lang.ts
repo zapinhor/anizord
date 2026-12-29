@@ -1,6 +1,6 @@
 'use client'
 
-import { useSyncExternalStore } from 'react'
+import { useCallback, useSyncExternalStore } from 'react'
 import type { GameText, Lang } from '@/data/text'
 import { DEFAULT_LANG, detectLang, isLang, LOCALES, translate } from './translate'
 
@@ -42,6 +42,6 @@ export function setLang(lang: Lang): void {
 
 export function useLang() {
   const lang = useSyncExternalStore(subscribe, getLang, () => DEFAULT_LANG)
-  const t = (text: GameText, values?: Readonly<Record<string, string | number>>) => translate(text, lang, values)
+  const t = useCallback((text: GameText, values?: Readonly<Record<string, string | number>>) => translate(text, lang, values), [lang])
   return { lang, t }
 }

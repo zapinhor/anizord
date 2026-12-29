@@ -6,7 +6,8 @@ import type { RarityId } from '@/data/rarities'
 import { PACKS } from '@/i18n/packs'
 import type { Item } from '@/net/types'
 import { Particles } from '@/render/vfx/particles'
-import { incomeOf, pairsOf, stacksOf } from '@/state/items'
+import { copiesOf } from '@/state/fusion'
+import { incomeOf, stacksOf } from '@/state/items'
 import { openingOf } from '@/ui/opening'
 import { beatsOf, byTension, HOLD, LENGTH } from '@/ui/opening-timeline'
 import { partPackLook, pilotPackLook } from '@/ui/pack-art'
@@ -86,24 +87,24 @@ describe('partículas', () => {
   })
 })
 
-describe('especiais e coringas na coleção', () => {
+describe('brilhantes e coringas na coleção', () => {
   const card = (id: string, changes: Partial<Item> = {}): Item => ({ id, kind: 'piloto', ref: '17', level: 1, bound: false, locked: false, busy: null, special: false, ...changes })
   const joker = (id: string) => card(id, { kind: 'coringa', ref: 'coringa' })
 
-  it('a especial rende mais, fica em pilha própria e ainda faz par com a comum', () => {
+  it('a brilhante rende mais, fica em pilha própria e ainda faz par com a comum', () => {
     const cards = [card('a'), card('b', { special: true }), card('c', { level: 2 }), joker('d'), joker('e')]
     expect(incomeOf(card('b', { special: true }))).toBe(incomeOf(card('a')) * RULES.specialIncome)
     expect(incomeOf(joker('d'))).toBe(0)
     expect(stacksOf(cards).map(({ items }) => items.map(({ id }) => id))).toEqual([['c'], ['d', 'e'], ['b'], ['a']])
-    expect(pairsOf(cards).map((pair) => pair.map(({ id }) => id))).toEqual([['b', 'a']])
+    expect(copiesOf(cards).map(({ items }) => items.map(({ id }) => id))).toEqual([['b', 'a'], ['c']])
   })
 
-  it('na cena, extra pesa como épica e a lendária especial continua lendária', () => {
+  it('na cena, extra pesa como épica e a lendária brilhante continua lendária', () => {
     expect(tensionOf(joker('a'))).toBe('epico')
     expect(tensionOf(card('b', { ref: '17', special: true }))).toBe(PILOT_BY_ID.get(17)?.rarity === 'lendario' ? 'lendario' : 'epico')
     expect(stampOf(joker('a'))).toBe(PACKS.coringa)
     const common = PILOTS.find(({ rarity }) => rarity === 'comum')
     expect(stampOf(card('c', { ref: String(common?.id) }))).toBeNull()
-    expect(stampOf(card('d', { ref: String(common?.id), special: true }))).toBe(PACKS.especial)
+    expect(stampOf(card('d', { ref: String(common?.id), special: true }))).toBe(PACKS.brilhante)
   })
 })

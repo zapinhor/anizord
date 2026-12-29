@@ -1,3 +1,4 @@
+import { isEdition } from '@/data/editions'
 import { isLevel } from '@/data/levels'
 import type { GameText } from '@/data/text'
 import { NEWS, RANKING } from '@/i18n/ranking'
@@ -15,13 +16,13 @@ export interface NewsLine {
 export function newsLine({ kind, player, data }: FeedEntry): NewsLine | null {
   if (kind === 'troca') return typeof data.with === 'string' ? { text: NEWS.troca, values: { player, other: data.with }, item: null } : null
   const item = { kind: data.kind === 'peca' ? 'peca' : 'piloto', ref: String(data.ref) } as const
-  if (!(kind in NEWS) || !knownOf(item)) return null
+  if (!(kind in NEWS) || !knownOf(item) || (kind === 'especial' && !isEdition(data.edition))) return null
   const values = {
     player,
     level: isLevel(data.level) ? data.level : 1,
     price: typeof data.price === 'number' ? data.price : 0,
   }
-  return { text: NEWS[kind], values, item: nameOf(item) }
+  return { text: NEWS[kind], values, item: nameOf({ ...item, edition: isEdition(data.edition) ? data.edition : null }) }
 }
 
 export function timeAgo(seconds: number): { text: GameText; count: number } {

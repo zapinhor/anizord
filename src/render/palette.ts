@@ -1,3 +1,4 @@
+import { parseSkin, type EditionId, type Skin } from '@/data/editions'
 import type { SetId } from '@/data/sets'
 
 /** Cores fixas da direção de arte "Mechas em quadrinhos". */
@@ -37,7 +38,16 @@ export interface Paint {
   readonly far: Family
 }
 
-export function paintOf(set: SetId): Paint {
-  const [shade, deep, base, light] = PAINT[set]
+/** Pintura das especiais: cobre a do set, para a peça mudar de cara no robô também. */
+const EDITION_PAINT: Readonly<Record<EditionId, readonly [shade: string, deep: string, base: string, light: string]>> = {
+  aurora: ['#5A35B0', '#1C8FA8', '#35D9A6', '#FFB0EC'],
+  blindada: ['#2B3547', '#56657E', '#8EA2BD', '#EAF3FC'],
+  magma: ['#FF6A1A', '#3A1B22', '#573038', '#FFC01C'],
+  eclipse: ['#0B0616', '#22123F', '#3B2170', '#D07BFF'],
+}
+
+export function paintOf(skin: Skin): Paint {
+  const { set, edition } = parseSkin(skin)
+  const [shade, deep, base, light] = edition ? EDITION_PAINT[edition] : PAINT[set]
   return { near: { shade, base, light }, far: { shade, base: deep, light: base } }
 }

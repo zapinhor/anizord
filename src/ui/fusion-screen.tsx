@@ -1,139 +1,162 @@
 'use client'
 
-import { useState } from 'react'
-import { MAX_LEVEL } from '@/data/levels'
-import { COLLECTION, FUSION } from '@/i18n/collection'
+import { useMemo, useState } from 'react'
+import { EDITION_IDS, EDITIONS } from '@/data/editions'
+import { MAX_LEVEL, ROMAN } from '@/data/levels'
+import { FUSION } from '@/i18n/collection'
+import { EDITION } from '@/i18n/editions'
+import { FILTERS } from '@/i18n/filters'
+import { PACKS } from '@/i18n/packs'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
-import type { CardKind, Item } from '@/net/types'
-import { isFree, pairsOf, stacksOf } from '@/state/items'
+import type { GameState, Item } from '@/net/types'
+import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
+import { canFuse, copiesOf, fits, fusionCount, place } from '@/state/fusion'
+import { knownOf, stacksOf } from '@/state/items'
 import { act } from '@/state/session'
-import { ErrorNote, Panel } from './bits'
+import { Dialog, ErrorNote } from './bits'
 import { Button } from './button'
-import { ITEM_GRID, ItemCard, ItemFace } from './item-card'
-import { JokerPanel } from './joker-panel'
+import { CardFilterBar } from './card-filters'
+import { FusionTable } from './fusion-table'
+import { ItemCard } from './item-card'
 import { openingOf, type Opening } from './opening'
 import { OpeningScene } from './opening-scene'
 import { Screen } from './screen'
-import { Tabs } from './tabs'
 import { useAction } from './use-action'
 
-const MIX_SIZE = 3
+const PAGE = 60
+/** Quantas cartas a cena mostra depois de fundir todas. */
+const SCENE_SIZE = 7
+const JOKERS = [null, ...EDITION_IDS] as const
 
-function Fusion({ items }: { items: readonly Item[] }) {
+interface Result {
+  readonly title: string
+  readonly note?: string
+  readonly used: readonly Item[]
+  readonly opening: Opening
+}
+
+/** Os cinco coringas, inclusive os que faltam, com o nível de carta que cada um aceita. */
+function JokerRow({ jokers, chosen, busy, onPick }: { jokers: readonly Item[]; chosen: readonly Item[]; busy: boolean; onPick: (item: Item) => void }) {
+  const { t } = useLang()
+  const rest = jokers.filter(({ id }) => chosen.every((used) => used.id !== id))
+  return (
+    <section className="flex flex-col gap-1">
+      <h2 className="font-display text-2xl">{t(FUSION.jokers)}</h2>
+      <ul className="flex gap-4 overflow-x-auto p-2">
+        {JOKERS.map((edition) => {
+          const ref = edition ?? 'coringa'
+          const mine = rest.filter((item) => item.ref === ref)
+          const next = mine[0]
+          return (
+            <li key={ref} className="flex w-24 shrink-0 flex-col gap-2 text-center text-sm leading-tight font-semibold sm:w-28">
+              <ItemCard item={next ?? { kind: 'coringa', ref, level: 1 }} count={mine.length} disabled={busy || !next || !fits(chosen, next)} onClick={() => next && onPick(next)} />
+              <span>{edition ? t(EDITION.fits, { level: ROMAN[EDITIONS[edition].level - 1] ?? '' }) : t(PACKS.jokerShort)}</span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
+}
+
+function Fusion({ game }: { game: GameState }) {
   const { t } = useLang()
   const { run, busy, error } = useAction()
-  const [kind, setKind] = useState<CardKind>('peca')
+  const { items, wishes } = game
+  const [filters, setFilters] = useState<CardFilters>(NO_FILTERS)
+  const [limit, setLimit] = useState(PAGE)
   const [picked, setPicked] = useState<readonly string[]>([])
-  const [opening, setOpening] = useState<{ used: readonly Item[]; opening: Opening } | null>(null)
+  const [asking, setAsking] = useState(false)
+  const [result, setResult] = useState<Result | null>(null)
 
-  const free = items.filter((item) => isFree(item) && !item.locked)
-  const jokers = free.filter((item) => item.kind === 'coringa')
-  const usable = free.filter((item) => item.kind !== 'coringa' && item.level < MAX_LEVEL)
-  const pairs = pairsOf(usable)
-  const chosen = picked.flatMap((id) => usable.find((item) => item.id === id) ?? [])
-  const first = chosen[0]
-  const ready = chosen.length === MIX_SIZE
+  const free = useMemo(() => items.filter(canFuse), [items])
+  const jokers = free.filter(({ kind }) => kind === 'coringa')
+  const total = useMemo(() => fusionCount(items), [items])
+  const chosen = picked.flatMap((id) => free.find((item) => item.id === id) ?? [])
 
-  const fuse = (used: readonly Item[]) =>
-    void run(async () => {
-      const result = await act(() => rpc('fuse', { p_items: used.map(({ id }) => id) }))
-      setPicked([])
-      setOpening({ used, opening: openingOf(result.items, items) })
+  const copies = useMemo(() => {
+    // Carta no nível máximo só entra na mesa quando há coringa de especial para ela.
+    const top = free.some((item) => {
+      const known = knownOf(item)
+      return known?.kind === 'coringa' && known.edition !== null && EDITIONS[known.edition].level === MAX_LEVEL
     })
-  const toggle = (item: Item, selected: boolean) =>
-    setPicked(selected ? chosen.filter(({ ref }) => ref !== item.ref).map(({ id }) => id) : [...chosen.map(({ id }) => id), item.id])
+    const usable = free.filter(({ kind, level }) => kind !== 'coringa' && (level < MAX_LEVEL || top))
+    const groups = sortStacks(copiesOf(filterItems(usable, filters, wishes, t)), filters, items, t)
+    // As repetidas ficam sempre na frente, em qualquer ordem escolhida.
+    return [...groups.filter(({ items: same }) => same.length > 1), ...groups.filter(({ items: same }) => same.length === 1)].flatMap(({ items: same }) => same.map((item) => ({ item, count: same.length })))
+  }, [free, filters, wishes, items, t])
+
+  const fuse = () =>
+    void run(async () => {
+      const made = await act(() => rpc('fuse', { p_items: chosen.map(({ id }) => id) }))
+      setPicked([])
+      setResult({ title: t(FUSION.result), used: chosen, opening: openingOf(made.items, items) })
+    })
+  const fuseAll = () => {
+    setAsking(false)
+    void run(async () => {
+      const pair = copiesOf(free).find(({ top, items: same }) => top.level < MAX_LEVEL && same.length > 1)?.items.slice(0, 2) ?? []
+      const made = await act(() => rpc('fuse_all', {}))
+      const best = stacksOf(made.items).flatMap((stack) => stack.items)
+      setPicked([])
+      setResult({
+        title: t(FUSION.allDone, { count: made.count }),
+        note: best.length > SCENE_SIZE ? t(FUSION.allBest) : undefined,
+        used: pair,
+        opening: openingOf(best.slice(0, SCENE_SIZE), items),
+      })
+    })
+  }
+  const pick = (item: Item) => setPicked(place(chosen, item, jokers).map(({ id }) => id))
+  const take = (gone: readonly Item[]) => setPicked(picked.filter((id) => gone.every((item) => item.id !== id)))
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-soft">{t(FUSION.intro)}</p>
       <ErrorNote error={error} />
-      <Panel title={t(FUSION.ready)} className="flex flex-col gap-3">
-        <p className="text-soft">
-          {t(FUSION.readyText)} {t(FUSION.gone)}
-        </p>
-        {pairs.length === 0 ? (
-          <p>{t(FUSION.noPairs)}</p>
+      <FusionTable chosen={chosen} busy={busy} total={total} onTake={take} onClear={() => setPicked([])} onFuse={fuse} onFuseAll={() => setAsking(true)} />
+      <JokerRow jokers={jokers} chosen={chosen} busy={busy} onPick={pick} />
+      <section className="flex flex-col gap-3">
+        <h2 className="font-display text-2xl">
+          {t(FUSION.cards)} <span className="text-soft tabular-nums">({copies.length})</span>
+        </h2>
+        <CardFilterBar filters={filters} onChange={setFilters} without={['locked', 'used']} />
+        {copies.length === 0 ? (
+          <p className="py-8 text-center text-lg text-soft">{t(FUSION.empty)}</p>
         ) : (
-          <ul className={ITEM_GRID}>
-            {pairs.flatMap((same) =>
-              same[0] ? (
-                <li key={same[0].id} className="flex flex-col gap-2">
-                  <ItemFace item={same[0]} count={same.length} />
-                  <Button tone="energy" disabled={busy} onClick={() => fuse(same.slice(0, 2))}>
-                    {t(FUSION.fusePair)}
-                  </Button>
+          <ul className="grid grid-cols-3 gap-x-4 gap-y-5 p-2 sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
+            {copies.slice(0, limit).map(({ item, count }) => {
+              const selected = picked.includes(item.id)
+              return (
+                <li key={item.id}>
+                  <ItemCard item={item} count={count} selected={selected} disabled={busy || (!selected && !fits(chosen, item))} onClick={() => (selected ? take([item]) : pick(item))} />
                 </li>
-              ) : (
-                []
-              ),
-            )}
+              )
+            })}
           </ul>
         )}
-      </Panel>
-      <JokerPanel jokers={jokers} cards={usable} busy={busy} onUse={fuse} />
-      <Panel title={t(FUSION.mix)} className="flex flex-col gap-4">
-        <p className="text-soft">
-          {t(FUSION.mixText)} {t(FUSION.gone)}
-        </p>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {Array.from({ length: MIX_SIZE }, (_, index) => {
-            const item = chosen[index]
-            return item ? (
-              <ItemCard key={item.id} item={item} selected onClick={() => toggle(item, true)} />
-            ) : (
-              <div key={index} className="flex min-h-44 flex-col items-center justify-center rounded-xl border-3 border-dashed border-line p-2 text-center">
-                <span className="font-bold">{t(FUSION.slot, { number: index + 1 })}</span>
-                <span className="text-soft">{t(FUSION.emptySlot)}</span>
-              </div>
-            )
-          })}
-          <div className="halftone flex min-h-44 flex-col items-center justify-center rounded-xl border-3 border-night p-2 text-center text-ink">
-            <span className="font-bold">{t(FUSION.result)}</span>
-            <span aria-hidden="true" className="font-display text-6xl">
-              ?
-            </span>
-            {first && (
-              <span className="leading-tight font-semibold">
-                {t(first.kind === 'piloto' ? FUSION.randomPilot : FUSION.randomPart)}, {t(UI.level, { level: first.level + 1 }).toLowerCase()}
-              </span>
-            )}
+        {copies.length > limit && (
+          <Button tone="plain" onClick={() => setLimit(limit + PAGE)} className="self-center">
+            {t(FILTERS.more, { count: copies.length - limit })}
+          </Button>
+        )}
+      </section>
+      {asking && (
+        <Dialog title={t(FUSION.allTitle)} onClose={() => setAsking(false)}>
+          <p className="text-lg">{t(FUSION.allText, { count: total })}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button tone="gold" onClick={fuseAll}>
+              {t(FUSION.all)} ({total})
+            </Button>
+            <Button tone="plain" onClick={() => setAsking(false)}>
+              {t(UI.cancel)}
+            </Button>
           </div>
-        </div>
-        {chosen.some(({ bound }) => bound) && <p>{t(FUSION.boundNote)}</p>}
-        <div className="flex flex-wrap gap-3">
-          <Button tone="energy" disabled={!ready || busy} onClick={() => fuse(chosen)}>
-            {t(FUSION.fuse)}
-          </Button>
-          <Button tone="plain" disabled={chosen.length === 0 || busy} onClick={() => setPicked([])}>
-            {t(FUSION.clear)}
-          </Button>
-        </div>
-        <Tabs
-          label={t(COLLECTION.view)}
-          value={kind}
-          onChange={(next) => {
-            setKind(next)
-            setPicked([])
-          }}
-          options={[
-            { id: 'peca', label: t(COLLECTION.parts) },
-            { id: 'piloto', label: t(COLLECTION.pilots) },
-          ]}
-        />
-        <ul className={ITEM_GRID}>
-          {stacksOf(usable, kind).map(({ key, items: same, top }) => {
-            const selected = chosen.some(({ ref, level }) => ref === top.ref && level === top.level)
-            const blocked = !selected && (ready || (first !== undefined && first.level !== top.level))
-            return (
-              <li key={key}>
-                <ItemCard item={top} count={same.length} selected={selected} disabled={blocked || busy} onClick={() => toggle(top, selected)} />
-              </li>
-            )
-          })}
-        </ul>
-      </Panel>
-      {opening && <OpeningScene title={t(FUSION.done)} wrapped={{ used: opening.used }} opening={opening.opening} onClose={() => setOpening(null)} />}
+        </Dialog>
+      )}
+      {result && <OpeningScene title={result.title} note={result.note} wrapped={{ used: result.used }} opening={result.opening} onClose={() => setResult(null)} />}
     </div>
   )
 }
@@ -142,7 +165,7 @@ export function FusionScreen() {
   const { t } = useLang()
   return (
     <Screen title={t(NAV.fuse)} account>
-      {({ game }) => <Fusion items={game.items} />}
+      {({ game }) => <Fusion game={game} />}
     </Screen>
   )
 }

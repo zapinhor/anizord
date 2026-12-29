@@ -1,5 +1,8 @@
 export const MAX_LEVEL = 5
 
+/** Como o nível aparece na carta. */
+export const ROMAN = ['I', 'II', 'III', 'IV', 'V'] as const
+
 /** Multiplica a qualidade do encaixe conforme o nível do piloto. */
 export const PILOT_LEVEL = [1, 1.06, 1.13, 1.21, 1.3] as const
 

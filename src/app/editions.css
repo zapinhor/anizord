@@ -1,0 +1,61 @@
+/* Tons das cartas especiais sobre a foto oficial: a camada "light" pinta as luzes e a "dark", as sombras. */
+@utility tint-aurora-light {
+  background: linear-gradient(160deg, #4fe3b0 0 26%, #5bc8ff 26% 50%, #b07bff 50% 74%, #ff93d2 74%);
+  mix-blend-mode: color;
+  opacity: 0.42;
+}
+@utility tint-aurora-dark {
+  background: #3b1f7a;
+  mix-blend-mode: lighten;
+  opacity: 0.55;
+}
+@utility tint-blindada-light {
+  background: #dce9f8;
+  mix-blend-mode: multiply;
+}
+@utility tint-blindada-dark {
+  background: #24324c;
+  mix-blend-mode: lighten;
+}
+@utility tint-magma-light {
+  background: #ffb52e;
+  mix-blend-mode: multiply;
+}
+@utility tint-magma-dark {
+  background: #7e1414;
+  mix-blend-mode: lighten;
+}
+@utility tint-eclipse-light {
+  background: #c878ff;
+  mix-blend-mode: multiply;
+}
+@utility tint-eclipse-dark {
+  background: #1b0b34;
+  mix-blend-mode: lighten;
+}
+
+/* O efeito de cada especial se mexe devagar. */
+@utility edition-aurora {
+  animation: edition-sway 6s ease-in-out infinite alternate;
+}
+@utility edition-magma {
+  animation: edition-glow 2.4s steps(6) infinite alternate;
+}
+@utility edition-eclipse {
+  animation: edition-glow 4s steps(8) infinite alternate;
+}
+
+@keyframes edition-sway {
+  from {
+    transform: scaleX(1.08) translateX(-3%);
+  }
+  to {
+    transform: scaleX(1.08) translateX(3%);
+  }
+}
+
+@keyframes edition-glow {
+  to {
+    filter: brightness(1.25) saturate(1.2);
+  }
+}

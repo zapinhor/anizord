@@ -11,6 +11,8 @@ describe('mural de novidades', () => {
     expect(newsLine(entry('lendario', { ref: String(pilot?.id) }))?.item?.pt).toBe(pilot?.name)
     const part = newsLine(entry('leilao', { kind: 'peca', ref: 'farol:cabeca', level: 2, price: 90 }))
     expect(part?.values).toMatchObject({ player: 'Ana', level: 2, price: 90 })
+    expect(newsLine(entry('especial', { kind: 'peca', ref: 'farol:cabeca', edition: 'magma' }))?.item?.pt).toBe('Cabeça Farol Magma')
+    expect(newsLine(entry('especial', { kind: 'peca', ref: 'farol:cabeca', edition: 'nada' }))).toBeNull()
     expect(newsLine(entry('troca', { with: 'Beto' }))?.values).toEqual({ player: 'Ana', other: 'Beto' })
   })
 

@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { EDITION_IDS, EDITIONS, type EditionId } from '@/data/editions'
 import { SET_IDS } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
 import { PILOTS } from '@/data/pilots'
@@ -14,8 +15,8 @@ export interface Neighbour {
   readonly items: readonly string[]
 }
 
-async function give(db: LocalDb, owner: string, kind: ItemKind, ref: string, level: number, special = false): Promise<string> {
-  const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, false, $5) as id', [owner, kind, ref, level, special])
+async function give(db: LocalDb, owner: string, kind: ItemKind, ref: string, level: number, special = false, edition: EditionId | null = null): Promise<string> {
+  const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, false, $5, $6) as id', [owner, kind, ref, level, special, edition])
   const id = rows[0]?.id
   if (!id) throw new Error('item não criado')
   return id
@@ -51,7 +52,7 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
   return neighbours
 }
 
-/** Quem chega ganha moedas, itens repetidos, uma especial e coringas para fundir, e uma proposta de troca. */
+/** Quem chega ganha moedas, itens repetidos, uma brilhante, coringas de todo tipo, cartas de cada nível, especiais prontas e uma proposta de troca. */
 export async function greet(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
   await db.pg.query('update game.player set coins = $2, pending = 53 where id = $1', [player, COINS])
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
@@ -60,6 +61,13 @@ export async function greet(db: LocalDb, neighbours: readonly Neighbour[], playe
   await give(db, player, 'peca', 'socorro:pernas', 1)
   await give(db, player, 'piloto', String(PILOTS[0]?.id), 1, true)
   for (let index = 0; index < 3; index++) await give(db, player, 'coringa', 'coringa', 1)
+  for (const [index, edition] of EDITION_IDS.entries()) {
+    await give(db, player, 'coringa', edition, 1)
+    await give(db, player, 'piloto', String(PILOTS[index + 1]?.id), EDITIONS[edition].level)
+    await give(db, player, 'peca', partRef(index * 9 + 1), EDITIONS[edition].level)
+    await give(db, player, 'piloto', String(PILOTS[index * 3 + 5]?.id), EDITIONS[edition].level, false, edition)
+    await give(db, player, 'peca', partRef(index * 6 + 2), EDITIONS[edition].level, false, edition)
+  }
   const sender = neighbours[0]
   if (sender?.items[0]) await db.rpc(sender.id, 'create_offer', { p_player: name, p_give: [sender.items[0]], p_want: [gift] })
 }

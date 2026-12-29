@@ -1,3 +1,4 @@
+import { isEdition, type EditionId } from '@/data/editions'
 import { isLevel } from '@/data/levels'
 import { parsePartRef, type PartRef } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
@@ -9,6 +10,7 @@ export interface SnapshotSlot {
   readonly pilotLevel: number
   readonly part: PartRef
   readonly partLevel: number
+  readonly partEdition?: EditionId
 }
 
 /** Robô como o banco guarda e devolve. */
@@ -21,7 +23,7 @@ export function toSnapshot(build: RobotBuild): RobotSnapshot {
   const slots = {} as Record<SlotId, SnapshotSlot>
   for (const slot of SLOT_IDS) {
     const part = build.parts[slot]
-    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level }
+    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}) }
   }
   return { name: build.name, slots }
 }
@@ -41,7 +43,7 @@ export function fromSnapshot(value: unknown): RobotBuild | null {
     if (!part || part.slot !== slot || !isLevel(entry.pilotLevel) || !isLevel(entry.partLevel)) return null
     pilots[slot] = entry.pilot
     levels[slot] = entry.pilotLevel
-    parts[slot] = { set: part.setId, level: entry.partLevel }
+    parts[slot] = { set: part.setId, level: entry.partLevel, ...(isEdition(entry.partEdition) ? { edition: entry.partEdition } : {}) }
   }
   const build: RobotBuild = { name: value.name, pilots, levels, parts }
   return checkBuild(build).length === 0 ? build : null

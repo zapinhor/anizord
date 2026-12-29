@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './opening.css';
+@import './editions.css';
 
 /* Celular deitado: sobra largura e falta altura. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 500px));
@@ -50,7 +51,7 @@ body {
     var(--color-cream);
 }
 
-/* Laminado da carta especial: faixas de cor chapada que correm pela arte. */
+/* Laminado da carta brilhante: faixas de cor chapada que correm pela arte. */
 @utility foil {
   background: repeating-linear-gradient(115deg, transparent 0 9%, #53ffdf 9% 13%, transparent 13% 20%, #ff93d2 20% 23%, transparent 23% 31%, #ffc01c 31% 33%, transparent 33% 40%) 0 0 / 250% 100%;
   mix-blend-mode: overlay;

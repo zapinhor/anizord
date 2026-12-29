@@ -1,7 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { SET_IDS, SETS, type SetId } from '../src/data/sets'
 import { SLOT_IDS, SLOT_LABELS, type SlotId } from '../src/data/slots'
-import { partSvg, robotSvg, wholeSet, type SetBySlot } from '../src/render/svg'
+import { partSvg, robotSvg, wholeSet } from '../src/render/svg'
 
 /** Gera as pranchetas do canvas "Anizord: robôs e telas" com o mesmo desenho do jogo. */
 const out = process.argv[2]
@@ -10,7 +10,7 @@ mkdirSync(`${out}/project`, { recursive: true })
 
 const DISPLAY = `font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; letter-spacing: .01em`
 const PANEL = 'background: #302640; border: 3px solid #0D0916; border-radius: 14px; box-shadow: 0 5px 0 #0D0916'
-const mixed: SetBySlot = { cabeca: 'farol', tronco: 'guardiao', bracoDireito: 'curinga', bracoEsquerdo: 'relampago', pernas: 'espectro' }
+const mixed: Readonly<Record<SlotId, SetId>> = { cabeca: 'farol', tronco: 'guardiao', bracoDireito: 'curinga', bracoEsquerdo: 'relampago', pernas: 'espectro' }
 
 /** Fundo claro com retícula: no escuro o contorno do robô some. */
 const STAGE = 'background: radial-gradient(circle, #E9CFA6 1.6px, transparent 2px) 0 0 / 11px 11px, #FFF0D2'

@@ -1,3 +1,4 @@
+import { skinOf } from '@/data/editions'
 import { SLOT_IDS } from '@/data/slots'
 import type { RobotParts } from '@/game/parts'
 import { FRAME, JOINTS, LAYERS, type JointId } from '../frame'
@@ -34,7 +35,7 @@ interface Sprite {
 
 export type Rig = readonly Sprite[]
 
-export const setsOf = (parts: RobotParts): SetBySlot => Object.fromEntries(SLOT_IDS.map((slot) => [slot, parts[slot].set])) as SetBySlot
+export const setsOf = (parts: RobotParts): SetBySlot => Object.fromEntries(SLOT_IDS.map((slot) => [slot, skinOf(parts[slot].set, parts[slot].edition)])) as SetBySlot
 
 /** Pinta cada pedaço do robô uma vez, no tamanho da tela. Na luta só se carimba a imagem. */
 export function buildRig(sets: SetBySlot, pixels: number): Rig {

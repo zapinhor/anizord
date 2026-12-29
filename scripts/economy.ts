@@ -1,5 +1,6 @@
-import { drawOdds, EXTRA_COUNT, partIncome, pilotIncome, RULES } from '@/data/economy'
+import { drawOdds, EXTRA_CARDS, EXTRA_COUNT, partIncome, pilotIncome, RULES } from '@/data/economy'
 import { ANIMES } from '@/data/animes'
+import { EDITION_IDS, EDITIONS, type EditionId } from '@/data/editions'
 import { MAX_LEVEL } from '@/data/levels'
 import { PILOTS, type Pilot } from '@/data/pilots'
 import { SET_IDS } from '@/data/sets'
@@ -8,8 +9,9 @@ import { createRng } from '@/game/rng'
 
 /**
  * Simula quem joga 3 vezes por dia, gasta tudo na loja e funde os pares.
- * Serve para ver se a renda cresce num ritmo bom e tem teto. Conta a especial como se
- * a cópia dela fosse sempre a melhor, então a renda real fica um pouco abaixo.
+ * Serve para ver se a renda cresce num ritmo bom e tem teto. Conta a brilhante como se
+ * a cópia dela fosse sempre a melhor, então a renda real fica um pouco abaixo. As especiais
+ * saem assim que há o coringa e uma carta de peça ou piloto do nível dele.
  */
 const CYCLES_PER_DAY = 6
 const VISIT_EVERY = 2
@@ -20,8 +22,12 @@ const PARTS = SET_IDS.flatMap((set) => SLOT_IDS.map((slot) => `${set}:${slot}`))
 
 const rng = createRng(2026)
 const copies = new Map<string, number[]>()
-const specials = new Set<string>()
+const foils = new Set<string>()
 let jokers = 0
+/** Coringas de especial guardados e quantas especiais já saíram. */
+const molds = new Map<EditionId, number>()
+const editions = new Set<`${string}@${EditionId}`>()
+const EXTRA_WEIGHT = EXTRA_CARDS.reduce((sum, { weight }) => sum + weight, 0)
 
 function add(ref: string, level = 1): void {
   const levels = copies.get(ref) ?? copies.set(ref, Array.from({ length: MAX_LEVEL }, () => 0)).get(ref)
@@ -52,12 +58,18 @@ function open(pilots: number, parts: number): void {
   let roll = rng.next() * 100
   const extras = EXTRA_COUNT.find(({ percent }) => (roll -= percent) <= 0)?.count ?? 0
   for (let index = 0; index < extras; index++) {
-    if (rng.next() * 100 < RULES.jokerPercent) {
+    let left = rng.next() * EXTRA_WEIGHT
+    const extra = EXTRA_CARDS.find(({ weight }) => (left -= weight) <= 0)?.id ?? 'brilhante'
+    if (extra === 'coringa') {
       jokers += 1
       continue
     }
+    if (extra !== 'brilhante') {
+      molds.set(extra, (molds.get(extra) ?? 0) + 1)
+      continue
+    }
     const ref = pilots > 0 ? pilotRef() : partRef()
-    specials.add(ref)
+    foils.add(ref)
     add(ref)
   }
 }
@@ -78,13 +90,33 @@ function spendJokers(): void {
   }
 }
 
-const bonus = (ref: string) => (specials.has(ref) ? RULES.specialIncome : 1)
+/** Gasta cada coringa de especial em uma carta do nível dele, piloto antes de peça. */
+function spendMolds(): void {
+  for (const [edition, count] of molds) {
+    const { level } = EDITIONS[edition]
+    for (let left = count; left > 0; left--) {
+      const ref = [...PILOTS.map(({ id }) => String(id)), ...PARTS].find((one) => (copies.get(one)?.[level - 1] ?? 0) > 0 && !editions.has(`${one}@${edition}`))
+      const levels = ref && copies.get(ref)
+      if (!ref || !levels) break
+      levels[level - 1] = (levels[level - 1] ?? 0) - 1
+      editions.add(`${ref}@${edition}`)
+      molds.set(edition, (molds.get(edition) ?? 0) - 1)
+    }
+  }
+}
+const editionIncome = () =>
+  [...editions].reduce((sum, key) => {
+    const edition = EDITION_IDS.find((id) => key.endsWith(`@${id}`))
+    return edition ? sum + (key.includes(':') ? EDITIONS[edition].partIncome : EDITIONS[edition].pilotIncome) : sum
+  }, 0)
+
+const bonus = (ref: string) => (foils.has(ref) ? RULES.specialIncome : 1)
 
 function income(): number {
   const cards = [...PILOTS.map(({ id, rarity }) => (levelOf(String(id)) ? pilotIncome(rarity, levelOf(String(id))) * bonus(String(id)) : 0)), ...PARTS.map((ref) => (levelOf(ref) ? partIncome(levelOf(ref)) * bonus(ref) : 0))]
   const sets = SET_IDS.map((set) => RULES.setBonus * Math.min(...SLOT_IDS.map((slot) => levelOf(`${set}:${slot}`))))
   const universes = ANIMES.map(({ id }) => RULES.universeBonus * Math.min(...PILOTS.filter(({ animeId }) => animeId === id).map((pilot) => levelOf(String(pilot.id)))))
-  return [...cards, ...sets, ...universes].reduce((sum, coins) => sum + coins, 0)
+  return [...cards, ...sets, ...universes].reduce((sum, coins) => sum + coins, editionIncome())
 }
 
 let coins: number = RULES.startCoins
@@ -103,7 +135,8 @@ for (let cycle = 1; cycle <= 60 * CYCLES_PER_DAY; cycle++) {
       open(0, RULES.cardsPerPack)
     }
   }
+  spendMolds()
   spendJokers()
   const day = cycle / CYCLES_PER_DAY
-  if (CHECK_DAYS.includes(day)) console.log(`dia ${String(day).padStart(2)}: renda ${String(income()).padStart(5)} por ciclo, ${[...copies.keys()].length} de ${PILOTS.length + PARTS.length} cartas`)
+  if (CHECK_DAYS.includes(day)) console.log(`dia ${String(day).padStart(2)}: renda ${String(income()).padStart(5)} por ciclo, ${[...copies.keys()].length} de ${PILOTS.length + PARTS.length} cartas, ${editions.size} especiais`)
 }

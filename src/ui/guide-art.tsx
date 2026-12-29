@@ -1,12 +1,14 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import { EDITION_IDS, EDITIONS } from '@/data/editions'
 import { PILOT_BY_ID } from '@/data/pilots'
 import type { SetId } from '@/data/sets'
 import type { SlotId } from '@/data/slots'
 import type { GuideId } from '@/i18n/guide'
 import { wholeSet, type SetBySlot } from '@/render/svg'
 import { CoinIcon } from './bits'
+import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
 import { PartArt, RobotArt } from './robot-art'
 
@@ -97,6 +99,24 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       <Face who="luffy" />
       <Face who="killua" />
       <Sign>?</Sign>
+    </Row>
+  ),
+  coringa: () => (
+    <Row>
+      <Face who="killua" />
+      <Sign>+</Sign>
+      <span className="w-16">
+        <ItemFace item={{ kind: 'coringa', ref: 'coringa', level: 1 }} />
+      </span>
+    </Row>
+  ),
+  especial: () => (
+    <Row>
+      {EDITION_IDS.map((edition) => (
+        <span key={edition} className="w-15">
+          <ItemFace item={{ kind: 'peca', ref: 'guardiao:cabeca', level: EDITIONS[edition].level, edition }} />
+        </span>
+      ))}
     </Row>
   ),
   album: () => (

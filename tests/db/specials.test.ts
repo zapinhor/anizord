@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { EXTRA_COUNT, RULES } from '@/data/economy'
+import { EXTRA_CARDS, EXTRA_COUNT, RULES } from '@/data/economy'
+import { EDITION_IDS } from '@/data/editions'
 import { openDb, robotSlots, type ItemRow, type Player } from './helpers'
 
 const NARUTO = '17'
@@ -13,7 +14,7 @@ const jokers = (player: Player, count: number, bound = false) =>
   Promise.all(Array.from({ length: count }, () => player.give('coringa', 'coringa', 1, bound)))
 
 describe('cartas extras', () => {
-  it('saem na chance anunciada, sempre especiais ou coringas', async () => {
+  it('saem na chance anunciada, sempre brilhantes ou coringas', async () => {
     const ana = await game.player('EspAna')
     const draws = 3000
     const { rows } = await game.db.pg.query<{ count: number; draws: number }>(
@@ -25,12 +26,16 @@ describe('cartas extras', () => {
       expect(Math.abs(((rows.find((row) => row.count === count)?.draws ?? 0) * 100) / draws - percent)).toBeLessThan(4)
     }
     const extras = (await ana.state()).items.filter(({ bound }) => !bound)
-    const jokerShare = (extras.filter(({ kind }) => kind === 'coringa').length * 100) / extras.length
-    expect(Math.abs(jokerShare - RULES.jokerPercent)).toBeLessThan(5)
+    const total = EXTRA_CARDS.reduce((sum, { weight }) => sum + weight, 0)
+    const shareOf = (ids: readonly string[]) => (extras.filter(({ kind, ref }) => kind === 'coringa' && ids.includes(ref)).length * 100) / extras.length
+    const promised = (ids: readonly string[]) => (EXTRA_CARDS.reduce((sum, { id, weight }) => (ids.includes(id) ? sum + weight : sum), 0) * 100) / total
+    expect(Math.abs(shareOf(['coringa']) - promised(['coringa']))).toBeLessThan(4)
+    expect(Math.abs(shareOf(EDITION_IDS) - promised(EDITION_IDS))).toBeLessThan(1.5)
+    expect(extras.every(({ level, edition }) => level === 1 && edition === null)).toBe(true)
     expect(extras.every(({ kind, special }) => special === (kind !== 'coringa'))).toBe(true)
   })
 
-  it('a especial rende o dobro e o coringa não rende', async () => {
+  it('a brilhante rende o dobro e o coringa não rende', async () => {
     const beto = await game.player('EspBeto')
     const income = async () => (await beto.state()).player.income
     const before = await income()
@@ -46,8 +51,8 @@ describe('cartas extras', () => {
   })
 })
 
-describe('fusão com especial e coringa', () => {
-  it('uma especial entre as cartas deixa o resultado especial', async () => {
+describe('fusão com brilhante e coringa', () => {
+  it('uma brilhante entre as cartas deixa o resultado brilhante', async () => {
     const caio = await game.player('EspCaio')
     const pair = [await caio.give('piloto', NARUTO), await caio.give('piloto', NARUTO, 1, false, true)] as const
     expect(await fuse(caio, ...pair)).toMatchObject({ ref: NARUTO, level: 2, special: true })
@@ -96,7 +101,7 @@ describe('coringa fora da fusão', () => {
     await expect(hugo.call('set_wish', { p_kind: 'coringa', p_ref: 'coringa', p_on: true })).rejects.toThrow()
   })
 
-  it('pode ser leiloado, e a vitrine diz quando a carta é especial', async () => {
+  it('pode ser leiloado, e a vitrine diz quando a carta é brilhante', async () => {
     const iris = await game.player('EspIris')
     const [joker] = await jokers(iris, 1)
     await iris.call('create_auction', { p_item: joker, p_price: 50, p_hours: 4 })

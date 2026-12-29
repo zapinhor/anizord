@@ -4,12 +4,14 @@ import type { ReactNode } from 'react'
 import { bestSlotOf } from '@/data/affinity'
 import { CLASSES } from '@/data/classes'
 import { RULES } from '@/data/economy'
-import { MATCH_BONUS, MAX_LEVEL } from '@/data/levels'
+import { EDITIONS } from '@/data/editions'
+import { MATCH_BONUS, MAX_LEVEL, ROMAN } from '@/data/levels'
 import { RARITIES } from '@/data/rarities'
 import { SET_IDS, SETS, STAT_IDS, STAT_LABELS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
 import { partStats } from '@/game/parts'
 import { COLLECTION } from '@/i18n/collection'
+import { EDITION } from '@/i18n/editions'
 import { PACKS } from '@/i18n/packs'
 import { CARD } from '@/i18n/systems'
 import { NAV, UI } from '@/i18n/ui'
@@ -67,7 +69,7 @@ interface ItemDetailsProps {
 export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
   const { t } = useLang()
   const { phase } = useSession()
-  const top: Pick<Item, 'kind' | 'ref' | 'level' | 'special'> = items[0] ?? { ...card, level: 1 }
+  const top: Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition'> = items[0] ?? { ...card, level: 1 }
   const lockable = items.filter(({ busy, bound }) => busy !== 'leilao' && !bound)
   const known = knownOf(top)
   if (!known) return null
@@ -110,12 +112,20 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                 </Fact>
               </>
             ) : null}
-            {known.kind !== 'coringa' && <Fact label={t(COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>}
+            {known.kind !== 'coringa' && <Fact label={t(top.edition ? COLLECTION.ownIncome : COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>}
           </dl>
           {top.special && <p>{t(PACKS.specialNote, { count: RULES.specialIncome })}</p>}
+          {top.edition && <p>{t(EDITION.note, { name: t(EDITIONS[top.edition].label), level: ROMAN[top.level - 1] ?? top.level })}</p>}
           {known.kind === 'coringa' && (
             <p>
-              {t(PACKS.jokerText)} {t(PACKS.jokerRule, { max: MAX_LEVEL - 1 })}
+              {known.edition
+                ? t(EDITION.jokerText, {
+                    level: ROMAN[EDITIONS[known.edition].level - 1] ?? '',
+                    name: t(EDITIONS[known.edition].label),
+                    pilot: EDITIONS[known.edition].pilotIncome,
+                    part: EDITIONS[known.edition].partIncome,
+                  })
+                : `${t(PACKS.jokerText)} ${t(PACKS.jokerRule, { max: MAX_LEVEL - 1 })}`}
             </p>
           )}
           {known.kind === 'peca' && <p className="text-soft">{t(SETS[known.set].lore)}</p>}
@@ -130,7 +140,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
           {items.some(({ bound }) => bound) && <p className="text-soft">{t(COLLECTION.boundNote)}</p>}
           <div className="flex flex-wrap gap-3">
             {items.length > 0 && known.kind !== 'coringa' && <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>}
-            {(free.length > 1 || known.kind === 'coringa') && (
+            {((free.length > 1 && !top.edition && top.level < MAX_LEVEL) || known.kind === 'coringa') && (
               <LinkButton href="/fundir/" tone="energy">
                 {t(NAV.fuse)}
               </LinkButton>

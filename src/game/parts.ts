@@ -1,3 +1,4 @@
+import type { EditionId } from '@/data/editions'
 import { bestSlotOf } from '@/data/affinity'
 import { levelFactor, MATCH_BONUS, PART_LEVEL, PILOT_LEVEL } from '@/data/levels'
 import type { Pilot } from '@/data/pilots'
@@ -6,6 +7,8 @@ import { SLOT_IDS, type SlotId } from '@/data/slots'
 
 /** Peça encaixada no robô. */
 export interface RobotPart {
+  /** Só muda a pintura. Quem define a força é o nível. */
+  readonly edition?: EditionId | null
   readonly set: SetId
   readonly level: number
 }

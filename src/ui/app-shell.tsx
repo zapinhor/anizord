@@ -2,13 +2,15 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { GAME_NAME } from '@/config'
 import type { GameText } from '@/data/text'
 import { ACCOUNT } from '@/i18n/account'
 import { LanguageSwitch } from '@/i18n/language-switch'
+import { FUSION } from '@/i18n/collection'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
+import { fusionCount } from '@/state/fusion'
 import { logout, useSession } from '@/state/session'
 import { Dialog } from './bits'
 import { NavIcon, type IconId } from './icons'
@@ -44,9 +46,28 @@ const BOTTOM = [HOME, WORKSHOP, FIGHT, SHOP]
 
 const same = (pathname: string, href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
 
+/** Fusões prontas para o aviso do menu. Sem conta não dá para fundir. */
+function useFusions(): number {
+  const { phase, game } = useSession()
+  const items = phase === 'conta' ? game?.items : undefined
+  return useMemo(() => (items ? fusionCount(items) : 0), [items])
+}
+
+function Badge({ count, className = '' }: { count: number; className?: string }) {
+  const { t } = useLang()
+  if (count === 0) return null
+  return (
+    <span className={`min-w-6 rounded-full border-2 border-night bg-[#FF3B4E] px-1.5 text-center text-sm leading-snug font-bold text-white tabular-nums ${className}`}>
+      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span className="sr-only">{t(FUSION.waiting, { count })}</span>
+    </span>
+  )
+}
+
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
+  const fusions = useFusions()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -63,6 +84,7 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
               >
                 <NavIcon id={entry.icon} />
                 {t(entry.label)}
+                {entry.href === '/fundir/' && <Badge count={fusions} className="ml-auto" />}
               </Link>
             </li>
           )
@@ -108,6 +130,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  const fusions = useFusions()
   useClickSound()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -150,10 +173,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => setOpen(true)}
-          className="flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-sm font-bold text-soft"
+          className="relative flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-sm font-bold text-soft"
         >
           <NavIcon id="menu" />
           {t(UI.menu)}
+          <Badge count={fusions} className="absolute top-1 left-1/2 ml-1.5" />
         </button>
       </nav>
       {open && (

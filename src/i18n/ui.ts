@@ -71,6 +71,8 @@ export const ERRORS: Readonly<Record<string, GameText>> = {
   'preco-invalido': { pt: 'Este preço não vale.', en: 'This price is not allowed.' },
   'pacote-invalido': { pt: 'Este pacote não está à venda.', en: 'This pack is not for sale.' },
   'fusao-invalida': { pt: 'Use 2 iguais do mesmo nível ou 3 diferentes do mesmo nível.', en: 'Use 2 equal ones of the same level or 3 different ones of the same level.' },
+  'coringa-nivel': { pt: 'Este coringa só funde com cartas de outro nível.', en: 'This joker only fuses with cards of another level.' },
+  'nada-a-fundir': { pt: 'Nenhum par livre para fundir.', en: 'No free pair to fuse.' },
   'nivel-maximo': { pt: 'Este item já está no nível máximo.', en: 'This item is already at the top level.' },
   'itens-invalidos': { pt: 'Escolha de 1 a 5 itens de cada lado.', en: 'Pick 1 to 5 items on each side.' },
   'itens-indisponiveis': { pt: 'Um dos itens não está mais disponível.', en: 'One of the items is no longer available.' },

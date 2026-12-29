@@ -10,8 +10,8 @@ import { UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import type { CardRef, Item } from '@/net/types'
 import { setAlbums, universeAlbums, type Album } from '@/state/bonus'
+import { LevelTag } from './card-shell'
 import { ClassIcon } from './class-icon'
-import { LevelPips } from './item-card'
 import { Medal } from './medal'
 import { AnimeBanner, PilotPhoto } from './pilot-photo'
 import { PartArt } from './robot-art'
@@ -105,7 +105,7 @@ export function UniverseList({ items, onOpen }: AlbumsProps) {
                       <span className={`flex-1 leading-tight font-bold ${level > 0 ? '' : 'text-soft'}`}>
                         {pilot.name} <span className="font-medium text-soft">{t(RARITIES[pilot.rarity].label)}</span>
                       </span>
-                      {level > 0 ? <LevelPips level={level} /> : <span className="text-soft">{t(COLLECTION.missing)}</span>}
+                      {level > 0 ? <LevelTag item={{ kind: 'piloto', ref: String(pilot.id), level }} /> : <span className="text-soft">{t(COLLECTION.missing)}</span>}
                     </button>
                   </li>
                 )

@@ -1,3 +1,4 @@
+import type { EditionId } from '@/data/editions'
 import type { PartPack, PilotPack } from '@/data/packs'
 import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
@@ -6,14 +7,16 @@ import type { RobotSnapshot } from '@/game/snapshot'
 export type CardKind = 'piloto' | 'peca'
 export type ItemKind = CardKind | 'coringa'
 
-/** Item da coleção. `ref` é o id do piloto no AniList, "set:encaixe" da peça ou "coringa". */
+/** Item da coleção. `ref` é o id do piloto no AniList, "set:encaixe" da peça ou, no coringa, "coringa" ou a especial que ele faz. */
 export interface Item {
   readonly id: string
   readonly kind: ItemKind
   readonly ref: string
   readonly level: number
-  /** Carta especial: arte laminada e renda maior. Ausente no modo visitante, que não abre pacotes. */
+  /** Carta brilhante: arte laminada e renda maior. Ausente no modo visitante, que não abre pacotes. */
   readonly special?: boolean
+  /** Carta especial, feita com coringa: não mostra nível. `level` guarda a força dela na luta. */
+  readonly edition?: EditionId | null
   /** Item inicial ou de prêmio: não pode ser vendido nem trocado. */
   readonly bound: boolean
   /** Travado: ninguém pode pedir em troca, e não entra em fusão. */
@@ -133,7 +136,7 @@ export interface RankedPlayer {
 }
 
 export interface FeedEntry {
-  readonly kind: 'lendario' | 'fusao' | 'leilao' | 'troca'
+  readonly kind: 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca'
   readonly player: string
   readonly data: Readonly<Record<string, unknown>>
   readonly at: number
@@ -161,6 +164,7 @@ export interface Rpc {
   open_pilot_pack: [{ p_pack: PilotPack['id'] }, Drawn]
   open_part_pack: [{ p_pack: PartPack['id'] }, Drawn]
   fuse: [{ p_items: readonly string[] }, Drawn]
+  fuse_all: [Record<string, never>, Drawn & { readonly count: number }]
   open_cycle_box: [Record<string, never>, Drawn]
   set_lock: [{ p_item: string; p_locked: boolean }, null]
   set_wish: [{ p_kind: CardKind; p_ref: string; p_on: boolean }, null]

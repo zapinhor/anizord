@@ -44,7 +44,7 @@ export function draftBuild(draft: Draft, items: readonly Item[]): RobotBuild | n
     if (!pilot || !part || who?.kind !== 'piloto' || what?.kind !== 'peca') return null
     pilots[slot] = who.pilot.id
     levels[slot] = pilot.level
-    parts[slot] = { set: what.set, level: part.level }
+    parts[slot] = { set: what.set, level: part.level, edition: part.edition }
   }
   return { name: draft.name, pilots, levels, parts }
 }

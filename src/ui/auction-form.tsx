@@ -1,15 +1,17 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import { AUCTION_HOURS, RULES } from '@/data/economy'
 import { AUCTIONS } from '@/i18n/market'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { Item } from '@/net/types'
+import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
 import { isFree, stacksOf } from '@/state/items'
 import { act } from '@/state/session'
 import { ErrorNote, Panel } from './bits'
 import { Button } from './button'
+import { CardFilterBar } from './card-filters'
 import { ITEM_GRID, ItemCard } from './item-card'
 import { Tabs } from './tabs'
 import { TextField } from './text-field'
@@ -23,7 +25,12 @@ export function AuctionForm({ items, onCreated }: { items: readonly Item[]; onCr
   const [picked, setPicked] = useState<string | null>(null)
   const [price, setPrice] = useState('50')
   const [hours, setHours] = useState<Hours>('12')
-  const stacks = stacksOf(items.filter((item) => isFree(item) && !item.bound))
+  const [filters, setFilters] = useState<CardFilters>(NO_FILTERS)
+  const stacks = useMemo(() => stacksOf(items.filter((item) => isFree(item) && !item.bound)), [items])
+  const shown = useMemo(() => {
+    const own = stacks.flatMap((stack) => stack.items)
+    return sortStacks(stacksOf(filterItems(own, filters, [], t)), filters, items, t)
+  }, [stacks, filters, items, t])
   const item = stacks.find(({ key }) => key === picked)?.top
 
   const submit = (event: FormEvent) => {
@@ -41,13 +48,16 @@ export function AuctionForm({ items, onCreated }: { items: readonly Item[]; onCr
         {stacks.length === 0 ? (
           <p className="text-soft">{t(AUCTIONS.nothing)}</p>
         ) : (
-          <ul className={`${ITEM_GRID} max-h-[26rem] overflow-y-auto p-1 lg:max-h-none lg:overflow-visible`}>
-            {stacks.map(({ key, top, items: same }) => (
-              <li key={key}>
-                <ItemCard item={top} count={same.length} selected={key === picked} onClick={() => setPicked(key === picked ? null : key)} />
-              </li>
-            ))}
-          </ul>
+          <>
+            <CardFilterBar filters={filters} onChange={setFilters} without={['wished', 'used']} />
+            <ul className={`${ITEM_GRID} max-h-[26rem] overflow-y-auto lg:max-h-none lg:overflow-visible`}>
+              {shown.map(({ key, top, items: same }) => (
+                <li key={key}>
+                  <ItemCard item={top} count={same.length} selected={key === picked} onClick={() => setPicked(key === picked ? null : key)} />
+                </li>
+              ))}
+            </ul>
+          </>
         )}
       </Panel>
       <Panel className="flex flex-col gap-4 lg:sticky lg:top-6">

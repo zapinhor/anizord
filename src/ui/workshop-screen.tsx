@@ -9,7 +9,7 @@ import { NAV } from '@/i18n/ui'
 import { WORKSHOP } from '@/i18n/workshop'
 import { useLang } from '@/i18n/use-lang'
 import type { GameState, Item, SlotItems } from '@/net/types'
-import type { SetBySlot } from '@/render/svg'
+import { setsOf } from '@/render/battle/rig'
 import { draftBuild, draftOf, issuesOf, isSameDraft, NAME_RULE, placePart, placePilot, suggestName, type Draft } from '@/state/draft'
 import { knownOf, stacksOf } from '@/state/items'
 import { saveRobot } from '@/state/session'
@@ -67,7 +67,7 @@ function Workshop({ game }: { game: GameState }) {
   const issues = issuesOf(build)
   const energy = crew && energyUse(crew)
   const changed = !isSameDraft(draft, saved)
-  const sets = build && (Object.fromEntries(SLOT_IDS.map((id) => [id, build.parts[id].set])) as SetBySlot)
+  const sets = build && setsOf(build.parts)
   const change = (next: Draft) => {
     setDraft(next)
     setDone(false)

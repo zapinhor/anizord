@@ -19,6 +19,7 @@ export const RANKING = {
 export const NEWS = {
   lendario: { pt: '{player} tirou {item}, lendário', en: '{player} drew {item}, a legendary' },
   fusao: { pt: '{player} fundiu {item} até o nível {level}', en: '{player} fused {item} up to level {level}' },
+  especial: { pt: '{player} fez a especial {item}', en: '{player} made the {item} special' },
   leilao: { pt: '{player} levou {item} no leilão por {price} moedas', en: '{player} won {item} at auction for {price} coins' },
   troca: { pt: '{player} trocou itens com {other}', en: '{player} traded items with {other}' },
 } as const satisfies Record<string, GameText>

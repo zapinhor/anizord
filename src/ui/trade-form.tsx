@@ -1,15 +1,17 @@
 'use client'
 
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { RULES } from '@/data/economy'
 import { TRADES } from '@/i18n/market'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { CardRef, Item, Offer, OtherPlayer } from '@/net/types'
+import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
 import { isFree, stacksOf } from '@/state/items'
 import { act, useSession } from '@/state/session'
 import { ErrorNote, Panel } from './bits'
 import { Button } from './button'
+import { CardFilterBar } from './card-filters'
 import { ItemCard } from './item-card'
 import { TextField } from './text-field'
 import { useAction } from './use-action'
@@ -26,29 +28,38 @@ interface PickListProps {
 
 function PickList({ title, items, wishes, wishLabel, picked, onChange }: PickListProps) {
   const { t } = useLang()
+  const [filters, setFilters] = useState<CardFilters>(NO_FILTERS)
+  // A carta já escolhida continua à vista mesmo fora do filtro, para dar para tirar.
+  const stacks = useMemo(() => {
+    const kept = new Set(filterItems(items, filters, wishes, t).map(({ id }) => id))
+    return sortStacks(stacksOf(items.filter(({ id }) => kept.has(id) || picked.includes(id))), filters, items, t)
+  }, [items, filters, wishes, picked, t])
   return (
     <Panel title={`${title} (${picked.length}/${RULES.maxItemsPerSide})`} className="flex flex-col gap-3">
       {items.length === 0 ? (
         <p className="text-soft">{t(TRADES.nothing)}</p>
       ) : (
-        <ul className="grid max-h-[32rem] grid-cols-2 gap-3 overflow-y-auto p-1 sm:grid-cols-3">
-          {stacksOf(items).flatMap((stack) =>
-            stack.items.map((item) => {
-              const selected = picked.includes(item.id)
-              return (
-                <li key={item.id}>
-                  <ItemCard
-                    item={item}
-                    note={wishes.some(({ kind, ref }) => kind === item.kind && ref === item.ref) ? wishLabel : undefined}
-                    selected={selected}
-                    disabled={!selected && picked.length >= RULES.maxItemsPerSide}
-                    onClick={() => onChange(selected ? picked.filter((id) => id !== item.id) : [...picked, item.id])}
-                  />
-                </li>
-              )
-            }),
-          )}
-        </ul>
+        <>
+          <CardFilterBar filters={filters} onChange={setFilters} without={['locked', 'used']} />
+          <ul className="grid max-h-[32rem] grid-cols-2 gap-x-5 gap-y-6 overflow-y-auto p-3 sm:grid-cols-3">
+            {stacks.flatMap((stack) =>
+              stack.items.map((item) => {
+                const selected = picked.includes(item.id)
+                return (
+                  <li key={item.id}>
+                    <ItemCard
+                      item={item}
+                      note={wishes.some(({ kind, ref }) => kind === item.kind && ref === item.ref) ? wishLabel : undefined}
+                      selected={selected}
+                      disabled={!selected && picked.length >= RULES.maxItemsPerSide}
+                      onClick={() => onChange(selected ? picked.filter((id) => id !== item.id) : [...picked, item.id])}
+                    />
+                  </li>
+                )
+              }),
+            )}
+          </ul>
+        </>
       )}
     </Panel>
   )

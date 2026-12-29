@@ -4,7 +4,7 @@ import type { GameText } from '@/data/text'
 export type GuideId =
   | 'robo' | 'ciclo' | 'caixa' | 'loja'
   | 'poder' | 'set' | 'energia' | 'sincronia'
-  | 'par' | 'mistura' | 'album' | 'bicos'
+  | 'par' | 'mistura' | 'coringa' | 'especial' | 'album' | 'bicos'
   | 'luta' | 'campanha' | 'ranking' | 'desafio'
   | 'troca' | 'leilao' | 'trava' | 'desejo'
 
@@ -26,7 +26,7 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
       { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
       { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away.' } },
       { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos e peças.', en: 'Each cycle also brings a box with {cards} cards or more, pilots and parts.' } },
-      { id: 'loja', title: { pt: 'Pacotes e caixas', en: 'Packs and boxes' }, text: { pt: 'Trazem {cards} cartas ou mais, sorteadas entre todas ou só de um tipo. As extras são especiais, que rendem o dobro, ou coringas, que valem como cópia na fusão.', en: 'They give {cards} cards or more, drawn from everything or from one type. Extras are specials, which earn double, or jokers, which count as a copy when fusing.' } },
+      { id: 'loja', title: { pt: 'Pacotes e caixas', en: 'Packs and boxes' }, text: { pt: 'Trazem {cards} cartas ou mais, sorteadas entre todas ou só de um tipo. As extras são brilhantes, que rendem o dobro, ou coringas, que valem como cópia na fusão.', en: 'They give {cards} cards or more, drawn from everything or from one type. Extras are foils, which earn double, or jokers, which count as a copy when fusing.' } },
     ],
   },
   {
@@ -41,8 +41,10 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
   {
     title: { pt: 'Crescer', en: 'Growing' },
     cards: [
-      { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. O máximo é {max}.', en: 'Two equal ones of the same level become one, a level higher. The top level is {max}.' } },
+      { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. A moldura mostra o nível, de I a V.', en: 'Two equal ones of the same level become one, a level higher. The frame shows the level, from I to V.' } },
       { id: 'mistura', title: { pt: 'Três diferentes viram surpresa', en: 'Three different ones, one surprise' }, text: { pt: 'Três do mesmo tipo e nível viram um sorteado, um nível acima.', en: 'Three of the same kind and level become a random one, a level higher.' } },
+      { id: 'coringa', title: { pt: 'Coringa vale cópia', en: 'Jokers count as copies' }, text: { pt: 'O coringa comum entra no lugar das cópias que faltam: 1 no nível 1, 2 no nível 2, até o 4.', en: 'A regular joker stands in for missing copies: 1 at level 1, 2 at level 2, up to level 4.' } },
+      { id: 'especial', title: { pt: 'Cartas especiais', en: 'Special cards' }, text: { pt: 'Cada especial tem seu coringa, raríssimo, que só funde com um nível: Aurora III, Blindada IV, Magma e Eclipse V. Ela não tem nível e tem renda própria.', en: 'Each special has its own very rare joker that only fuses with one level: Aurora III, Ironclad IV, Magma and Eclipse V. It has no level and earns its own income.' } },
       { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Universo completo: +{universe}. Cresce com o nível.', en: 'Full set: +{set} coins per cycle. Full universe: +{universe}. Grows with level.' } },
       { id: 'bicos', title: { pt: 'Bicos', en: 'Odd jobs' }, text: { pt: 'Piloto parado pode trabalhar por alguns ciclos e trazer moedas, peça ou outro piloto.', en: 'Idle pilots can work for a few cycles and bring coins, a part or another pilot.' } },
     ],

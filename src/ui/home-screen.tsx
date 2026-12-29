@@ -7,14 +7,14 @@ import { coins } from '@/audio/sounds'
 import { GAME_NAME } from '@/config'
 import { RULES } from '@/data/economy'
 import { OPPONENTS } from '@/data/opponents'
-import { SLOT_IDS } from '@/data/slots'
 import { ACCOUNT, HOME } from '@/i18n/account'
 import { BOX, GIGS } from '@/i18n/systems'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { GameState } from '@/net/types'
-import { wholeSet, type SetBySlot } from '@/render/svg'
+import { setsOf } from '@/render/battle/rig'
+import { wholeSet } from '@/render/svg'
 import { buildOf } from '@/state/robot-items'
 import { act, playAsGuest, refresh, useSession } from '@/state/session'
 import { ErrorNote, Panel, Steps } from './bits'
@@ -94,7 +94,7 @@ function BoxPanel({ game }: { game: GameState }) {
 function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const { t } = useLang()
   const build = buildOf(game)
-  const sets = build ? (Object.fromEntries(SLOT_IDS.map((slot) => [slot, build.parts[slot].set])) as SetBySlot) : null
+  const sets = build ? setsOf(build.parts) : null
   const now = useServerNow()
   const jobsDone = game.gigs.filter(({ endsAt }) => endsAt <= now).length
   const next = OPPONENTS.find(({ stage }) => !game.campaign.includes(stage))

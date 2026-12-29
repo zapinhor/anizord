@@ -12,7 +12,6 @@ insert into game.rule (key, value) values
   ('statPackPrice', 520),
   ('cardsPerPack', 5),
   ('pilotsPerCycleBox', 3),
-  ('jokerPercent', 30),
   ('specialIncome', 2),
   ('winCoins', 18),
   ('loseCoins', 6),
@@ -408,6 +407,22 @@ insert into game.extra_count (count, percent) values
   (1, 30),
   (2, 10)
 on conflict (count) do update set percent = excluded.percent;
+
+insert into game.edition (id, level, pilot_coins, part_coins) values
+  ('aurora', 3, 30, 10),
+  ('blindada', 4, 60, 20),
+  ('magma', 5, 90, 30),
+  ('eclipse', 5, 120, 40)
+on conflict (id) do update set level = excluded.level, pilot_coins = excluded.pilot_coins, part_coins = excluded.part_coins;
+
+insert into game.extra_card (id, weight) values
+  ('brilhante', 8850),
+  ('coringa', 1000),
+  ('aurora', 80),
+  ('blindada', 40),
+  ('magma', 20),
+  ('eclipse', 10)
+on conflict (id) do update set weight = excluded.weight;
 
 insert into game.job (id, coins, cycles, prize, slots) values
   ('passear-cachorro', 8, 1, null, '[null]'),

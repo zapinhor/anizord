@@ -1,3 +1,4 @@
+import { parseSkin, type Skin } from '@/data/editions'
 import type { SetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
 import { FRAME, LAYERS, type JointId } from './frame'
@@ -5,7 +6,7 @@ import { paintOf } from './palette'
 import { SET_ART } from './parts'
 import { Pen, type Op } from './pen'
 
-export type SetBySlot = Readonly<Record<SlotId, SetId>>
+export type SetBySlot = Readonly<Record<SlotId, Skin>>
 
 export const wholeSet = (set: SetId): SetBySlot =>
   Object.fromEntries(SLOT_IDS.map((slot) => [slot, set])) as Record<SlotId, SetId>
@@ -13,12 +14,12 @@ export const wholeSet = (set: SetId): SetBySlot =>
 const cache = new Map<string, readonly Op[]>()
 
 /** Traços de um pedaço da peça. O desenho não muda, então fica guardado. */
-export function drawJoint(set: SetId, joint: JointId): readonly Op[] {
-  const key = `${set}:${joint}`
+export function drawJoint(skin: Skin, joint: JointId): readonly Op[] {
+  const key = `${skin}:${joint}`
   const known = cache.get(key)
   if (known) return known
   const pen = new Pen()
-  SET_ART[set][joint](pen, paintOf(set))
+  SET_ART[parseSkin(skin).set][joint](pen, paintOf(skin))
   cache.set(key, pen.ops)
   return pen.ops
 }
@@ -26,7 +27,7 @@ export function drawJoint(set: SetId, joint: JointId): readonly Op[] {
 const opSvg = ([color, path, width]: Op) =>
   width === undefined ? `<path d="${path}" fill="${color}"/>` : `<path d="${path}" fill="none" stroke="${color}" stroke-width="${width}"/>`
 
-export const jointSvg = (set: SetId, joint: JointId) => drawJoint(set, joint).map(opSvg).join('')
+export const jointSvg = (skin: Skin, joint: JointId) => drawJoint(skin, joint).map(opSvg).join('')
 
 function svg(viewBox: readonly number[], body: string, attributes: string): string {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(' ')}" stroke-linejoin="round" stroke-linecap="round" ${attributes}>${body}</svg>`
@@ -61,10 +62,10 @@ export function boundsOf(ops: readonly Op[]): readonly [left: number, top: numbe
 }
 
 /** Peça sozinha para o inventário: recortada e centralizada num quadrado. */
-export function partSvg(set: SetId, slot: SlotId, attributes = ''): string {
+export function partSvg(skin: Skin, slot: SlotId, attributes = ''): string {
   const joints = LAYERS.filter((layer) => layer.slot === slot).map(({ joint }) => joint)
-  const [left, top, right, bottom] = boundsOf(joints.flatMap((joint) => drawJoint(set, joint)))
+  const [left, top, right, bottom] = boundsOf(joints.flatMap((joint) => drawJoint(skin, joint)))
   const side = Math.max(right - left, bottom - top) + 12
   const box = [(left + right - side) / 2, (top + bottom - side) / 2, side, side].map((value) => Math.round(value))
-  return svg(box, joints.map((joint) => jointSvg(set, joint)).join(''), attributes)
+  return svg(box, joints.map((joint) => jointSvg(skin, joint)).join(''), attributes)
 }

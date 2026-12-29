@@ -2,7 +2,8 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { ANIMES } from '../src/data/animes'
 import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
-import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, EXTRA_COUNT } from '../src/data/economy'
+import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, EXTRA_CARDS, EXTRA_COUNT } from '../src/data/economy'
+import { EDITION_IDS, EDITIONS } from '../src/data/editions'
 import { JOBS } from '../src/data/jobs'
 import { OPPONENTS } from '../src/data/opponents'
 import { PART_PACKS, partWeights } from '../src/data/packs'
@@ -66,6 +67,8 @@ export function catalogSql(): string {
     upsert('game.part_pack', ['pack', 'ref', 'weight'], ['pack', 'ref'], PART_PACKS.flatMap((pack) => partWeights(pack).map(({ ref, weight }) => [pack.id, ref, weight] as const))),
     upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
     upsert('game.extra_count', ['count', 'percent'], ['count'], EXTRA_COUNT.map(({ count, percent }) => [count, percent])),
+    upsert('game.edition', ['id', 'level', 'pilot_coins', 'part_coins'], ['id'], EDITION_IDS.map((id) => [id, EDITIONS[id].level, EDITIONS[id].pilotIncome, EDITIONS[id].partIncome])),
+    upsert('game.extra_card', ['id', 'weight'], ['id'], EXTRA_CARDS.map(({ id, weight }) => [id, weight])),
     upsert('game.job', ['id', 'coins', 'cycles', 'prize', 'slots'], ['id'], JOBS.map(({ id, coins, cycles, prize, slots }) => [id, coins, cycles, prize ?? null, JSON.stringify(slots)])),
     upsert('game.auction_hours', ['hours'], ['hours'], AUCTION_HOURS.map((hours) => [hours])),
     upsert(

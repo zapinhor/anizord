@@ -1,3 +1,4 @@
+import type { EditionId } from './editions'
 import { MAX_LEVEL } from './levels'
 import type { Pilot } from './pilots'
 import type { RarityId } from './rarities'
@@ -22,9 +23,7 @@ export const RULES = {
   cardsPerPack: 5,
   /** Caixa grátis do ciclo: as outras cartas, até completar, são peças. */
   pilotsPerCycleBox: 3,
-  /** Chance de uma carta extra ser coringa, em %. As outras são especiais. */
-  jokerPercent: 30,
-  /** Quantas vezes a carta especial rende mais que a comum. */
+  /** Quantas vezes a carta brilhante rende mais que a comum. */
   specialIncome: 2,
   winCoins: 18,
   loseCoins: 6,
@@ -60,6 +59,16 @@ export const EXTRA_COUNT = [
   { count: 1, percent: 30 },
   { count: 2, percent: 10 },
 ] as const
+
+/** O que cada carta extra é, em 10.000. O coringa de cada especial é extremamente raro. */
+export const EXTRA_CARDS = [
+  { id: 'brilhante', weight: 8850 },
+  { id: 'coringa', weight: 1000 },
+  { id: 'aurora', weight: 80 },
+  { id: 'blindada', weight: 40 },
+  { id: 'magma', weight: 20 },
+  { id: 'eclipse', weight: 10 },
+] as const satisfies readonly { readonly id: 'brilhante' | 'coringa' | EditionId; readonly weight: number }[]
 
 /**
  * Renda por ciclo. Só a melhor cópia de cada carta rende: se toda cópia rendesse,
