@@ -1,0 +1,35 @@
+import { describe, expect, it } from 'vitest'
+import { decodeChallenge, encodeChallenge } from '@/game/challenge'
+import { build, withPilotLevel } from './helpers/builds'
+
+const robot = { ...withPilotLevel(build('kakashi', 'nanami', 'sasuke', 'law', 'sanji'), 3), name: "Zé d'Água" }
+type Entry = [pilot: number, pilotLevel: number, part: string, partLevel: number]
+const pack = (value: unknown) => Buffer.from(JSON.stringify(value)).toString('base64url')
+const unpack = () => JSON.parse(Buffer.from(encodeChallenge(robot), 'base64url').toString()) as [string, Entry, Entry, Entry, Entry, Entry]
+
+describe('link de desafio', () => {
+  it('leva o robô inteiro e volta igual', () => {
+    const code = encodeChallenge(robot)
+    expect(code).toMatch(/^[\w-]+$/)
+    expect(code.length).toBeLessThan(400)
+    expect(decodeChallenge(code)).toEqual(robot)
+  })
+
+  it.each(['', 'x', '%%%', 'a'.repeat(701), pack(null), pack({}), pack(['Nome']), pack('texto')])('recusa código estranho: %j', (code) => {
+    expect(decodeChallenge(code)).toBeNull()
+  })
+
+  it.each<[string, (data: ReturnType<typeof unpack>) => void]>([
+    ['nome com HTML', (data) => (data[0] = '<img src=x>')],
+    ['piloto que não existe', (data) => (data[1][0] = 999_999_999)],
+    ['piloto repetido', (data) => (data[1][0] = data[2][0])],
+    ['nível acima do máximo', (data) => (data[1][1] = 99)],
+    ['nível quebrado', (data) => (data[1][3] = 1.5)],
+    ['peça no encaixe errado', (data) => (data[1][2] = 'farol:pernas')],
+    ['energia demais', (data) => [127691, 0, 40, 27, 73935].forEach((id, index) => { const entry = data[index + 1] as [number, ...unknown[]] | undefined; if (id && entry) entry[0] = id })],
+  ])('recusa %s', (_label, damage) => {
+    const data = unpack()
+    damage(data)
+    expect(decodeChallenge(pack(data))).toBeNull()
+  })
+})

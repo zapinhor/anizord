@@ -35,9 +35,9 @@ function SlotButton({ slot, draft, items, active, onClick }: { slot: SlotId; dra
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex min-h-16 cursor-pointer items-center gap-3 rounded-xl border-3 px-3 py-2 text-left ${active ? 'border-energy bg-panel' : 'border-night bg-panel hover:border-line'}`}
+      className={`flex min-h-16 cursor-pointer items-center gap-2 rounded-xl border-3 px-2 py-2 sm:gap-3 sm:px-3 text-left ${active ? 'border-energy bg-panel' : 'border-night bg-panel hover:border-line'}`}
     >
-      {pilot?.kind === 'piloto' && <ClassIcon id={pilot.pilot.classId} className="size-7 text-gold" />}
+      {pilot?.kind === 'piloto' && <ClassIcon id={pilot.pilot.classId} className="hidden size-7 text-gold sm:block" />}
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-soft">{t(SLOT_LABELS[slot])}</span>
         <span className="block truncate leading-tight font-bold">{pilot?.kind === 'piloto' && pilot.pilot.name}</span>
@@ -87,9 +87,10 @@ function Workshop({ game }: { game: GameState }) {
   return (
     <div className="flex flex-col gap-4">
       <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-        <div className="flex flex-col gap-4 lg:sticky lg:top-6">
-          <div className="halftone flex justify-center rounded-2xl border-3 border-night">{sets && <RobotArt sets={sets} label={draft.name} className="w-64 sm:w-96" />}</div>
-          <Panel className="flex flex-col gap-3">
+        {/* No celular o robô fica preso no topo enquanto se escolhe a peça. */}
+        <div className="contents lg:sticky lg:top-6 lg:flex lg:flex-col lg:gap-4">
+          <div className="halftone sticky top-2 z-10 flex justify-center rounded-2xl border-3 border-night lg:static">{sets && <RobotArt sets={sets} label={draft.name} className="w-44 sm:w-64 lg:w-96" />}</div>
+          <Panel className="order-1 flex flex-col gap-3 lg:order-none">
             <TextField label={t(WORKSHOP.name)} value={draft.name} onChange={(name) => change({ ...draft, name })} maxLength={24} pattern={NAME_RULE} autoComplete="off" />
             {energy && (
               <div className="flex flex-col gap-1.5">
@@ -128,7 +129,7 @@ function Workshop({ game }: { game: GameState }) {
           </Panel>
         </div>
         <div className="flex flex-col gap-4">
-          <div role="group" aria-label={t(WORKSHOP.slots)} className="grid gap-2 sm:grid-cols-2">
+          <div role="group" aria-label={t(WORKSHOP.slots)} className="grid grid-cols-2 gap-2">
             {SLOT_IDS.map((id) => (
               <SlotButton key={id} slot={id} draft={draft} items={usable} active={id === slot} onClick={() => setSlot(id)} />
             ))}
@@ -142,7 +143,7 @@ function Workshop({ game }: { game: GameState }) {
               { id: 'piloto', label: t(WORKSHOP.pilot) },
             ]}
           />
-          <ul className={`${ITEM_GRID} max-h-[36rem] overflow-y-auto p-1`}>
+          <ul className={`${ITEM_GRID} p-1 lg:max-h-[36rem] lg:overflow-y-auto`}>
             {options.map(({ key, items }) => {
               const current = items.find(({ id }) => id === chosen)
               const item = current ?? items[0]

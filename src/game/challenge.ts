@@ -1,0 +1,44 @@
+import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { RobotBuild } from './robot'
+import { fromSnapshot, toSnapshot, type SnapshotSlot } from './snapshot'
+
+/** Um robô cabe folgado nisto. Link maior é lixo. */
+const MAX_LENGTH = 700
+const NAME = /^[A-Za-z0-9À-ÖØ-öø-ÿ .'-]{2,24}$/
+
+function toBase64Url(text: string): string {
+  const binary = Array.from(new TextEncoder().encode(text), (byte) => String.fromCharCode(byte)).join('')
+  return btoa(binary).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '')
+}
+
+function fromBase64Url(code: string): string {
+  const binary = atob(code.replaceAll('-', '+').replaceAll('_', '/'))
+  return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)))
+}
+
+/** Robô escrito em um código curto para ir no link. */
+export function encodeChallenge(build: RobotBuild): string {
+  const { name, slots } = toSnapshot(build)
+  return toBase64Url(JSON.stringify([name, ...SLOT_IDS.map((slot) => [slots[slot].pilot, slots[slot].pilotLevel, slots[slot].part, slots[slot].partLevel])]))
+}
+
+/** Lê o código de um link. O link pode vir de qualquer um: tudo é conferido, e o que não puder lutar vira null. */
+export function decodeChallenge(code: string): RobotBuild | null {
+  if (code.length === 0 || code.length > MAX_LENGTH || !/^[\w-]+$/.test(code)) return null
+  try {
+    const data: unknown = JSON.parse(fromBase64Url(code))
+    if (!Array.isArray(data) || data.length !== SLOT_IDS.length + 1) return null
+    const [name, ...entries] = data as unknown[]
+    if (typeof name !== 'string' || !NAME.test(name)) return null
+    const slots = {} as Record<SlotId, SnapshotSlot>
+    for (const [index, slot] of SLOT_IDS.entries()) {
+      const entry = entries[index]
+      if (!Array.isArray(entry) || entry.length !== 4) return null
+      const [pilot, pilotLevel, part, partLevel] = entry as [number, number, SnapshotSlot['part'], number]
+      slots[slot] = { pilot, pilotLevel, part, partLevel }
+    }
+    return fromSnapshot({ name, slots })
+  } catch {
+    return null
+  }
+}
