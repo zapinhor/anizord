@@ -6,10 +6,10 @@ import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
 
 /** Tipos que formam a coleção: rendem, vão no robô e podem ser desejados. */
-export type CardKind = 'piloto' | 'peca'
+export type CardKind = 'piloto' | 'peca' | 'arma'
 export type ItemKind = CardKind | 'coringa'
 
-/** Item da coleção. `ref` é o id do piloto no AniList, "set:encaixe" da peça ou, no coringa, "coringa" ou a especial que ele faz. */
+/** Item da coleção. `ref` é o id do piloto no AniList, "set:encaixe" da peça, o id da arma ou, no coringa, "coringa" ou a especial que ele faz. */
 export interface Item {
   readonly id: string
   readonly kind: ItemKind
@@ -67,7 +67,7 @@ export interface PlayerInfo {
   readonly pity: number
 }
 
-export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string }>>
+export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string; readonly weapon?: string }>>
 
 /** Resumo leve do que pode mudar por causa dos outros. */
 export interface Pulse {

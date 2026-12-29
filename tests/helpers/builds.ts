@@ -1,5 +1,6 @@
 import type { SetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { WeaponId, WeaponSlot } from '@/data/weapons'
 import type { RobotPart } from '@/game/parts'
 import type { RobotBuild } from '@/game/robot'
 
@@ -22,6 +23,11 @@ export function withSet(robot: RobotBuild, set: SetId, level = 1): RobotBuild {
   return { ...robot, parts: everySlot<RobotPart>({ set, level }) }
 }
 
+/** Mesmo robô só com estas armas. */
+export function withWeapons(robot: RobotBuild, weapons: Partial<Record<WeaponSlot, WeaponId>>, level = 1): RobotBuild {
+  return { ...robot, weapons: Object.fromEntries(Object.entries(weapons).map(([slot, id]) => [slot, { id, level }])) }
+}
+
 export function withPilotLevel(robot: RobotBuild, level: number): RobotBuild {
   return { ...robot, levels: everySlot(level) }
 }
@@ -32,6 +38,7 @@ export function build(...names: [PilotName, PilotName, PilotName, PilotName, Pil
   return {
     name: names.join('-'),
     levels: everySlot(1),
+    weapons: { bracoDireito: { id: 'espada', level: 1 }, bracoEsquerdo: { id: 'metralhadora', level: 1 }, cabeca: { id: 'moinho', level: 1 }, pernas: { id: 'rampa', level: 1 } },
     parts: {
       cabeca: { set: 'guardiao', level: 1 },
       tronco: { set: 'perfurador', level: 1 },

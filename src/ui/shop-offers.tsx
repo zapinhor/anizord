@@ -2,21 +2,21 @@
 
 import { useState, type ReactNode } from 'react'
 import { RULES } from '@/data/economy'
-import { CYCLE_PACK, PART_PACKS, PILOT_PACKS, partWeights, pilotsOfPack, type PackRef, type PartPack, type PilotPack } from '@/data/packs'
+import { CYCLE_PACK, PART_PACKS, PILOT_PACKS, WEAPON_PACKS, partWeights, pilotsOfPack, weaponsOfPack, type PackRef, type PartPack, type PilotPack, type WeaponPack } from '@/data/packs'
 import { COLLECTION, SHOP } from '@/i18n/collection'
 import { useLang } from '@/i18n/use-lang'
 import type { GameState, Item } from '@/net/types'
 import { packKey, stockOf } from '@/state/stock'
 import { CoinIcon } from './bits'
 import { Button } from './button'
-import { PartOdds, PilotOdds } from './odds-dialog'
-import { cycleBoxLook, PackArt, partPackLook, universeLook, type PackLook } from './pack-art'
+import { PartOdds, PilotOdds, WeaponOdds } from './odds-dialog'
+import { cycleBoxLook, PackArt, partPackLook, universeLook, weaponPackLook, type PackLook } from './pack-art'
 
 /** Um universo ou caixa à venda, já com tudo que a vitrine mostra. */
 export interface Offer {
   readonly ref: PackRef
   readonly look: PackLook
-  readonly info: PilotPack | PartPack
+  readonly info: PilotPack | PartPack | WeaponPack
   readonly price: number
   /** O que pode sair. */
   readonly refs: readonly string[]
@@ -41,8 +41,19 @@ const boxOffer = (pack: PartPack): Offer => ({
   odds: (items, onClose) => <PartOdds pack={pack} items={items} onClose={onClose} />,
 })
 
-export const OFFERS = { pilotos: PILOT_PACKS.map(universeOffer), pecas: PART_PACKS.map(boxOffer) } as const
-const LOOKS = new Map<string, PackLook>([['ciclo:geral', cycleBoxLook(CYCLE_PACK.label)], ...[...OFFERS.pilotos, ...OFFERS.pecas].map(({ ref, look }) => [packKey(ref), look] as const)])
+const weaponOffer = (pack: WeaponPack): Offer => ({
+  ref: { kind: 'arma', pack: pack.id },
+  look: weaponPackLook(pack),
+  info: pack,
+  price: pack.id === 'geral' ? RULES.weaponPackPrice : RULES.mountPackPrice,
+  refs: weaponsOfPack(pack.id),
+  odds: (items, onClose) => <WeaponOdds pack={pack} items={items} onClose={onClose} />,
+})
+
+const NOTES = { piloto: SHOP.universeNote, peca: SHOP.boxNote, arma: SHOP.weaponNote, ciclo: SHOP.boxNote } as const
+
+export const OFFERS = { pilotos: PILOT_PACKS.map(universeOffer), pecas: PART_PACKS.map(boxOffer), armas: WEAPON_PACKS.map(weaponOffer) } as const
+const LOOKS = new Map<string, PackLook>([['ciclo:geral', cycleBoxLook(CYCLE_PACK.label)], ...Object.values(OFFERS).flat().map(({ ref, look }) => [packKey(ref), look] as const)])
 
 export function lookOf(ref: PackRef): PackLook {
   const look = LOOKS.get(packKey(ref))
@@ -124,7 +135,7 @@ function OfferCard({ offer, game, owned, main, busy, buy, showOdds }: OfferCardP
       <div className={`flex min-w-0 flex-1 flex-col gap-2 ${main ? 'max-w-md' : ''}`}>
         <h2 className={`font-display leading-tight ${main ? 'text-3xl sm:text-5xl' : 'sr-only'}`}>{name}</h2>
         <p className="leading-snug">{t(info.text)}</p>
-        {main && <p className="text-soft">{t(ref.kind === 'piloto' ? SHOP.universeNote : SHOP.boxNote, { count: RULES.cardsPerPack })}</p>}
+        {main && <p className="text-soft">{t(NOTES[ref.kind], { count: RULES.cardsPerPack })}</p>}
         <p className="font-bold text-soft tabular-nums">{t(COLLECTION.owned, { count: refs.filter((item) => owned.has(item)).length, total: refs.length })}</p>
         <div className="mt-auto flex flex-col gap-2">
           <Amount value={count} name={name} onChange={setCount} />

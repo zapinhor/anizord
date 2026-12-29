@@ -11,6 +11,16 @@ export interface Update {
 export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-29',
+    title: { pt: 'Armas de verdade', en: 'Real weapons' },
+    notes: [
+      { pt: '41 armas para as mãos, as costas e a base. Os robôs andam reto um para o outro, e o que eles carregam decide a luta.', en: '41 weapons for hands, back and base. Mechas walk straight at each other, and what they carry decides the fight.' },
+      { pt: 'Todo robô já ganhou quatro armas comuns. Troque na Oficina, de olho na carga.', en: 'Every mecha already got four common weapons. Swap them in the Workshop, minding the load.' },
+      { pt: 'Caixas de armas na Loja, e uma arma na caixa de cada ciclo. Elas fundem, viram especiais e entram em trocas e leilões.', en: 'Weapon boxes in the Shop, and one weapon in each cycle box. They fuse, become specials and can be traded or auctioned.' },
+      { pt: 'Capotagem, coice, gelo, ímã e a prensa que fecha a arena. O tronco de nível alto aguenta mais carga e mais pancada.', en: 'Flips, recoil, frost, magnets and a press that closes the arena. A high-level torso carries more and takes more.' },
+    ],
+  },
+  {
+    date: '2026-12-29',
     title: { pt: 'Trocas na hora e brilhantes no Fundir todas', en: 'Live trades and foils in Fuse all' },
     notes: [
       { pt: 'Proposta, contraproposta, resposta e cancelamento aparecem sozinhos em poucos segundos, sem recarregar a página.', en: 'Offers, counter-offers, answers and cancellations show up by themselves within seconds, with no page reload.' },

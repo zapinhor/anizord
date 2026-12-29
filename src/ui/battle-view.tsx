@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { cuesOf, type Cue } from '@/audio/battle'
+import { play } from '@/audio/engine'
 import { BATTLE } from '@/data/balance'
 import type { BattleEvent } from '@/game/battle/events'
 import { FIGHT } from '@/i18n/battle'
@@ -14,6 +16,8 @@ import { Button } from './button'
 /** Pausa curta em golpes fortes, em milissegundos. */
 const HIT_STOP = 70
 const HEAVY = 0.07
+/** Menor espaço entre dois sons da mesma família, em milissegundos. */
+const SOUND_GAP = 85
 
 interface HudState {
   readonly a: SideHud
@@ -59,6 +63,16 @@ export function BattleView({ events, onEnd }: { events: readonly BattleEvent[]; 
     let hold = 0
     let shown = ''
     let frame = 0
+    const cues = cuesOf(timeline)
+    let cue = 0
+    const heard = new Map<string, number>()
+    const listen = (now: number) => {
+      for (let next: Cue | undefined = cues[cue]; next && next.tick <= tick; next = cues[(cue += 1)]) {
+        if (now - (heard.get(next.family) ?? 0) < SOUND_GAP) continue
+        heard.set(next.family, now)
+        play(next.sound)
+      }
+    }
     const step = (now: number) => {
       // Aba escondida ou travada: retoma de onde parou, sem salto.
       const elapsed = Math.min(100, now - before)
@@ -68,6 +82,7 @@ export function BattleView({ events, onEnd }: { events: readonly BattleEvent[]; 
       else tick += (elapsed / 1000) * BATTLE.ticksPerSecond * live.current.speed
       if (!live.current.calm && isHeavy(timeline, from, tick)) hold = HIT_STOP / live.current.speed
       scene.draw(tick, { calm: live.current.calm, translate: live.current.t })
+      listen(now)
       const next = hudStateAt(timeline, tick)
       const key = JSON.stringify(next)
       if (key !== shown) {
@@ -90,11 +105,11 @@ export function BattleView({ events, onEnd }: { events: readonly BattleEvent[]; 
     <div className="flex flex-col gap-3">
       <div className="overflow-hidden rounded-2xl border-3 border-night bg-panel">
         <div className="flex items-start gap-3 p-3">
-          <SidePanel side="a" name={a.name} maxHp={a.maxHp} hud={hud.a} />
+          <SidePanel side="a" name={a.name} maxHp={a.maxHp} attack={a.attack} hud={hud.a} />
           <p role="timer" aria-label={t(FIGHT.time)} className="w-12 shrink-0 rounded-lg bg-night py-1 text-center font-display text-3xl leading-none tabular-nums">
             {hud.seconds}
           </p>
-          <SidePanel side="b" name={b.name} maxHp={b.maxHp} hud={hud.b} />
+          <SidePanel side="b" name={b.name} maxHp={b.maxHp} attack={b.attack} hud={hud.b} />
         </div>
         <div className="relative">
           <canvas ref={canvasRef} role="img" aria-label={t(FIGHT.scene, { a: a.name, b: b.name })} className="block aspect-[10/9] max-h-[58dvh] w-full bg-cream font-display sm:aspect-[2/1]" />

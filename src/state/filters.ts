@@ -5,8 +5,9 @@ import type { SetId } from '@/data/sets'
 import type { SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
 import { MAX_LEVEL } from '@/data/levels'
+import type { MountId } from '@/data/weapons'
 import type { CardKind, CardRef, Item } from '@/net/types'
-import { incomeOf, knownOf, nameOf, type Stack } from './items'
+import { incomeOf, knownOf, nameOf, rarityOf, type Known, type Stack } from './items'
 
 export const SORT_IDS = ['nivel', 'renda', 'raridade', 'repetidas', 'novas', 'nome'] as const
 export type SortId = (typeof SORT_IDS)[number]
@@ -19,9 +20,9 @@ export interface CardFilters {
   /** Do maior para o menor. No nome, de Z a A. */
   readonly down: boolean
   readonly kind: CardKind | 'todos'
-  /** Universo do piloto ou set da peça: "anime:20", "set:farol". */
+  /** Universo do piloto, set da peça ou set que combina com a arma: "anime:20", "set:farol". */
   readonly group: string
-  /** Poder do piloto ou parte do robô: "poder:ataque", "parte:cabeca". */
+  /** Poder do piloto, parte do robô ou encaixe da arma: "poder:ataque", "parte:cabeca", "encaixe:mao". */
   readonly type: string
   readonly rarity: RarityId | 'todas'
   readonly finish: 'todos' | 'comum' | 'brilhante' | EditionId
@@ -41,6 +42,19 @@ export const groupOfAnime = (id: number) => `anime:${id}`
 export const groupOfSet = (id: SetId) => `set:${id}`
 export const typeOfPower = (id: ClassId) => `poder:${id}`
 export const typeOfSlot = (id: SlotId) => `parte:${id}`
+export const typeOfMount = (id: MountId) => `encaixe:${id}`
+
+function groupOf(known: Known): string {
+  if (known.kind === 'piloto') return groupOfAnime(known.pilot.animeId)
+  if (known.kind === 'coringa') return ''
+  return groupOfSet(known.kind === 'arma' ? known.info.paint : known.set)
+}
+
+function typeOf(known: Known): string {
+  if (known.kind === 'piloto') return typeOfPower(known.pilot.classId)
+  if (known.kind === 'coringa') return ''
+  return known.kind === 'arma' ? typeOfMount(known.info.mount) : typeOfSlot(known.slot)
+}
 
 const PANEL = ['group', 'type', 'rarity', 'finish', 'level', 'wished', 'locked', 'used', 'repeated'] as const
 
@@ -67,11 +81,9 @@ export function filterItems(items: readonly Item[], filters: CardFilters, wishes
     if (filters.level !== 'todos' && (item.kind === 'coringa' || (item.edition ? 'S' : String(item.level)) !== filters.level)) return false
     const finish = item.edition ?? (item.special ? 'brilhante' : 'comum')
     if (filters.finish !== 'todos' && (item.kind === 'coringa' || finish !== filters.finish)) return false
-    if (filters.rarity !== 'todas' && (known.kind !== 'piloto' || known.pilot.rarity !== filters.rarity)) return false
-    const group = known.kind === 'piloto' ? groupOfAnime(known.pilot.animeId) : known.kind === 'peca' ? groupOfSet(known.set) : ''
-    if (filters.group !== 'todos' && group !== filters.group) return false
-    const type = known.kind === 'piloto' ? typeOfPower(known.pilot.classId) : known.kind === 'peca' ? typeOfSlot(known.slot) : ''
-    if (filters.type !== 'todos' && type !== filters.type) return false
+    if (filters.rarity !== 'todas' && rarityOf(known) !== filters.rarity) return false
+    if (filters.group !== 'todos' && groupOf(known) !== filters.group) return false
+    if (filters.type !== 'todos' && typeOf(known) !== filters.type) return false
     if (!agrees(filters.wished, wished.has(cardOf(item))) || !agrees(filters.locked, item.locked)) return false
     if (!agrees(filters.used, item.busy !== null) || !agrees(filters.repeated, (copies.get(copyKey(item)) ?? 0) > 1)) return false
     if (words.length === 0) return true
@@ -84,9 +96,9 @@ const LEVEL_OF_EDITION = MAX_LEVEL + 1
 const levelOf = (item: Item) => (item.kind === 'coringa' ? (isEdition(item.ref) ? LEVEL_OF_EDITION + 1 : LEVEL_OF_EDITION) : item.edition ? LEVEL_OF_EDITION : item.level)
 
 /** Peso da raridade. Peça não tem: fica abaixo da comum. */
-function rarityOf(item: Item): number {
-  const known = knownOf(item)
-  return known?.kind === 'piloto' ? RARITY_IDS.length - RARITY_IDS.indexOf(known.pilot.rarity) : 0
+function rarityRank(item: Item): number {
+  const rarity = rarityOf(knownOf(item))
+  return rarity ? RARITY_IDS.length - RARITY_IDS.indexOf(rarity) : 0
 }
 
 /** Põe os grupos na ordem pedida. Empate fica na ordem de sempre. "items" vem do mais novo ao mais velho. */
@@ -95,7 +107,7 @@ export function sortStacks(stacks: readonly Stack[], { sort, down }: Pick<CardFi
   const value: Readonly<Record<Exclude<SortId, 'nome'>, (stack: Stack) => number>> = {
     nivel: ({ top }) => levelOf(top),
     renda: ({ top }) => incomeOf(top),
-    raridade: ({ top }) => rarityOf(top),
+    raridade: ({ top }) => rarityRank(top),
     repetidas: ({ items: same }) => same.length,
     novas: ({ items: same }) => Math.max(...same.map(({ id }) => age.get(id) ?? 0)),
   }

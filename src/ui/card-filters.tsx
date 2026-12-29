@@ -8,13 +8,15 @@ import { ROMAN } from '@/data/levels'
 import { RARITIES, RARITY_IDS } from '@/data/rarities'
 import { SET_IDS, SETS } from '@/data/sets'
 import { SLOT_IDS, SLOT_LABELS } from '@/data/slots'
+import { MOUNT_IDS, MOUNT_LABELS } from '@/data/weapons'
 import { COLLECTION } from '@/i18n/collection'
 import { EDITION } from '@/i18n/editions'
 import { FILTERS } from '@/i18n/filters'
 import { PACKS } from '@/i18n/packs'
 import { useLang } from '@/i18n/use-lang'
+import { WEAPON } from '@/i18n/weapons'
 import type { CardKind } from '@/net/types'
-import { activeFilters, groupOfAnime, groupOfSet, NO_FILTERS, SORT_IDS, typeOfPower, typeOfSlot, type Answer, type CardFilters, type LevelFilter } from '@/state/filters'
+import { activeFilters, groupOfAnime, groupOfSet, NO_FILTERS, SORT_IDS, typeOfMount, typeOfPower, typeOfSlot, type Answer, type CardFilters, type LevelFilter } from '@/state/filters'
 import { Button } from './button'
 import { Select, Tabs, type Choice } from './tabs'
 
@@ -49,7 +51,7 @@ export function CardFilterBar({ filters, onChange, kind, without = [] }: CardFil
   const active = activeFilters(filters)
   const set = (change: Partial<CardFilters>) => onChange({ ...filters, ...change })
   const shown = kind ?? filters.kind
-  const [pilots, parts] = [shown !== 'peca', shown !== 'piloto']
+  const [pilots, parts, weapons] = [shown !== 'peca' && shown !== 'arma', shown !== 'piloto' && shown !== 'arma', shown !== 'piloto' && shown !== 'peca']
   const any: Choice<string> = { id: 'todos', label: t(FILTERS.any) }
   const answers = (['tanto', 'sim', 'nao'] as const satisfies readonly Answer[]).map((id) => ({ id, label: t(FILTERS[id]) }))
 
@@ -95,16 +97,16 @@ export function CardFilterBar({ filters, onChange, kind, without = [] }: CardFil
                 label={t(FILTERS.kind)}
                 value={filters.kind}
                 onChange={(next) => set({ kind: next, group: 'todos', type: 'todos' })}
-                options={[{ id: 'todos', label: t(FILTERS.any) }, { id: 'piloto', label: t(COLLECTION.pilots) }, { id: 'peca', label: t(COLLECTION.parts) }]}
+                options={[{ id: 'todos', label: t(FILTERS.any) }, { id: 'piloto', label: t(COLLECTION.pilots) }, { id: 'peca', label: t(COLLECTION.parts) }, { id: 'arma', label: t(WEAPON.title) }]}
               />
             </Field>
           )}
-          <Field label={t(kind === 'piloto' ? COLLECTION.anime : kind === 'peca' ? COLLECTION.setName : FILTERS.group)}>
+          <Field label={t(kind === 'piloto' ? COLLECTION.anime : kind ? COLLECTION.setName : FILTERS.group)}>
             <Select
               label={t(FILTERS.group)}
               value={filters.group}
               onChange={(group) => set({ group })}
-              options={[any, ...(pilots ? ANIMES.map(({ id, label }) => ({ id: groupOfAnime(id), label })) : []), ...(parts ? SET_IDS.map((id) => ({ id: groupOfSet(id), label: t(SETS[id].label) })) : [])]}
+              options={[any, ...(pilots ? ANIMES.map(({ id, label }) => ({ id: groupOfAnime(id), label })) : []), ...(parts || weapons ? SET_IDS.map((id) => ({ id: groupOfSet(id), label: t(SETS[id].label) })) : [])]}
             />
           </Field>
           <Field label={t(FILTERS.type)}>
@@ -112,10 +114,10 @@ export function CardFilterBar({ filters, onChange, kind, without = [] }: CardFil
               label={t(FILTERS.type)}
               value={filters.type}
               onChange={(type) => set({ type })}
-              options={[any, ...(pilots ? CLASS_IDS.map((id) => ({ id: typeOfPower(id), label: t(CLASSES[id].label) })) : []), ...(parts ? SLOT_IDS.map((id) => ({ id: typeOfSlot(id), label: t(SLOT_LABELS[id]) })) : [])]}
+              options={[any, ...(pilots ? CLASS_IDS.map((id) => ({ id: typeOfPower(id), label: t(CLASSES[id].label) })) : []), ...(parts ? SLOT_IDS.map((id) => ({ id: typeOfSlot(id), label: t(SLOT_LABELS[id]) })) : []), ...(weapons ? MOUNT_IDS.map((id) => ({ id: typeOfMount(id), label: t(MOUNT_LABELS[id]) })) : [])]}
             />
           </Field>
-          {pilots && (
+          {(pilots || weapons) && (
             <Field label={t(FILTERS.rarity)}>
               <Select
                 label={t(FILTERS.rarity)}

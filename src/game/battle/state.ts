@@ -1,22 +1,26 @@
 import { BATTLE } from '@/data/balance'
-import type { AttackMove, SpecialMove } from '@/data/moves'
 import type { SlotId } from '@/data/slots'
+import type { WeaponInfo } from '@/data/weapons'
 import type { CombatProfile } from '../profile'
 import type { Rng } from '../rng'
+import type { ArmedWeapon } from '../weapons'
 import type { BattleEvent, Side, Source } from './events'
 
-export type CooldownSlot = 'cabeca' | 'bracoDireito' | 'bracoEsquerdo'
+/** Acerto a caminho: golpe descendo, volta da corrente ou projétil no ar. */
+export interface Pending {
+  readonly tick: number
+  /** Projétil que já saiu: não some se quem atirou for atordoado. */
+  readonly loose: boolean
+}
 
-export type AttackSpec = Omit<AttackMove, 'cooldown'>
-
-/** Golpe já iniciado, esperando o momento de acertar. */
-export type PendingAction = {
-  nextTick: number
-} & (
-  | { readonly kind: 'ataque'; readonly source: SlotId; readonly move: AttackSpec; hitsLeft: number }
-  | { readonly kind: 'especial'; readonly special: Exclude<SpecialMove, { kind: 'ataque' | 'caos' }> }
-  | { readonly kind: 'fusao' }
-)
+export interface ArmState {
+  readonly weapon: ArmedWeapon
+  /** Segundos até o próximo uso. */
+  clock: number
+  pending: Pending[]
+  /** Quanto o escudo ainda aguenta. 0 quando não é escudo ou já quebrou. */
+  shield: number
+}
 
 export interface Timed {
   amount: number
@@ -29,21 +33,28 @@ export interface Curse {
   pulsesLeft: number
 }
 
+export type TimedKind = 'guard' | 'weaken' | 'chill' | 'blind'
+
 export interface Fighter {
   readonly side: Side
   readonly profile: CombatProfile
+  readonly arms: readonly ArmState[]
   x: number
   /** Última velocidade informada em um evento move. */
   v: number
+  /** Empurrão ou puxão em andamento, em metros por segundo. */
+  slide: { v: number; untilTick: number }
   hp: number
   fusion: number
-  readonly cooldown: Record<CooldownSlot, number>
-  action: PendingAction | null
+  /** Passo em que o Golpe Fusão acerta, ou null. */
+  fusionAt: number | null
   curses: Curse[]
-  guard: Timed
-  haste: Timed
-  weaken: Timed
+  readonly timed: Readonly<Record<TimedKind, Timed>>
   stunUntil: number
+  /** De costas no chão até este passo. */
+  toppledUntil: number
+  /** Pulsos já levados da prensa. */
+  crushed: number
   glitch: { slot: SlotId; untilTick: number }
   readonly perk: { damage: number; haste: number; reduction: number; dodge: number }
 }
@@ -53,26 +64,32 @@ export interface Battle {
   readonly rng: Rng
   readonly events: BattleEvent[]
   halfWidth: number
+  /** Os robôs estavam encostados no passo anterior. */
+  touching: boolean
   readonly fighters: Readonly<Record<Side, Fighter>>
 }
 
 const NEVER = -1
 
+const firstUse = ({ first, every, motion }: WeaponInfo): number => first ?? (motion === 'tiro' || motion === 'feixe' ? every * 0.35 : 0)
+
 export function createFighter(side: Side, profile: CombatProfile): Fighter {
+  const idle = (): Timed => ({ amount: 0, untilTick: NEVER })
   return {
     side,
     profile,
+    arms: profile.weapons.map((weapon) => ({ weapon, clock: firstUse(weapon.info), pending: [], shield: (weapon.info.shield?.hp ?? 0) * weapon.power })),
     x: (side === 'a' ? -1 : 1) * (BATTLE.startGap / 2),
     v: 0,
+    slide: { v: 0, untilTick: NEVER },
     hp: profile.maxHp,
     fusion: 0,
-    cooldown: { cabeca: profile.specialRecharge * 0.6, bracoDireito: 0, bracoEsquerdo: 0.4 },
-    action: null,
+    fusionAt: null,
     curses: [],
-    guard: { amount: 0, untilTick: NEVER },
-    haste: { amount: 0, untilTick: NEVER },
-    weaken: { amount: 0, untilTick: NEVER },
+    timed: { guard: idle(), weaken: idle(), chill: idle(), blind: idle() },
     stunUntil: NEVER,
+    toppledUntil: NEVER,
+    crushed: 0,
     glitch: { slot: 'cabeca', untilTick: NEVER },
     perk: { damage: 0, haste: 0, reduction: 0, dodge: 0 },
   }
@@ -96,6 +113,11 @@ export function activeAmount(battle: Battle, effect: Timed): number {
 
 export function isStunned(battle: Battle, fighter: Fighter): boolean {
   return battle.tick < fighter.stunUntil
+}
+
+/** De costas no chão: não anda, e só parte das armas funciona. */
+export function isToppled(battle: Battle, fighter: Fighter): boolean {
+  return battle.tick < fighter.toppledUntil
 }
 
 /** A peça está travada por briga de rivais? */

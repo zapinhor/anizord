@@ -55,18 +55,20 @@ describe('duração', () => {
     expect(Math.max(...SECONDS)).toBeLessThanOrEqual(BATTLE.maxSeconds)
   })
 
-  it('a maioria das lutas dura de 15 a 25 segundos', () => {
-    const inRange = SECONDS.filter((seconds) => seconds >= 15 && seconds <= 25).length
+  it('a maioria das lutas dura de 6 a 20 segundos', () => {
+    const inRange = SECONDS.filter((seconds) => seconds >= 6 && seconds <= 20).length
     expect(inRange / SECONDS.length).toBeGreaterThan(0.8)
   })
 
-  it('a arena encolhe aos 20 segundos, com dano crescente', () => {
+  it('a arena encolhe na hora marcada, com dano crescente', () => {
     const long = FIGHTS.filter((events) => summarizeBattle(events).seconds > SHRINK.startSeconds + 2)
     expect(long.length).toBeGreaterThan(0)
     for (const events of long) {
       expect(eventsOf(events, 'shrink').map((event) => event.tick)).toEqual([SHRINK.startSeconds * 30])
-      const damages = eventsOf(events, 'arena').filter((event) => event.side === 'a').map((event) => event.damage)
-      expect(damages.every((damage, i) => i === 0 || damage > damages[i - 1]!)).toBe(true)
+      for (const side of ['a', 'b'] as const) {
+        const damages = eventsOf(events, 'arena').filter((event) => event.side === side).map((event) => event.damage)
+        expect(damages.every((damage, i) => i === 0 || damage > damages[i - 1]!)).toBe(true)
+      }
     }
     const early = FIGHTS.flatMap((events) => eventsOf(events, 'arena')).filter((e) => e.tick <= SHRINK.startSeconds * 30)
     expect(early).toEqual([])
@@ -139,14 +141,14 @@ describe('sistemas da luta', () => {
         if (event.type === 'charge') {
           previous = { ...charge }
           charge[event.side] = event.value
-        } else if (event.type === 'windup' && event.source === 'fusao') {
+        } else if (event.type === 'windup') {
           expect(previous[event.side]).toBe(100)
           expect(charge[event.side]).toBe(0)
           fusions++
         }
       }
     }
-    expect(fusions).toBeGreaterThan(FIGHTS.length)
+    expect(fusions).toBeGreaterThan(FIGHTS.length / 2)
   })
 
   it('rivais no mesmo robô travam uma das duas peças, com fala; sem rivais, nunca', () => {
@@ -164,32 +166,11 @@ describe('sistemas da luta', () => {
       const events = simulateBattle(rivals, B, seed)
       for (const glitch of eventsOf(events, 'glitch').filter((event) => event.slot === 'bracoDireito')) {
         const attacks = events.filter(
-          (e) => (e.type === 'windup' || e.type === 'hit') && e.side === 'a' && e.source === 'bracoDireito',
+          (e) => (e.type === 'fire' || e.type === 'hit') && e.side === 'a' && e.source === 'bracoDireito',
         )
         expect(attacks.filter((e) => e.tick > glitch.tick && e.tick < glitch.untilTick)).toEqual([])
       }
     }
-  })
-
-  it('cada classe de braço direito aplica o seu efeito', () => {
-    const withArm = (arm: Parameters<typeof build>[2]) =>
-      manyEvents(build('rukia', 'nanami', arm, 'gon', 'sanji'), B)
-    const fromArm = (events: BattleEvent[]) =>
-      events.filter((event) => 'source' in event && event.source === 'bracoDireito')
-
-    expect(fromArm(withArm('shikamaru')).some((e) => e.type === 'curse' && e.side === 'b')).toBe(true)
-    expect(fromArm(withArm('law')).some((e) => e.type === 'heal' && e.side === 'a')).toBe(true)
-    expect(withArm('giyuu').some((e) => e.type === 'status' && e.side === 'b' && e.status === 'enfraquecido')).toBe(true)
-    const chaos = fromArm(withArm('inosuke')).flatMap((e) => (e.type === 'chaos' && e.side === 'a' ? [e.label.pt] : []))
-    expect(new Set(chaos).size).toBe(6)
-  })
-
-  it('escudo bloqueia, e quem usa arma no braço esquerdo nunca bloqueia', () => {
-    const shield = build('rukia', 'goku', 'sasuke', 'giyuu', 'sanji')
-    const weapon = build('rukia', 'goku', 'sasuke', 'trunks', 'sanji')
-    const blockedOnA = (events: BattleEvent[]) => eventsOf(events, 'hit').filter((e) => e.side === 'b' && e.blocked)
-    expect(blockedOnA(manyEvents(shield, B)).length).toBeGreaterThan(50)
-    expect(blockedOnA(manyEvents(weapon, B))).toEqual([])
   })
 
   it('nenhum lado tem vantagem: robôs iguais ganham perto de metade', () => {

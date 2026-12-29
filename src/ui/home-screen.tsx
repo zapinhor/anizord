@@ -27,7 +27,6 @@ import { useServerNow } from './time'
 function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const { t } = useLang()
   const build = buildOf(game)
-  const sets = build ? setsOf(build.parts) : null
   const now = useServerNow()
   const jobsDone = game.gigs.filter(({ endsAt }) => endsAt <= now).length
   const prizes = game.posts.filter(isFull).length
@@ -36,7 +35,7 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
       <section className="halftone flex flex-col items-center justify-center gap-4 rounded-2xl border-3 border-night p-4 pb-6 text-ink">
         <h2 className="font-display text-3xl leading-tight">{game.robot.name}</h2>
-        {sets && <RobotArt sets={sets} label={game.robot.name} className="w-full max-w-lg" />}
+        {build && <RobotArt sets={setsOf(build.parts)} weapons={build.weapons} label={game.robot.name} className="w-full max-w-lg" />}
         <div className="flex w-full flex-wrap justify-center gap-3">
           <LinkButton href="/lutar/" tone="gold" className="min-w-44 flex-1 text-2xl sm:flex-none">
             {t(NAV.fight)}

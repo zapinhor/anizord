@@ -5,6 +5,7 @@ import { SET_IDS } from '@/data/sets'
 import { STICKER_IDS } from '@/data/stickers'
 import { SLOT_IDS } from '@/data/slots'
 import { PILOTS } from '@/data/pilots'
+import { WEAPON_IDS } from '@/data/weapons'
 import type { ItemKind, VoteChoice } from '@/net/types'
 import type { LocalDb } from './local-db'
 
@@ -107,7 +108,7 @@ export async function greet(db: LocalDb, neighbours: readonly Neighbour[], playe
   // Um posto pronto e outro quase, para ver a barra e a cena do prêmio.
   await db.pg.query(`insert into game.post_progress (player, post, points, level) values ($1, 'padaria', 192, 3), ($1, 'virada', 60, 1)`, [player])
   // Já com o que abrir: dois universos e uma caixa.
-  await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2), ($1, 'piloto', 'magia', 1), ($1, 'peca', 'geral', 2)`, [player])
+  await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2), ($1, 'piloto', 'magia', 1), ($1, 'peca', 'geral', 2), ($1, 'arma', 'geral', 2)`, [player])
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'farol:cabeca', 1)
@@ -115,6 +116,9 @@ export async function greet(db: LocalDb, neighbours: readonly Neighbour[], playe
   for (let copy = 0; copy < 5; copy++) await give(db, player, 'piloto', String(PILOTS[20]?.id), 1)
   for (const index of [22, 24, 26, 28]) for (let copy = 0; copy < 2; copy++) await give(db, player, 'piloto', String(PILOTS[index]?.id), 1, index === 22 && copy === 0)
   await give(db, player, 'peca', 'socorro:pernas', 1)
+  // Quase todo o arsenal, com níveis variados, para experimentar na Oficina.
+  for (const [index, id] of WEAPON_IDS.entries()) if (index % 7 !== 6) await give(db, player, 'arma', id, 1 + (index % 4))
+  await give(db, player, 'arma', WEAPON_IDS[0] ?? '', 1)
   await give(db, player, 'piloto', String(PILOTS[0]?.id), 1, true)
   for (let index = 0; index < 3; index++) await give(db, player, 'coringa', 'coringa', 1)
   for (const [index, edition] of EDITION_IDS.entries()) {

@@ -1,9 +1,11 @@
 import type { ClassId } from '@/data/classes'
 import { classOf } from '@/data/classes'
-import type { Side } from '@/game/battle/events'
+import type { Side, Source } from '@/game/battle/events'
 import type { GameText } from '@/data/text'
-import { BLOCKED, EVADES, KNOCKOUT, SOUNDS } from '@/i18n/battle'
-import { CREAM, ENERGY, INK } from '../palette'
+import { WEAPONS } from '@/data/weapons'
+import { BLOCKED, CLASH, EVADES, FLIPPED, KNOCKOUT, SHATTERED, SOUNDS } from '@/i18n/battle'
+import { CREAM, INK } from '../palette'
+import { lettering, pop, ring, star } from './ink'
 import { otherSide, type Timeline } from './timeline'
 
 /** Cor chapada de cada poder, só nos efeitos. */
@@ -20,7 +22,7 @@ export const POWER_COLORS: Readonly<Record<ClassId, string>> = {
 
 /** Um efeito com começo e duração. Desenhar depende só do momento, então dá para pular a luta. */
 export interface Effect {
-  readonly kind: 'estouro' | 'texto' | 'feixe' | 'onda' | 'pingo' | 'cruz' | 'poeira'
+  readonly kind: 'estouro' | 'texto' | 'faisca' | 'anel' | 'cacos' | 'pingo' | 'cruz' | 'poeira'
   readonly tick: number
   readonly length: number
   /** Robô em volta do qual o efeito aparece. */
@@ -28,6 +30,10 @@ export interface Effect {
   readonly color: string
   /** 0 a 1: tamanho do estouro ou do texto. */
   readonly size: number
+  /** Altura em frações do robô, a partir do chão. */
+  readonly high?: number
+  /** Fração do robô a que o efeito fica do centro, para o lado do rival. */
+  readonly near?: number
   readonly text?: GameText
   /** Número fixo por efeito, para variar posição e forma sem sorteio. */
   readonly seed: number
@@ -35,24 +41,52 @@ export interface Effect {
 
 const number = (value: number, sign = ''): GameText => ({ pt: `${sign}${value}`, en: `${sign}${value}` })
 
-export function effectsOf({ events, start, end, sides }: Timeline): Effect[] {
-  const effects: Effect[] = []
-  const add = (effect: Omit<Effect, 'seed'>) => effects.push({ ...effect, seed: effects.length * 0.618 })
-  const powerOf = (side: Side, source: string) => classOf(start.robots[side].pilots[source === 'fusao' ? 'tronco' : (source as 'tronco')])
+/** Acertos seguidos da mesma arma viram um número só, para a tela não encher. */
+const MERGE_TICKS = 13
+/** Altura do acerto conforme o encaixe da arma. */
+const HEIGHTS: Readonly<Record<Source, number>> = { bracoDireito: 0.44, bracoEsquerdo: 0.56, cabeca: 0.62, tronco: 0.48, pernas: 0.16, fusao: 0.5 }
 
+export function effectsOf({ events, start, end, clashes }: Timeline): Effect[] {
+  const effects: Effect[] = []
+  const add = (effect: Omit<Effect, 'seed'>) => {
+    const made = { ...effect, seed: effects.length * 0.618 }
+    effects.push(made)
+    return made
+  }
+  const sums = new Map<string, { tick: number; total: number; label: { -readonly [K in keyof Effect]: Effect[K] } }>()
+
+  for (const tick of clashes) {
+    add({ kind: 'anel', tick, length: 12, side: 'a', color: CREAM, size: 1, near: 0.4, high: 0.4 })
+    add({ kind: 'faisca', tick, length: 9, side: 'a', color: '#FFC01C', size: 0.8, near: 0.4, high: 0.4 })
+    if (tick === clashes[0]) add({ kind: 'texto', tick, length: 13, side: 'a', color: CREAM, size: 0.5, near: 0.4, high: 0.86, text: CLASH })
+  }
   for (const event of events) {
     const { tick } = event
     if (event.type === 'hit') {
       const target = otherSide(event.side)
       const share = event.damage / start.robots[target].maxHp
-      const power = powerOf(event.side, event.source)
       const fusion = event.source === 'fusao'
-      const sounds = SOUNDS[power]
-      const size = fusion ? 1 : Math.min(0.85, 0.2 + share * 7)
-      add({ kind: 'estouro', tick, length: fusion ? 22 : 13, side: target, color: event.blocked ? CREAM : POWER_COLORS[power], size, text: event.blocked ? BLOCKED : share > 0.035 || fusion ? sounds[tick % sounds.length] : undefined })
-      add({ kind: 'texto', tick, length: share > 0.05 ? 24 : 15, side: target, color: CREAM, size: Math.min(1, 0.45 + share * 5), text: number(event.damage) })
+      const weapon = event.source === 'fusao' || event.source === 'tronco' ? undefined : start.robots[event.side].weapons[event.source]
+      const info = weapon && WEAPONS[weapon.id]
+      const power = info?.power ?? classOf(start.robots[event.side].pilots.tronco)
+      const heavy = fusion || share > 0.05
+      const place = { side: target, high: HEIGHTS[event.source], near: 0.2 }
+      const shout = SOUNDS[power][tick % SOUNDS[power].length]
+      if (heavy) add({ kind: 'estouro', tick, length: fusion ? 22 : 13, color: event.blocked ? CREAM : POWER_COLORS[power], size: fusion ? 1 : Math.min(0.85, 0.2 + share * 5), text: event.blocked ? BLOCKED : share > 0.075 || fusion ? shout : undefined, ...place })
+      else add({ kind: 'faisca', tick, length: 7, color: event.blocked ? CREAM : POWER_COLORS[power], size: Math.min(0.7, 0.28 + share * 7), ...place })
+      if (share > 0.12) add({ kind: 'anel', tick, length: 11, color: CREAM, size: Math.min(1, share * 5), ...place })
+      const key = `${event.side}:${event.source}`
+      const sum = sums.get(key)
+      if (sum && tick - sum.tick < MERGE_TICKS) {
+        sum.total += event.damage
+        sum.label.text = number(sum.total)
+        sum.label.size = Math.min(1, 0.4 + (sum.total / start.robots[target].maxHp) * 4)
+      } else {
+        const label = add({ kind: 'texto', tick, length: heavy ? 24 : 20, side: target, color: event.blocked ? '#E0C7A5' : CREAM, size: Math.min(1, 0.4 + share * 4), text: number(event.damage) })
+        sums.set(key, { tick, total: event.damage, label })
+      }
     } else if (event.type === 'evade') {
-      add({ kind: 'texto', tick, length: 22, side: event.reason === 'esquivou' ? otherSide(event.side) : event.side, color: CREAM, size: 0.4, text: EVADES[event.reason] })
+      if (event.reason !== 'longe') add({ kind: 'texto', tick, length: 20, side: event.reason === 'errou' ? event.side : otherSide(event.side), color: CREAM, size: 0.32, text: EVADES[event.reason] })
     } else if (event.type === 'curse') {
       add({ kind: 'pingo', tick, length: 14, side: event.side, color: POWER_COLORS.maldicao, size: 0.4 })
       if (event.damage >= 5) add({ kind: 'texto', tick, length: 13, side: event.side, color: '#CFE860', size: 0.3, text: number(event.damage) })
@@ -60,61 +94,32 @@ export function effectsOf({ events, start, end, sides }: Timeline): Effect[] {
       add({ kind: 'cruz', tick, length: 20, side: event.side, color: POWER_COLORS.cura, size: 0.5 })
       add({ kind: 'texto', tick, length: 22, side: event.side, color: POWER_COLORS.cura, size: 0.4, text: number(event.amount, '+') })
     } else if (event.type === 'arena') {
-      add({ kind: 'poeira', tick, length: 12, side: event.side, color: CREAM, size: 0.5 })
-      add({ kind: 'texto', tick, length: 16, side: event.side, color: '#FF9D85', size: 0.36, text: number(event.damage) })
-    }
-  }
-  for (const side of ['a', 'b'] as const) {
-    for (const { beats, ranged, classId, source } of sides[side].swings) {
-      if (!ranged || source === 'fusao') continue
-      for (const beat of beats) add({ kind: classId === 'laser' ? 'feixe' : 'onda', tick: beat - 4, length: 10, side, color: classId === 'laser' ? ENERGY.light : POWER_COLORS[classId], size: 0.5 })
+      add({ kind: 'estouro', tick, length: 11, side: event.side, color: '#FF7468', size: 0.35, near: -0.24, high: 0.4 })
+      add({ kind: 'texto', tick, length: 18, side: event.side, color: '#FF9D85', size: 0.5, text: number(event.damage) })
+    } else if (event.type === 'break') {
+      add({ kind: 'cacos', tick, length: 24, side: event.side, color: '#E0C7A5', size: 1, near: 0.32, high: 0.46 })
+      add({ kind: 'texto', tick, length: 26, side: event.side, color: '#FFC01C', size: 0.36, high: 0.86, text: SHATTERED })
+    } else if (event.type === 'status' && event.status === 'derrubado') {
+      add({ kind: 'poeira', tick: tick + 5, length: 18, side: event.side, color: CREAM, size: 1 })
+      add({ kind: 'texto', tick, length: 26, side: event.side, color: '#FFC01C', size: 0.55, high: 0.9, text: FLIPPED })
     }
   }
   const loser = otherSide(end.winner)
+  add({ kind: 'anel', tick: end.tick, length: 16, side: loser, color: CREAM, size: 1.5 })
   add({ kind: 'estouro', tick: end.tick, length: 26, side: loser, color: '#FFC01C', size: 1, text: KNOCKOUT })
-  add({ kind: 'poeira', tick: end.tick + 15, length: 26, side: loser, color: CREAM, size: 1 })
+  add({ kind: 'cacos', tick: end.tick, length: 34, side: loser, color: '#877887', size: 1.4 })
+  add({ kind: 'poeira', tick: end.tick + 3, length: 40, side: loser, color: CREAM, size: 1.5 })
   return effects.sort((a, b) => a.tick - b.tick)
 }
 
 export interface EffectPlace {
   readonly x: number
   readonly y: number
-  /** Centro do outro robô, alvo de feixes e ondas. */
-  readonly targetX: number
   readonly size: number
   readonly font: string
   /** Texto já no idioma da tela. */
   readonly text: string | null
 }
-
-function star(pen: CanvasRenderingContext2D, x: number, y: number, radius: number, seed: number): void {
-  const points = 12
-  pen.beginPath()
-  for (let index = 0; index < points * 2; index += 1) {
-    const wave = 0.86 + 0.24 * Math.abs(Math.sin(seed * 9 + index * 2.4))
-    const reach = radius * (index % 2 === 0 ? wave : 0.6)
-    const angle = (index / points) * Math.PI + seed
-    pen.lineTo(x + Math.cos(angle) * reach, y + Math.sin(angle) * reach * 0.86)
-  }
-  pen.closePath()
-}
-
-function lettering(pen: CanvasRenderingContext2D, text: string, x: number, y: number, pixels: number, color: string, font: string, tilt = 0): void {
-  pen.save()
-  pen.translate(x, y)
-  pen.rotate(tilt)
-  pen.font = `700 ${Math.round(pixels)}px ${font}`
-  pen.textAlign = 'center'
-  pen.textBaseline = 'middle'
-  pen.lineWidth = Math.max(3, pixels * 0.2)
-  pen.strokeStyle = INK
-  pen.strokeText(text, 0, 0)
-  pen.fillStyle = color
-  pen.fillText(text, 0, 0)
-  pen.restore()
-}
-
-const pop = (progress: number) => (progress < 0.18 ? 0.5 + (progress / 0.18) * 0.65 : progress < 0.32 ? 1.15 - ((progress - 0.18) / 0.14) * 0.15 : 1)
 
 /** Desenha um efeito com 0 <= progress <= 1. Formas chapadas com contorno, sem brilho nem transparência. */
 export function drawEffect(pen: CanvasRenderingContext2D, effect: Effect, progress: number, place: EffectPlace, calm: boolean): void {
@@ -127,7 +132,7 @@ export function drawEffect(pen: CanvasRenderingContext2D, effect: Effect, progre
   if (effect.kind === 'texto') {
     const pixels = size * (0.09 + effect.size * 0.11)
     // Palavras ficam acima dos números, para não se atropelarem.
-    const base = text && Number.isNaN(Number(text)) ? 0.4 : 0.2
+    const base = effect.high !== undefined ? 0 : text && Number.isNaN(Number(text)) ? 0.36 : 0.18
     if (text) lettering(pen, text, x + jitter * size * 0.3 * (base > 0.3 ? 0.3 : 1), y - size * (base + 0.16 * progress), pixels * pop(progress), effect.color, font)
     return
   }
@@ -147,43 +152,60 @@ export function drawEffect(pen: CanvasRenderingContext2D, effect: Effect, progre
     if (text) lettering(pen, text, centerX, y, radius * 0.56, effect.color === CREAM ? '#FFC01C' : effect.color, font, -0.12 + jitter * 0.08)
     return
   }
-  if (effect.kind === 'feixe') {
-    const direction = Math.sign(place.targetX - x) || 1
-    const from = x + direction * size * 0.34
-    const length = (place.targetX - from) * Math.min(1, progress * 3)
-    const thickness = size * 0.075 * (progress > 0.6 ? 1 - (progress - 0.6) / 0.4 : 1)
-    if (thickness < 1) return
-    const beamY = y - size * 0.02
-    for (const [color, width] of [[INK, thickness * 1.7], [effect.color, thickness], [CREAM, thickness * 0.35]] as const) {
-      pen.strokeStyle = color
-      pen.lineWidth = width
+  if (effect.kind === 'anel') {
+    if (!calm) ring(pen, x, y, size * effect.size * (0.08 + 0.46 * Math.sqrt(progress)), size * 0.045 * (1 - progress), effect.color)
+    return
+  }
+  if (effect.kind === 'faisca') {
+    if (calm) return
+    const rays = 6
+    for (let index = 0; index < rays; index += 1) {
+      const angle = (index / rays) * Math.PI * 2 + effect.seed * 7
+      const long = size * 0.2 * effect.size * (0.7 + 0.5 * Math.abs(Math.sin(index * 3 + effect.seed)))
+      const [cos, sin] = [Math.cos(angle), Math.sin(angle)]
+      const [near, far] = [long * progress, long * Math.min(1, 0.35 + progress)]
+      const half = size * 0.018 * (1 - progress)
       pen.beginPath()
-      pen.moveTo(from, beamY)
-      pen.lineTo(from + length, beamY)
+      pen.moveTo(x + cos * near - sin * half, y + sin * near + cos * half)
+      pen.lineTo(x + cos * far, y + sin * far)
+      pen.lineTo(x + cos * near + sin * half, y + sin * near - cos * half)
+      pen.closePath()
+      pen.fillStyle = index % 2 ? CREAM : effect.color
       pen.stroke()
+      pen.fill()
     }
     return
   }
-  if (effect.kind === 'onda') {
-    const direction = Math.sign(place.targetX - x) || 1
-    const from = x + direction * size * 0.32
-    const centerX = from + (place.targetX - from) * Math.min(1, progress * 1.7)
-    star(pen, centerX, y - size * 0.03 - Math.sin(Math.PI * Math.min(1, progress * 1.7)) * size * 0.07, size * 0.085, effect.seed + progress * 5)
-    pen.fillStyle = effect.color
-    pen.fill()
-    pen.stroke()
+  if (calm) return
+  if (effect.kind === 'cacos') {
+    for (let index = 0; index < 9; index += 1) {
+      const spread = Math.sin(effect.seed * 11 + index * 2.3)
+      const age = progress * effect.length
+      const side = size * 0.045 * effect.size * (0.6 + 0.4 * Math.abs(spread))
+      pen.save()
+      pen.translate(x + spread * size * 0.022 * age, Math.min(y + size * 0.42, y - size * (0.034 + 0.012 * Math.cos(index * 3)) * age + size * 0.0019 * age * age))
+      pen.rotate(spread * age * 0.5)
+      pen.beginPath()
+      pen.moveTo(-side, side * 0.6)
+      pen.lineTo(side * 0.2, -side)
+      pen.lineTo(side, side * 0.7)
+      pen.closePath()
+      pen.fillStyle = index % 3 === 0 ? '#443750' : effect.color
+      pen.stroke()
+      pen.fill()
+      pen.restore()
+    }
     return
   }
-  if (calm) return
   pen.fillStyle = effect.color
-  const count = effect.kind === 'poeira' ? 5 : 3
+  const count = effect.kind === 'poeira' ? 5 + Math.round(effect.size * 3) : 3
   for (let index = 0; index < count; index += 1) {
     const spread = Math.sin(effect.seed * 17 + index * 2.1)
     if (effect.kind === 'poeira') {
       const radius = size * 0.05 * effect.size * (1 - progress) * (1.4 + spread * 0.4)
       if (radius < 1) continue
       pen.beginPath()
-      pen.arc(x + spread * size * (0.22 + 0.3 * progress), y + size * 0.38 - progress * size * 0.05 * (1 + index), radius, 0, Math.PI * 2)
+      pen.arc(x + spread * size * (0.22 + 0.3 * progress), y + size * 0.4 - progress * size * 0.05 * (1 + index), radius, 0, Math.PI * 2)
     } else {
       const centerX = x + spread * size * 0.24
       const down = effect.kind === 'pingo' ? 1 : -1

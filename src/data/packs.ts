@@ -2,6 +2,7 @@ import type { ClassId } from './classes'
 import { PILOTS, type Pilot } from './pilots'
 import { PART_REFS, parsePartRef, SETS, type PartRef, type StatId } from './sets'
 import type { GameText } from './text'
+import { WEAPON_IDS, WEAPONS, type MountId, type WeaponId } from './weapons'
 
 interface PackInfo {
   readonly label: GameText
@@ -42,13 +43,29 @@ export const PART_PACKS: readonly PartPack[] = [
   { id: 'velocidade', stats: ['haste', 'dodge'], label: { pt: 'Caixa de velocidade', en: 'Speed box' }, text: { pt: 'Só peças que dão Ritmo ou Esquiva.', en: 'Only parts that give Tempo or Dodge.' } },
 ]
 
-/** Caixa que cada ciclo rende: pilotos e peças juntos. Não está à venda. */
-export const CYCLE_PACK = { label: { pt: 'Caixa do ciclo', en: 'Cycle box' }, text: { pt: 'Pilotos e peças juntos, de graça a cada ciclo.', en: 'Pilots and parts together, free every cycle.' } } as const satisfies PackInfo
+export interface WeaponPack extends PackInfo {
+  /** 'geral' ou onde a arma se prende. */
+  readonly id: 'geral' | MountId
+}
+
+/** Caixas de armas: as mesmas chances de raridade dos pilotos. */
+export const WEAPON_PACKS: readonly WeaponPack[] = [
+  { id: 'geral', label: { pt: 'Arsenal', en: 'Arsenal' }, text: { pt: 'Pode sair qualquer arma do jogo.', en: 'Any weapon in the game can come out.' } },
+  { id: 'mao', label: { pt: 'Armas de mão', en: 'Hand weapons' }, text: { pt: 'Lâminas, canos e escudos.', en: 'Blades, barrels and shields.' } },
+  { id: 'costas', label: { pt: 'Armas de costas', en: 'Back weapons' }, text: { pt: 'O que atira, voa ou conserta por cima do ombro.', en: 'Whatever shoots, flies or repairs over the shoulder.' } },
+  { id: 'base', label: { pt: 'Armas de base', en: 'Base weapons' }, text: { pt: 'O que empurra, derruba ou segura no chão.', en: 'Whatever pushes, topples or holds the ground.' } },
+]
+
+export const weaponsOfPack = (id: WeaponPack['id']): readonly WeaponId[] => WEAPON_IDS.filter((weapon) => id === 'geral' || WEAPONS[weapon].mount === id)
+
+/** Caixa que cada ciclo rende: pilotos, uma peça e uma arma. Não está à venda. */
+export const CYCLE_PACK = { label: { pt: 'Caixa do ciclo', en: 'Cycle box' }, text: { pt: 'Pilotos, uma peça e uma arma, de graça a cada ciclo.', en: 'Pilots, a part and a weapon, free every cycle.' } } as const satisfies PackInfo
 
 /** Um universo ou uma caixa, do jeito que o banco conhece. */
 export type PackRef =
   | { readonly kind: 'piloto'; readonly pack: PilotPack['id'] }
   | { readonly kind: 'peca'; readonly pack: PartPack['id'] }
+  | { readonly kind: 'arma'; readonly pack: WeaponPack['id'] }
   | { readonly kind: 'ciclo'; readonly pack: 'geral' }
 
 /** Peso de cada peça na caixa: os pontos que ela tem nos atributos prometidos. */

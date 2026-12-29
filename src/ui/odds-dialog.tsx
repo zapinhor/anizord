@@ -2,18 +2,19 @@
 
 import { drawOdds, EXTRA_CARDS, EXTRA_COUNT, RULES } from '@/data/economy'
 import { EDITION_IDS, EDITIONS } from '@/data/editions'
-import { partWeights, pilotsOfPack, type PartPack, type PilotPack } from '@/data/packs'
+import { partWeights, pilotsOfPack, weaponsOfPack, type PartPack, type PilotPack, type WeaponPack } from '@/data/packs'
 import { RARITIES } from '@/data/rarities'
 import { parsePartRef } from '@/data/sets'
+import { MOUNT_LABELS, WEAPONS } from '@/data/weapons'
 import { SHOP } from '@/i18n/collection'
 import { PACKS } from '@/i18n/packs'
 import { useLang } from '@/i18n/use-lang'
 import type { Item } from '@/net/types'
 import { nameOf } from '@/state/items'
 import { Dialog } from './bits'
-import { percentOf } from './item-details'
+import { percentOf } from './fact'
 import { PilotPhoto } from './pilot-photo'
-import { PartArt } from './robot-art'
+import { PartArt, WeaponArt } from './robot-art'
 
 const Chance = ({ value }: { value: number }) => <span className="font-bold tabular-nums">{percentOf(value)}%</span>
 const ROW = 'flex items-center gap-3 border-t-2 border-night py-1.5'
@@ -79,6 +80,37 @@ export function PartOdds({ pack, items, onClose }: { pack: PartPack; items: read
             </li>
           )
         })}
+      </ul>
+    </Dialog>
+  )
+}
+
+export function WeaponOdds({ pack, items, onClose }: { pack: WeaponPack; items: readonly Item[]; onClose: () => void }) {
+  const { t } = useLang()
+  const weapons = weaponsOfPack(pack.id).map((id) => ({ id, ...WEAPONS[id] }))
+  const odds = drawOdds(weapons)
+  const owned = new Set(items.map(({ ref }) => ref))
+  const rows = [...weapons].sort((a, b) => (odds.get(a.id) ?? 0) - (odds.get(b.id) ?? 0))
+  return (
+    <Dialog title={`${t(SHOP.oddsTitle)}: ${t(pack.label)}`} onClose={onClose}>
+      <ExtrasNote />
+      <p className="my-2">{t(SHOP.oddsNote)}</p>
+      <ul>
+        {rows.map(({ id, label, text, rarity, mount }) => (
+          <li key={id} className={ROW}>
+            <span className={`halftone block w-14 shrink-0 overflow-hidden rounded-lg p-1 ${faded(owned.has(id))}`}>
+              <WeaponArt id={id} className="w-full" />
+            </span>
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block font-bold">{t(label)}</span>
+              <span className="block text-soft">
+                {t(RARITIES[rarity].label)}, {t(MOUNT_LABELS[mount]).toLowerCase()}
+              </span>
+              {t(text)}
+            </span>
+            <Chance value={odds.get(id) ?? 0} />
+          </li>
+        ))}
       </ul>
     </Dialog>
   )

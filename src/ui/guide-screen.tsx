@@ -4,12 +4,13 @@ import { BATTLE, SHRINK, SYNC } from '@/data/balance'
 import { RULES } from '@/data/economy'
 import { MATCH_BONUS } from '@/data/levels'
 import { OPPONENTS } from '@/data/opponents'
+import { LOAD, WEAPON_AFFINITY, WEAPON_IDS, WEAPON_MATCH } from '@/data/weapons'
 import { GUIDE, GUIDE_INTRO, type GuideId } from '@/i18n/guide'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { LinkButton } from './button'
 import { GuideArt } from './guide-art'
-import { percentOf } from './item-details'
+import { percentOf } from './fact'
 
 const syncOf = (pilots: number) => percentOf(SYNC.tiers.find((tier) => tier.pilots === pilots)?.bonus ?? 0)
 
@@ -18,6 +19,9 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   ciclo: { hours: RULES.cycleSeconds / 3600, cycles: RULES.maxCycles },
   caixa: { cards: RULES.cardsPerPack },
   loja: { cards: RULES.cardsPerPack, open: RULES.packsPerOpening },
+  armas: { count: WEAPON_IDS.length },
+  carga: { base: LOAD.base, level: LOAD.perLevel },
+  combina: { match: percentOf(WEAPON_MATCH), torso: percentOf(WEAPON_AFFINITY) },
   poder: { power: percentOf(MATCH_BONUS.power), slot: percentOf(MATCH_BONUS.slot) },
   sincronia: { two: syncOf(2), three: syncOf(3), five: syncOf(5) },
   album: { set: RULES.setBonus, universe: RULES.universeBonus },

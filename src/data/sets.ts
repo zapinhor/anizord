@@ -89,7 +89,7 @@ export const SETS: Readonly<Record<SetId, SetInfo>> = {
     label: { pt: 'Campanário', en: 'Belfry' },
     power: 'magia',
     stats: { haste: 2, damage: 1 },
-    bonus: { fusionRate: 0.25 },
+    bonus: { fusionRate: 0.2 },
     bonusText: { pt: 'a barra de fusão enche 25% mais rápido', en: 'the fusion bar fills 25% faster' },
     lore: { pt: 'Toca sozinho à meia-noite. E às três. E às quatro.', en: 'Rings by itself at midnight. And at three. And at four.' },
   },

@@ -1,6 +1,5 @@
 'use client'
 
-import type { ReactNode } from 'react'
 import { bestSlotOf } from '@/data/affinity'
 import { CLASSES } from '@/data/classes'
 import { RULES } from '@/data/economy'
@@ -23,19 +22,10 @@ import { act, useSession } from '@/state/session'
 import { Dialog, ErrorNote } from './bits'
 import { Button, LinkButton } from './button'
 import { CardMarket } from './card-market'
+import { Fact, percentOf } from './fact'
 import { ItemFace } from './item-card'
 import { useAction } from './use-action'
-
-function Fact({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-night py-2">
-      <dt className="text-soft">{label}</dt>
-      <dd className="font-bold">{children}</dd>
-    </div>
-  )
-}
-
-export const percentOf = (value: number) => Math.round(value * 1000) / 10
+import { WeaponFacts } from './weapon-facts'
 
 /** Trava ou destrava todas as cópias iguais de uma vez. */
 function LockButton({ items }: { items: readonly Item[] }) {
@@ -111,6 +101,8 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                   {t(CLASSES[SETS[known.set].power].label)} ({t(COLLECTION.bonus, { percent: percentOf(MATCH_BONUS.power) })})
                 </Fact>
               </>
+            ) : known.kind === 'arma' ? (
+              <WeaponFacts info={known.info} level={top.level} />
             ) : null}
             {known.kind !== 'coringa' && <Fact label={t(top.edition ? COLLECTION.ownIncome : COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>}
           </dl>
@@ -128,6 +120,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                 : `${t(PACKS.jokerText)} ${t(PACKS.jokerRule, { max: MAX_LEVEL - 1 })}`}
             </p>
           )}
+          {known.kind === 'arma' && <p>{t(known.info.text)}</p>}
           {known.kind === 'peca' && <p className="text-soft">{t(SETS[known.set].lore)}</p>}
           {known.kind === 'piloto' && (
             <p>

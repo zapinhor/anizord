@@ -19,7 +19,7 @@ const isRecord = (value: unknown): value is Record<string, unknown> => typeof va
 /** Carta escrita pelo banco. Null se esta versão do jogo não a conhece. */
 export function cardOf(value: unknown): Card | null {
   if (!isRecord(value)) return null
-  const kind = value.kind === 'peca' || value.kind === 'coringa' ? value.kind : 'piloto'
+  const kind = value.kind === 'peca' || value.kind === 'arma' || value.kind === 'coringa' ? value.kind : 'piloto'
   const card: Card = { kind, ref: String(value.ref), level: isLevel(value.level) ? value.level : 1, special: value.special === true, edition: isEdition(value.edition) ? value.edition : null }
   return knownOf(card) ? card : null
 }
@@ -55,7 +55,7 @@ export function newsLine(entry: FeedEntry): NewsLine | null {
     const card = cardOf(data)
     return card ? { text: NEWS.roleta, values: { player }, item: nameOf(card) } : null
   }
-  const item = { kind: data.kind === 'peca' ? 'peca' : 'piloto', ref: String(data.ref) } as const
+  const item = { kind: data.kind === 'peca' || data.kind === 'arma' ? data.kind : 'piloto', ref: String(data.ref) } as const
   if (!(kind in NEWS) || !knownOf(item) || (kind === 'especial' && !isEdition(data.edition))) return null
   const values = {
     player,

@@ -1,4 +1,5 @@
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { isWeaponId } from '@/data/weapons'
 import type { RobotBuild } from '@/game/robot'
 import { fromSnapshot, type RobotSnapshot, type SnapshotSlot } from '@/game/snapshot'
 import type { GameState, Item, SlotItems } from '@/net/types'
@@ -16,7 +17,9 @@ export function snapshotOf(items: readonly Item[], robot: RobotItems): RobotSnap
     const pilot = byId.get(robot.slots[slot]?.pilot ?? '')
     const part = byId.get(robot.slots[slot]?.part ?? '')
     if (pilot?.kind !== 'piloto' || part?.kind !== 'peca') return null
-    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}) }
+    const weapon = byId.get(robot.slots[slot]?.weapon ?? '')
+    if (robot.slots[slot]?.weapon && (weapon?.kind !== 'arma' || !isWeaponId(weapon.ref))) return null
+    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon && isWeaponId(weapon.ref) ? { weapon: weapon.ref, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}) } : {}) }
   }
   const snapshot = { name: robot.name, slots }
   return fromSnapshot(snapshot) ? snapshot : null

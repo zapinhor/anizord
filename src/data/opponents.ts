@@ -1,6 +1,7 @@
 import type { SetId } from './sets'
 import type { SlotId } from './slots'
 import type { GameText } from './text'
+import type { WeaponId, WeaponSlot } from './weapons'
 
 export interface Opponent {
   readonly stage: number
@@ -13,6 +14,8 @@ export interface Opponent {
   readonly pilotLevel: number
   readonly sets: Readonly<Record<SlotId, SetId>>
   readonly partLevel: number
+  readonly weapons: Partial<Readonly<Record<WeaponSlot, WeaponId>>>
+  readonly weaponLevel: number
 }
 
 type Five<T> = readonly [T, T, T, T, T]
@@ -37,6 +40,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 1,
     sets: bySlot(['guardiao', 'curinga', 'farol', 'socorro', 'perfurador']),
     partLevel: 1,
+    weapons: { bracoDireito: 'metralhadora' },
+    weaponLevel: 1,
   },
   {
     stage: 2,
@@ -47,6 +52,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 1,
     sets: bySlot(['farol', 'guardiao', 'perfurador', 'guardiao', 'relampago']),
     partLevel: 1,
+    weapons: { bracoDireito: 'marreta', pernas: 'rampa' },
+    weaponLevel: 1,
   },
   {
     stage: 3,
@@ -57,6 +64,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 1,
     sets: bySlot(['curinga', 'curinga', 'curinga', 'perfurador', 'relampago']),
     partLevel: 1,
+    weapons: { bracoDireito: 'mangual', bracoEsquerdo: 'machado' },
+    weaponLevel: 1,
   },
   {
     stage: 4,
@@ -67,6 +76,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 1,
     sets: bySlot(full('espectro')),
     partLevel: 1,
+    weapons: { bracoDireito: 'lancaChamas', cabeca: 'fumaca', pernas: 'mina' },
+    weaponLevel: 1,
   },
   {
     stage: 5,
@@ -77,6 +88,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 2,
     sets: bySlot(full('relampago')),
     partLevel: 2,
+    weapons: { bracoDireito: 'chicote', bracoEsquerdo: 'lanca', cabeca: 'torreta', pernas: 'turbina' },
+    weaponLevel: 2,
   },
   {
     stage: 6,
@@ -87,6 +100,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 2,
     sets: bySlot(full('campanario')),
     partLevel: 2,
+    weapons: { bracoDireito: 'lancaChamas', bracoEsquerdo: 'arpao', cabeca: 'sino' },
+    weaponLevel: 2,
   },
   {
     stage: 7,
@@ -97,6 +112,8 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 2,
     sets: bySlot(full('farol')),
     partLevel: 3,
+    weapons: { bracoDireito: 'canhaoLaser', bracoEsquerdo: 'metralhadora', cabeca: 'misseis', pernas: 'turbina' },
+    weaponLevel: 3,
   },
   {
     stage: 8,
@@ -104,9 +121,11 @@ export const OPPONENTS: readonly Opponent[] = [
     taunt: { pt: 'Eu já te acertei, só não carregou ainda.', en: 'I already hit you, it just has not loaded yet.' },
     trophies: 1270,
     pilots: bySlot([89225, 137975, 4003, 143335, 89277]),
-    pilotLevel: 3,
+    pilotLevel: 2,
     sets: bySlot(full('guardiao')),
-    partLevel: 3,
+    partLevel: 2,
+    weapons: { bracoDireito: 'marreta', bracoEsquerdo: 'escudoEspinho', cabeca: 'torreta', pernas: 'ancora' },
+    weaponLevel: 3,
   },
   {
     stage: 9,
@@ -116,7 +135,9 @@ export const OPPONENTS: readonly Opponent[] = [
     pilots: bySlot([28, 17, 62, 913, 12359]),
     pilotLevel: 3,
     sets: bySlot(full('perfurador')),
-    partLevel: 3,
+    partLevel: 4,
+    weapons: { bracoDireito: 'broca', bracoEsquerdo: 'punhoFoguete', cabeca: 'misseis', pernas: 'rampa' },
+    weaponLevel: 3,
   },
   {
     stage: 10,
@@ -127,5 +148,7 @@ export const OPPONENTS: readonly Opponent[] = [
     pilotLevel: 3,
     sets: bySlot(full('curinga')),
     partLevel: 5,
+    weapons: { bracoDireito: 'laminaPlasma', bracoEsquerdo: 'metralhadora', cabeca: 'satelite', pernas: 'rampa' },
+    weaponLevel: 3,
   },
 ]

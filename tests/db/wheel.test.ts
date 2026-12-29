@@ -18,7 +18,7 @@ describe('roleta', () => {
     const seen = new Map<string, number>()
     let expected = 10_000_000
     let cards = 0
-    const packs = { piloto: 0, peca: 0 }
+    const packs = { piloto: 0, peca: 0, arma: 0 }
     const before = (await ana.state()).items.length
     for (let turn = 0; turn < spins; turn += 1) {
       const { prize: id, items } = await ana.call<Drawn & { prize: string }>('spin_wheel')

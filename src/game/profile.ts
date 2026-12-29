@@ -1,12 +1,13 @@
-import { HEAD, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
+import { HEAD_AIM, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
 import type { ClassId } from '@/data/classes'
-import { LEFT_ARM, RIGHT_ARM, SPECIAL, type AttackMove, type LeftArm, type SpecialMove } from '@/data/moves'
+import { HULL_LEVEL, levelFactor } from '@/data/levels'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
 import { fusionName } from './naming'
 import { partsBonus, pilotFactor } from './parts'
 import { crewOf, type Crew, type RobotBuild } from './robot'
 import { activeRivalries, animeSync, hasTotalChaos, type ActiveRivalry } from './synergy'
+import { armedWeapons, damagePerSecond, type ArmedWeapon } from './weapons'
 
 /** Números de combate já calculados a partir das peças. Não mudam na luta. */
 export interface CombatProfile {
@@ -17,18 +18,26 @@ export interface CombatProfile {
   readonly accuracy: number
   readonly dodge: number
   readonly speed: number
-  readonly distance: number
+  /** Força para empurrar o rival quando os dois se encostam. */
+  readonly push: number
   readonly reduction: number
-  /** Multiplica a velocidade das recargas. */
+  /** Multiplica o ritmo das armas. */
   readonly haste: number
   readonly fusionRate: number
   readonly regen: number
   readonly thorns: number
   readonly chaosPerk: boolean
-  readonly right: AttackMove
-  readonly left: LeftArm
-  readonly special: SpecialMove
-  readonly specialRecharge: number
+  readonly weapons: readonly ArmedWeapon[]
+  /** Não cai e quase não sai do lugar. */
+  readonly steady: boolean
+  /** Chance de desviar tiros. */
+  readonly deflect: number
+  /** Segundos andando para trás no começo da luta. */
+  readonly retreat: number
+  /** Dano de cada choque de frente. */
+  readonly ram: number
+  /** Dano por segundo de todas as armas juntas, já com os bônus. */
+  readonly attack: number
   readonly fusionClasses: readonly ClassId[]
   readonly fusionName: GameText
   readonly rivalries: readonly ActiveRivalry[]
@@ -44,31 +53,36 @@ export function buildProfile(build: RobotBuild): CombatProfile {
       QUALITY[crew[slot].rarity] * pilotFactor(crew[slot], build.levels[slot], slot, build.parts[slot]),
     ]),
   ) as Record<SlotId, number>
-  const head = HEAD[crew.cabeca.classId]
   const torso = TORSO[crew.tronco.classId]
   const legs = LEGS[crew.pernas.classId]
   const sync = 1 + (animeSync(crew)?.bonus ?? 0)
   const chaos = hasTotalChaos(crew)
   const parts = partsBonus(build.parts)
+  const weapons = armedWeapons(build.weapons, build.parts.tronco.set, (slot) => ({ classId: crew[slot].classId, quality: quality[slot] }))
+  const sum = (pick: (weapon: ArmedWeapon) => number | undefined) => weapons.reduce((total, weapon) => total + (pick(weapon) ?? 0), 0)
+  const damage = sync * (1 + (torso.damage ?? 0)) * (1 + parts.damage) * (chaos ? 1 + SYNC.totalChaos.damage : 1)
+  const haste = 1 + (torso.haste ?? 0) + parts.haste
 
   return {
-    maxHp: Math.round(torso.hp * quality.tronco * sync * (1 + parts.hp)),
+    maxHp: Math.round(torso.hp * levelFactor(HULL_LEVEL, build.parts.tronco.level) * quality.tronco * sync * (1 + parts.hp)),
     quality,
-    damage: sync * (1 + (torso.damage ?? 0)) * (1 + parts.damage) * (chaos ? 1 + SYNC.totalChaos.damage : 1),
-    accuracy: head.accuracy * (1 + (quality.cabeca - 1) / 2) + (torso.accuracy ?? 0) + parts.accuracy,
+    damage,
+    accuracy: HEAD_AIM[crew.cabeca.classId] * (1 + (quality.cabeca - 1) / 2) + (torso.accuracy ?? 0) + parts.accuracy,
     dodge: legs.dodge * quality.pernas + parts.dodge,
-    speed: legs.speed * quality.pernas,
-    distance: legs.distance,
-    reduction: (torso.reduction ?? 0) + parts.reduction,
-    haste: 1 + (torso.haste ?? 0) + parts.haste,
+    speed: legs.speed * quality.pernas * (1 + sum(({ info }) => info.passive?.speed)),
+    push: legs.push * quality.pernas + sum(({ info, power }) => info.passive?.push && info.passive.push * power),
+    reduction: (torso.reduction ?? 0) + parts.reduction + sum(({ info, touch }) => (info.passive?.reduction ?? 0) + (touch.reduction ?? 0)),
+    haste,
     fusionRate: 1 + (torso.fusionRate ?? 0) + (chaos ? SYNC.totalChaos.fusionRate : 0) + parts.fusionRate,
     regen: (torso.regen ?? 0) + parts.regen,
     thorns: (torso.thorns ?? 0) + parts.thorns,
     chaosPerk: torso.chaos ?? false,
-    right: RIGHT_ARM[crew.bracoDireito.classId],
-    left: LEFT_ARM[crew.bracoEsquerdo.classId],
-    special: SPECIAL[crew.cabeca.classId],
-    specialRecharge: head.recharge / quality.cabeca,
+    weapons,
+    steady: weapons.some(({ info }) => info.passive?.steady),
+    deflect: sum(({ info }) => info.passive?.deflect),
+    retreat: Math.max(0, ...weapons.map(({ info }) => info.passive?.retreat ?? 0)),
+    ram: sum(({ info, power }) => info.passive?.ram && info.passive.ram * power),
+    attack: Math.round(sum(damagePerSecond) * damage * haste),
     fusionClasses: SLOT_IDS.map((slot) => crew[slot].classId),
     fusionName: fusionName(crew),
     rivalries: activeRivalries(crew),

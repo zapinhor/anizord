@@ -1,22 +1,13 @@
-import { BATTLE, RIVALRY, SHRINK } from '@/data/balance'
-import { CHAOS_PERKS } from '@/data/moves'
+import { BATTLE, FUSION, RIVALRY, SHRINK } from '@/data/balance'
+import { CHAOS_PERKS, FUSION_CURSE_SECONDS, FUSION_GUARD_SECONDS, FUSION_PARTS } from '@/data/moves'
 import { buildProfile } from '../profile'
 import { requireCrew, type RobotBuild } from '../robot'
 import { createRng } from '../rng'
-import { chooseAction, resolveAction } from './actions'
-import { heal, pulseCurses } from './effects'
+import { resolveArms, runArms } from './arms'
+import { addCurse, applyTimed, heal, pulseCurses, strike } from './effects'
 import type { BattleEvent, EndReason, Side } from './events'
-import { moveFighters } from './movement'
-import {
-  activeAmount,
-  createFighter,
-  isGlitched,
-  shownHp,
-  ticks,
-  type Battle,
-  type CooldownSlot,
-  type Fighter,
-} from './state'
+import { isCornered, moveFighters } from './movement'
+import { createFighter, isStunned, shownHp, ticks, type Battle, type Fighter } from './state'
 
 const MAX_TICKS = ticks(BATTLE.maxSeconds)
 const PULSE_TICKS = ticks(BATTLE.pulseSeconds)
@@ -30,7 +21,7 @@ function rollChaosPerk(battle: Battle, fighter: Fighter): void {
   const perk = battle.rng.pick(CHAOS_PERKS)
   const field = { dano: 'damage', turbo: 'haste', casco: 'reduction', esquiva: 'dodge' } as const
   fighter.perk[field[perk.id]] = perk.amount
-  battle.events.push({ tick: battle.tick, type: 'chaos', side: fighter.side, source: 'tronco', label: perk.label })
+  battle.events.push({ tick: battle.tick, type: 'chaos', side: fighter.side, label: perk.label })
 }
 
 function rollRivalry(battle: Battle, fighter: Fighter): void {
@@ -40,10 +31,8 @@ function rollRivalry(battle: Battle, fighter: Fighter): void {
   const slot = battle.rng.pick(rivalry.slots)
   const untilTick = battle.tick + ticks(RIVALRY.failSeconds)
   fighter.glitch = { slot, untilTick }
-  // A peça que falhou larga o golpe que estava preparando.
-  const { action } = fighter
-  const usedSlot = action?.kind === 'ataque' ? action.source : action?.kind === 'especial' ? 'cabeca' : null
-  if (usedSlot === slot) fighter.action = null
+  // A arma que falhou larga o golpe que estava no meio.
+  for (const arm of fighter.arms) if (arm.weapon.slot === slot) arm.pending = arm.pending.filter(({ loose }) => loose)
   battle.events.push({
     tick: battle.tick,
     type: 'glitch',
@@ -54,17 +43,33 @@ function rollRivalry(battle: Battle, fighter: Fighter): void {
   })
 }
 
-function coolDown(battle: Battle, fighter: Fighter): void {
-  const rate = fighter.profile.haste + fighter.perk.haste + activeAmount(battle, fighter.haste)
-  for (const slot of Object.keys(fighter.cooldown) as CooldownSlot[]) {
-    // Peça travada por rivais não recarrega.
-    if (!isGlitched(battle, fighter, slot)) {
-      fighter.cooldown[slot] = Math.max(0, fighter.cooldown[slot] - rate / BATTLE.ticksPerSecond)
-    }
+/** Barra cheia: prepara o Golpe Fusão e, quando chega a hora, soma o que cada piloto traz. Nunca erra e não pode ser cancelado. */
+function runFusion(battle: Battle, fighter: Fighter): void {
+  if (fighter.fusionAt === null) {
+    if (fighter.fusion < FUSION.full || isStunned(battle, fighter)) return
+    fighter.fusion = 0
+    fighter.fusionAt = battle.tick + ticks(FUSION.windup)
+    battle.events.push({ tick: battle.tick, type: 'charge', side: fighter.side, value: 0 })
+    battle.events.push({ tick: battle.tick, type: 'windup', side: fighter.side, label: fighter.profile.fusionName, hitTick: fighter.fusionAt })
+    return
   }
+  if (battle.tick < fighter.fusionAt) return
+  fighter.fusionAt = null
+  const total = { damage: FUSION.baseDamage as number, curse: 0, heal: 0, guard: 0 }
+  for (const classId of fighter.profile.fusionClasses) {
+    const part = FUSION_PARTS[classId]
+    total.damage += part.damage + (part.randomDamage ? battle.rng.range(0, part.randomDamage) : 0)
+    total.curse += part.curse ?? 0
+    total.heal += part.heal ?? 0
+    total.guard += part.guard ?? 0
+  }
+  strike(battle, fighter, 'fusao', total.damage, { pierce: true })
+  if (total.curse > 0) addCurse(battle, fighter, 'fusao', total.curse, FUSION_CURSE_SECONDS)
+  if (total.heal > 0) heal(battle, fighter, 'fusao', total.heal * fighter.profile.maxHp)
+  if (total.guard > 0) applyTimed(battle, fighter, 'guard', total.guard, FUSION_GUARD_SECONDS)
 }
 
-/** Depois dos 20 s as paredes fecham, e cada pulso machuca mais que o anterior. */
+/** Depois de um tempo as prensas fecham e esmagam quem encosta nelas, cada vez mais forte. */
 function shrinkArena(battle: Battle, order: readonly Fighter[]): void {
   const elapsed = battle.tick - SHRINK_START
   if (elapsed < 0) return
@@ -80,9 +85,11 @@ function shrinkArena(battle: Battle, order: readonly Fighter[]): void {
   battle.halfWidth = BATTLE.arenaHalfWidth + (SHRINK.minHalfWidth - BATTLE.arenaHalfWidth) * progress
 
   if (elapsed > 0 && elapsed % PULSE_TICKS === 0) {
-    const share = SHRINK.damageStep * (elapsed / PULSE_TICKS)
     for (const fighter of order) {
-      const damage = Math.max(1, Math.round(fighter.profile.maxHp * share))
+      // Só a prensa machuca: quem brigou longe da parede leva a melhor.
+      if (!isCornered(battle, fighter)) continue
+      const damage = Math.max(1, Math.round(fighter.profile.maxHp * (SHRINK.crush + SHRINK.crushStep * fighter.crushed)))
+      fighter.crushed += 1
       fighter.hp -= damage
       battle.events.push({ tick: battle.tick, type: 'arena', side: fighter.side, damage, hp: shownHp(fighter) })
     }
@@ -108,8 +115,8 @@ function endReason(battle: Battle): EndReason | null {
 
 function step(battle: Battle): void {
   const { a, b } = battle.fighters
-  // Alterna quem é processado primeiro, para nenhum lado ter vantagem fixa.
-  const order = battle.tick % 2 === 0 ? [a, b] : [b, a]
+  // Sorteia quem é processado primeiro: armas iguais batem no mesmo passo, e um lado fixo levaria sempre a melhor.
+  const order = battle.rng.chance(0.5) ? [a, b] : [b, a]
 
   // O movimento vem primeiro: ele cobre o trecho entre o passo anterior e este.
   moveFighters(battle)
@@ -122,12 +129,12 @@ function step(battle: Battle): void {
   }
   if (battle.tick % RIVALRY_TICKS === 0) for (const fighter of order) rollRivalry(battle, fighter)
   shrinkArena(battle, order)
-  for (const fighter of order) resolveAction(battle, fighter)
-  if (a.hp <= 0 || b.hp <= 0) return
   for (const fighter of order) {
-    coolDown(battle, fighter)
-    chooseAction(battle, fighter)
+    resolveArms(battle, fighter)
+    runFusion(battle, fighter)
   }
+  if (a.hp <= 0 || b.hp <= 0) return
+  for (const fighter of order) runArms(battle, fighter)
 }
 
 /**
@@ -142,6 +149,7 @@ export function simulateBattle(a: RobotBuild, b: RobotBuild, seed: number): Batt
     rng: createRng(seed),
     events: [],
     halfWidth: BATTLE.arenaHalfWidth,
+    touching: false,
     fighters: {
       a: createFighter('a', buildProfile(a)),
       b: createFighter('b', buildProfile(b)),
@@ -151,7 +159,9 @@ export function simulateBattle(a: RobotBuild, b: RobotBuild, seed: number): Batt
     name: build.name,
     pilots: { ...build.pilots },
     parts: build.parts,
+    weapons: build.weapons,
     maxHp: profile.maxHp,
+    attack: profile.attack,
     x,
   })
   battle.events.push({

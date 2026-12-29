@@ -5,16 +5,19 @@ import type { Side } from '@/game/battle/events'
 import { FIGHT, STATUS_LABELS } from '@/i18n/battle'
 import { useLang } from '@/i18n/use-lang'
 import type { SideHud } from '@/render/battle/timeline'
+import { ClassIcon } from './class-icon'
 
 interface SidePanelProps {
   readonly side: Side
   readonly name: string
   readonly maxHp: number
+  /** Dano por segundo somado das armas. */
+  readonly attack: number
   readonly hud: SideHud
 }
 
 /** Nome, casco e barra de fusão. O lado direito é espelhado. */
-export function SidePanel({ side, name, maxHp, hud }: SidePanelProps) {
+export function SidePanel({ side, name, maxHp, attack, hud }: SidePanelProps) {
   const { t } = useLang()
   const mirrored = side === 'b'
   const share = Math.max(0, hud.hp / maxHp)
@@ -31,6 +34,11 @@ export function SidePanel({ side, name, maxHp, hud }: SidePanelProps) {
       <div className={`flex items-center gap-2 ${mirrored ? 'flex-row-reverse' : ''}`}>
         <span className="text-sm font-bold tabular-nums">
           {hud.hp}/{maxHp}
+        </span>
+        <span className="flex items-center gap-1 text-sm font-bold text-gold tabular-nums">
+          <ClassIcon id="ataque" className="h-4 w-4" />
+          <span className="sr-only">{t(FIGHT.attack)}</span>
+          {attack}
         </span>
         {bar(t(FIGHT.fusionBar, { name }), hud.charge, FUSION.full, 'h-2.5 min-w-0 flex-1', hud.charge >= FUSION.full || hud.fusing ? 'bg-gold' : 'bg-flame')}
       </div>

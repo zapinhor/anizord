@@ -109,7 +109,7 @@ export function FusionTable({ chosen, busy, total, onTake, onClear, onFuse, onFu
               <span aria-hidden="true" className="font-display text-5xl leading-none">
                 ?
               </span>
-              {t(first.kind === 'piloto' ? FUSION.randomPilot : FUSION.randomPart)}, {t(UI.level, { level: first.level + 1 }).toLowerCase()}
+              {t(first.kind === 'piloto' ? FUSION.randomPilot : first.kind === 'arma' ? FUSION.randomWeapon : FUSION.randomPart)}, {t(UI.level, { level: first.level + 1 }).toLowerCase()}
             </span>
           ) : (
             <span className={EMPTY}>{t(FUSION.result)}</span>

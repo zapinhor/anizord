@@ -2,8 +2,10 @@ import { isEdition, type EditionId } from '@/data/editions'
 import { isLevel } from '@/data/levels'
 import { parsePartRef, type PartRef } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { isWeaponId, isWeaponSlot, type WeaponId, type WeaponSlot } from '@/data/weapons'
 import type { RobotPart } from './parts'
 import { checkBuild, type RobotBuild } from './robot'
+import type { RobotWeapon } from './weapons'
 
 export interface SnapshotSlot {
   readonly pilot: number
@@ -11,6 +13,10 @@ export interface SnapshotSlot {
   readonly part: PartRef
   readonly partLevel: number
   readonly partEdition?: EditionId
+  /** Arma do encaixe. Robô antigo ou encaixe vazio não tem. */
+  readonly weapon?: WeaponId
+  readonly weaponLevel?: number
+  readonly weaponEdition?: EditionId
 }
 
 /** Robô como o banco guarda e devolve. */
@@ -23,7 +29,8 @@ export function toSnapshot(build: RobotBuild): RobotSnapshot {
   const slots = {} as Record<SlotId, SnapshotSlot>
   for (const slot of SLOT_IDS) {
     const part = build.parts[slot]
-    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}) }
+    const weapon = isWeaponSlot(slot) ? build.weapons[slot] : undefined
+    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon ? { weapon: weapon.id, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}) } : {}) }
   }
   return { name: build.name, slots }
 }
@@ -36,6 +43,7 @@ export function fromSnapshot(value: unknown): RobotBuild | null {
   const pilots = {} as Record<SlotId, number>
   const levels = {} as Record<SlotId, number>
   const parts = {} as Record<SlotId, RobotPart>
+  const weapons: Partial<Record<WeaponSlot, RobotWeapon>> = {}
   for (const slot of SLOT_IDS) {
     const entry = value.slots[slot]
     if (!isObject(entry) || typeof entry.pilot !== 'number' || typeof entry.part !== 'string') return null
@@ -44,7 +52,10 @@ export function fromSnapshot(value: unknown): RobotBuild | null {
     pilots[slot] = entry.pilot
     levels[slot] = entry.pilotLevel
     parts[slot] = { set: part.setId, level: entry.partLevel, ...(isEdition(entry.partEdition) ? { edition: entry.partEdition } : {}) }
+    if (entry.weapon === undefined) continue
+    if (!isWeaponSlot(slot) || !isWeaponId(entry.weapon) || !isLevel(entry.weaponLevel)) return null
+    weapons[slot] = { id: entry.weapon, level: entry.weaponLevel, ...(isEdition(entry.weaponEdition) ? { edition: entry.weaponEdition } : {}) }
   }
-  const build: RobotBuild = { name: value.name, pilots, levels, parts }
+  const build: RobotBuild = { name: value.name, pilots, levels, parts, weapons }
   return checkBuild(build).length === 0 ? build : null
 }

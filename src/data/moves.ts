@@ -1,152 +1,6 @@
 import type { ClassId } from './classes'
 import type { GameText } from './text'
 
-export interface AttackMove {
-  readonly label: GameText
-  readonly damage: number
-  /** Quantos acertos separados o golpe tem. */
-  readonly hits?: number
-  readonly range: number
-  readonly cooldown: number
-  readonly windup: number
-  /** Dano em área: a esquiva só reduz, não anula. */
-  readonly area?: boolean
-  /** Dano contínuo: total distribuído pela duração. */
-  readonly curse?: { readonly damage: number; readonly seconds: number }
-  /** Fração do dano que volta como vida. */
-  readonly drain?: number
-  /** Reduz o dano do alvo por um tempo. */
-  readonly weaken?: { readonly amount: number; readonly seconds: number }
-  /** Sorteia um resultado em CHAOS_OUTCOMES a cada uso. */
-  readonly chaos?: boolean
-}
-
-/** Braço direito: arma principal. */
-export const RIGHT_ARM: Readonly<Record<ClassId, AttackMove>> = {
-  ataque: { label: { pt: 'Marretada', en: 'Hammer smash' }, damage: 33, range: 1.7, cooldown: 1.6, windup: 0.35 },
-  velocidade: { label: { pt: 'Tesourada', en: 'Scissor snip' }, damage: 9, hits: 2, range: 1.8, cooldown: 0.8, windup: 0.15 },
-  laser: { label: { pt: 'Feixe de projetor', en: 'Projector beam' }, damage: 30, range: 7, cooldown: 1.7, windup: 0.4 },
-  magia: { label: { pt: 'Bola de sino', en: 'Bell ball' }, damage: 28, range: 4.4, cooldown: 1.8, windup: 0.4, area: true },
-  maldicao: {
-    label: { pt: 'Ganchada', en: 'Hook swing' },
-    damage: 9,
-    range: 2.4,
-    cooldown: 1.5,
-    windup: 0.3,
-    curse: { damage: 17, seconds: 3 },
-  },
-  cura: { label: { pt: 'Seringada', en: 'Syringe jab' }, damage: 20, range: 2.2, cooldown: 1.5, windup: 0.3, drain: 0.35 },
-  resistencia: {
-    label: { pt: 'Soco de cofre', en: 'Safe punch' },
-    damage: 24,
-    range: 1.7,
-    cooldown: 1.6,
-    windup: 0.4,
-    weaken: { amount: 0.18, seconds: 2 },
-  },
-  caos: { label: { pt: 'Luva de mola', en: 'Spring glove' }, damage: 28, range: 3, cooldown: 1.6, windup: 0.3, chaos: true },
-}
-
-export interface ShieldMove {
-  readonly label: GameText
-  readonly chance: number
-  /** Fração do dano barrada quando o escudo entra. */
-  readonly block: number
-  /** Fração do dano barrado que volta no atacante. */
-  readonly reflect?: number
-  /** Fração do dano barrado que vira vida. */
-  readonly recycle?: number
-}
-
-export type LeftArm =
-  | { readonly kind: 'arma'; readonly move: AttackMove }
-  | { readonly kind: 'escudo'; readonly shield: ShieldMove }
-
-/** Braço esquerdo: escudo ou segunda arma, conforme a classe. */
-export const LEFT_ARM: Readonly<Record<ClassId, LeftArm>> = {
-  ataque: {
-    kind: 'arma',
-    move: { label: { pt: 'Talhadeira', en: 'Chisel' }, damage: 20, range: 1.7, cooldown: 2, windup: 0.25 },
-  },
-  velocidade: {
-    kind: 'arma',
-    move: { label: { pt: 'Espetada', en: 'Skewer poke' }, damage: 13, range: 1.9, cooldown: 1.3, windup: 0.12 },
-  },
-  laser: {
-    kind: 'escudo',
-    shield: { label: { pt: 'Antena defletora', en: 'Deflector dish' }, chance: 0.32, block: 0.55, reflect: 0.5 },
-  },
-  magia: { kind: 'escudo', shield: { label: { pt: 'Argola', en: 'Hoop' }, chance: 0.42, block: 0.58 } },
-  maldicao: {
-    kind: 'arma',
-    move: {
-      label: { pt: 'Lamparina', en: 'Oil lamp' },
-      damage: 3,
-      range: 3,
-      cooldown: 2.2,
-      windup: 0.25,
-      curse: { damage: 18, seconds: 3 },
-    },
-  },
-  cura: {
-    kind: 'escudo',
-    shield: { label: { pt: 'Tampa de panela', en: 'Pot lid' }, chance: 0.36, block: 0.5, recycle: 0.4 },
-  },
-  resistencia: { kind: 'escudo', shield: { label: { pt: 'Porta de cofre', en: 'Safe door' }, chance: 0.46, block: 0.58 } },
-  caos: {
-    kind: 'arma',
-    move: { label: { pt: 'Frigideira', en: 'Frying pan' }, damage: 16, range: 2, cooldown: 2, windup: 0.25, chaos: true },
-  },
-}
-
-export type SpecialMove =
-  | { readonly kind: 'ataque'; readonly move: Omit<AttackMove, 'cooldown'> }
-  | { readonly kind: 'cura'; readonly label: GameText; readonly amount: number }
-  | { readonly kind: 'guarda'; readonly label: GameText; readonly amount: number; readonly seconds: number }
-  | { readonly kind: 'turbo'; readonly label: GameText; readonly amount: number; readonly seconds: number }
-  | { readonly kind: 'caos'; readonly label: GameText }
-
-/** Cabeça: especial com recarga própria. */
-export const SPECIAL: Readonly<Record<ClassId, SpecialMove>> = {
-  ataque: { kind: 'ataque', move: { label: { pt: 'Cabeçada', en: 'Headbutt' }, damage: 50, range: 2, windup: 0.4 } },
-  velocidade: { kind: 'turbo', label: { pt: 'Ventoinha no máximo', en: 'Fan on full blast' }, amount: 0.7, seconds: 3.2 },
-  laser: { kind: 'ataque', move: { label: { pt: 'Farol alto', en: 'High beams' }, damage: 38, range: 8, windup: 0.5 } },
-  magia: {
-    kind: 'ataque',
-    move: { label: { pt: 'Badalada', en: 'Bell toll' }, damage: 32, range: 5, windup: 0.5, area: true },
-  },
-  maldicao: {
-    kind: 'ataque',
-    move: {
-      label: { pt: 'Mau contato', en: 'Loose wire' },
-      damage: 4,
-      range: 4,
-      windup: 0.4,
-      curse: { damage: 38, seconds: 4 },
-    },
-  },
-  cura: { kind: 'cura', label: { pt: 'Chá de óleo', en: 'Oil tea' }, amount: 0.065 },
-  resistencia: { kind: 'guarda', label: { pt: 'Trancado por dentro', en: 'Locked from the inside' }, amount: 0.5, seconds: 3.6 },
-  caos: { kind: 'caos', label: { pt: 'Botão errado', en: 'Wrong button' } },
-}
-
-export interface ChaosOutcome {
-  readonly label: GameText
-  readonly factor: number
-  readonly stunTarget?: number
-  readonly stunSelf?: number
-  readonly curse?: { readonly damage: number; readonly seconds: number }
-}
-
-export const CHAOS_OUTCOMES: readonly ChaosOutcome[] = [
-  { label: { pt: 'Escorregou na própria mola', en: 'Slipped on its own spring' }, factor: 0, stunSelf: 0.4 },
-  { label: { pt: 'Pegou de raspão', en: 'Just a graze' }, factor: 0.6 },
-  { label: { pt: 'Foi sem querer', en: 'Total accident' }, factor: 1 },
-  { label: { pt: 'Pegou em cheio', en: 'Direct hit' }, factor: 1.8 },
-  { label: { pt: 'Deu nó no parafuso', en: 'Tied a screw in a knot' }, factor: 1, stunTarget: 0.6 },
-  { label: { pt: 'Soltou fumaça', en: 'Let out smoke' }, factor: 0.8, curse: { damage: 18, seconds: 3 } },
-]
-
 export type ChaosPerkId = 'dano' | 'turbo' | 'casco' | 'esquiva'
 
 /** Bônus sorteado pelo tronco de Caos no começo da luta. */
@@ -182,3 +36,32 @@ export const FUSION_PARTS: Readonly<Record<ClassId, FusionPart>> = {
 
 export const FUSION_CURSE_SECONDS = 3
 export const FUSION_GUARD_SECONDS = 3
+
+/** O que o piloto faz com a arma que opera, conforme o poder dele. */
+export interface Touch {
+  readonly text: GameText
+  readonly damage?: number
+  readonly rate?: number
+  readonly accuracy?: number
+  /** Multiplica a barra de fusão que os acertos enchem. */
+  readonly charge?: number
+  /** Fração do dano que vira dano contínuo. */
+  readonly curse?: number
+  /** Fração do dano que volta como vida. */
+  readonly drain?: number
+  /** Dano a menos que o robô recebe. */
+  readonly reduction?: number
+  /** Cada acerto sorteia um multiplicador entre estes dois. */
+  readonly luck?: readonly [number, number]
+}
+
+export const TOUCH: Readonly<Record<ClassId, Touch>> = {
+  ataque: { text: { pt: '+12% de dano na arma', en: '+12% weapon damage' }, damage: 1.12 },
+  velocidade: { text: { pt: 'a arma age 12% mais rápido', en: 'the weapon acts 12% faster' }, rate: 1.12 },
+  laser: { text: { pt: 'a arma erra menos e bate 6% mais', en: 'the weapon misses less and hits 6% harder' }, damage: 1.06, accuracy: 0.08 },
+  magia: { text: { pt: 'os acertos enchem 60% mais a barra de fusão', en: 'hits fill the fusion bar 60% more' }, damage: 1.05, charge: 1.6 },
+  maldicao: { text: { pt: 'cada acerto continua doendo: +14% do dano', en: 'every hit keeps hurting: +14% damage' }, curse: 0.14 },
+  cura: { text: { pt: '14% do dano volta como vida', en: '14% of the damage comes back as health' }, drain: 0.14 },
+  resistencia: { text: { pt: 'o robô recebe 4% menos dano', en: 'the mecha takes 4% less damage' }, reduction: 0.04 },
+  caos: { text: { pt: 'cada acerto vale de 60% a 170%, no sorteio', en: 'every hit is worth 60% to 170%, at random' }, luck: [0.6, 1.7] },
+}

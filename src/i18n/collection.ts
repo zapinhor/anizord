@@ -42,8 +42,10 @@ export const COLLECTION = {
 export const SHOP = {
   universes: { pt: 'Universos', en: 'Universes' },
   boxes: { pt: 'Caixas de peças', en: 'Part boxes' },
+  weapons: { pt: 'Armas', en: 'Weapons' },
   universeNote: { pt: '{count} personagens ou mais, de qualquer anime. As cartas extras são brilhantes ou coringas.', en: '{count} characters or more, from any anime. Extra cards are foils or jokers.' },
   boxNote: { pt: '{count} peças ou mais, de qualquer set. As cartas extras são brilhantes ou coringas.', en: '{count} parts or more, from any set. Extra cards are foils or jokers.' },
+  weaponNote: { pt: '{count} armas ou mais. As cartas extras são brilhantes ou coringas.', en: '{count} weapons or more. Extra cards are foils or jokers.' },
   buy: { pt: 'Comprar', en: 'Buy' },
   bought: { pt: 'Guardado: {name}, {count}', en: 'Stored: {name}, {count}' },
   amount: { pt: 'Quantidade de {name}', en: 'Amount of {name}' },
@@ -79,6 +81,7 @@ export const FUSION = {
   result: { pt: 'Resultado', en: 'Result' },
   randomPilot: { pt: 'Piloto sorteado', en: 'Random pilot' },
   randomPart: { pt: 'Peça sorteada', en: 'Random part' },
+  randomWeapon: { pt: 'Arma sorteada', en: 'Random weapon' },
   take: { pt: 'Tirar da mesa: {name}', en: 'Take off the table: {name}' },
   fuse: { pt: 'Fundir', en: 'Fuse' },
   clear: { pt: 'Esvaziar a mesa', en: 'Clear the table' },

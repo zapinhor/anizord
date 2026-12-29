@@ -10,7 +10,8 @@ import { animeSync, hasTotalChaos } from '@/game/synergy'
 import { WORKSHOP } from '@/i18n/workshop'
 import { useLang } from '@/i18n/use-lang'
 import { Panel } from './bits'
-import { percentOf } from './item-details'
+import { percentOf } from './fact'
+import { WeaponLine } from './weapon-note'
 
 interface Row {
   readonly label: GameText
@@ -20,6 +21,8 @@ interface Row {
 
 const ROWS: readonly Row[] = [
   { label: WORKSHOP.hull, value: ({ maxHp }) => maxHp, unit: '' },
+  { label: WORKSHOP.attack, value: ({ attack }) => attack, unit: '' },
+  { label: WORKSHOP.guard, value: ({ reduction }) => percentOf(reduction), unit: '%' },
   { label: WORKSHOP.power, value: ({ damage }) => percentOf(damage), unit: '%' },
   { label: WORKSHOP.aim, value: ({ accuracy }) => percentOf(accuracy), unit: '%' },
   { label: WORKSHOP.dodge, value: ({ dodge }) => percentOf(dodge), unit: '%' },
@@ -36,8 +39,6 @@ export function WorkshopStats({ build, saved }: { build: RobotBuild; saved: Robo
   const before = saved ? buildProfile(saved) : profile
   const format = (value: number) => value.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en', { maximumFractionDigits: 1 })
   const sync = animeSync(crew)
-  const special = profile.special.kind === 'ataque' ? profile.special.move.label : profile.special.label
-  const left = profile.left.kind === 'arma' ? profile.left.move.label : profile.left.shield.label
   const bonuses = [
     ...activeSets(build.parts).map(({ set, share }) => t(share === 1 ? WORKSHOP.setFull : WORKSHOP.setHalf, { name: t(SETS[set].label), bonus: t(SETS[set].bonusText) })),
     ...(sync ? [t(WORKSHOP.sync, { name: ANIMES.find(({ id }) => id === sync.animeId)?.label ?? '', percent: `+${percentOf(sync.bonus)}` })] : []),
@@ -79,9 +80,16 @@ export function WorkshopStats({ build, saved }: { build: RobotBuild; saved: Robo
         ) : (
           <p className="mt-2 text-soft">{t(WORKSHOP.noBonuses)}</p>
         )}
-        <h3 className="mt-4 text-lg font-bold">{t(WORKSHOP.moves)}</h3>
-        <p>
-          {t(profile.right.label)}, {t(left)}. {t(WORKSHOP.special)}: {t(special)}. {t(WORKSHOP.fusion)}: {t(profile.fusionName)}.
+        <h3 className="mt-4 text-lg font-bold">{t(WORKSHOP.weapons)}</h3>
+        <ul className="flex flex-col gap-1">
+          {profile.weapons.map((weapon) => (
+            <li key={weapon.slot}>
+              <WeaponLine weapon={weapon} pilot={crew[weapon.slot].classId} torso={build.parts.tronco.set} />
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3">
+          {t(WORKSHOP.fusion)}: {t(profile.fusionName)}.
         </p>
       </Panel>
     </div>

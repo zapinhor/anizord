@@ -13,7 +13,7 @@ import { Coins, Panel } from './bits'
 import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
 import { RobotArt } from './robot-art'
-import { percentOf } from './item-details'
+import { percentOf } from './fact'
 
 interface FightResultProps {
   readonly events: readonly BattleEvent[]
@@ -42,7 +42,7 @@ export function FightResult({ events, reward, note, children }: FightResultProps
     <div className="grid items-start gap-4 lg:grid-cols-2">
       <section className="halftone flex flex-col items-center rounded-2xl border-3 border-night p-4 text-ink">
         <h2 className={`-rotate-2 animate-pop rounded-xl border-4 border-night px-6 py-1 font-display text-5xl ${won ? 'bg-gold' : 'bg-white'}`}>{t(won ? FIGHT.won : FIGHT.lost)}</h2>
-        <RobotArt sets={setsOf(won ? a.parts : b.parts)} label={won ? a.name : b.name} className="w-64 sm:w-80" />
+        <RobotArt sets={setsOf(won ? a.parts : b.parts)} weapons={won ? a.weapons : b.weapons} label={won ? a.name : b.name} className="w-64 sm:w-80" />
         <p className="text-center text-lg font-bold">{t(won ? FIGHT.wonText : FIGHT.lostText, { name: b.name })}</p>
       </section>
       <div className="flex flex-col gap-4">

@@ -1,12 +1,14 @@
 import { RULES } from '@/data/economy'
-import { CYCLE_PACK, PART_PACKS, PILOT_PACKS, type PackRef } from '@/data/packs'
+import { CYCLE_PACK, PART_PACKS, PILOT_PACKS, WEAPON_PACKS, type PackRef } from '@/data/packs'
 import type { GameText } from '@/data/text'
 import type { Stock } from '@/net/types'
 
 export const packKey = ({ kind, pack }: PackRef) => `${kind}:${pack}`
 
 /** A caixa do ciclo vem primeiro, porque é de graça; depois, a ordem da loja. */
-const ORDER: readonly string[] = ['ciclo:geral', ...PILOT_PACKS.map(({ id }) => `piloto:${id}`), ...PART_PACKS.map(({ id }) => `peca:${id}`)]
+const ORDER: readonly string[] = ['ciclo:geral', ...PILOT_PACKS.map(({ id }) => `piloto:${id}`), ...PART_PACKS.map(({ id }) => `peca:${id}`), ...WEAPON_PACKS.map(({ id }) => `arma:${id}`)]
+
+const PACKS_OF = { piloto: PILOT_PACKS, peca: PART_PACKS, arma: WEAPON_PACKS } as const
 
 /** O que está guardado, na ordem da loja. Ignora o que esta versão do site não conhece. */
 export const sortStock = (packs: readonly Stock[]): Stock[] =>
@@ -45,4 +47,4 @@ export function packRefOf(value: unknown): PackRef | null {
 }
 
 export const packLabel = ({ kind, pack }: PackRef): GameText =>
-  kind === 'ciclo' ? CYCLE_PACK.label : ((kind === 'piloto' ? PILOT_PACKS : PART_PACKS).find(({ id }) => id === pack)?.label ?? { pt: 'Pacote', en: 'Pack' })
+  kind === 'ciclo' ? CYCLE_PACK.label : (PACKS_OF[kind].find(({ id }) => id === pack)?.label ?? { pt: 'Pacote', en: 'Pack' })

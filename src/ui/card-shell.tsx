@@ -6,6 +6,7 @@ import { ROMAN } from '@/data/levels'
 import { RARITIES, type RarityId } from '@/data/rarities'
 import { SETS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
+import { MOUNT_LABELS } from '@/data/weapons'
 import { EDITION } from '@/i18n/editions'
 import { PACKS } from '@/i18n/packs'
 import { UI } from '@/i18n/ui'
@@ -13,10 +14,10 @@ import { useLang } from '@/i18n/use-lang'
 import type { Item } from '@/net/types'
 import { effectSvg } from '@/render/card-effect'
 import { FRAME_COLORS, frameSvg, type FrameId } from '@/render/card-frame'
-import type { Known } from '@/state/items'
+import { rarityOf, type Known } from '@/state/items'
 import { JokerArt } from './joker-art'
 import { PilotPhoto } from './pilot-photo'
-import { PartArt } from './robot-art'
+import { PartArt, WeaponArt } from './robot-art'
 import { svgUrl } from './svg-url'
 
 export type Faced = Pick<Item, 'kind' | 'ref' | 'level'> & Partial<Pick<Item, 'special' | 'edition'>>
@@ -62,6 +63,7 @@ function Art({ item, known }: { item: Faced; known: Known }) {
     <span className={`relative isolate flow-root size-full ${edition ? STAGE[edition] : 'halftone'}`}>
       {known.kind === 'coringa' && <JokerArt edition={known.edition} className="absolute inset-0 size-full pb-[20%]" />}
       {known.kind === 'peca' && <PartArt set={known.set} slot={known.slot} edition={edition} className="relative mx-auto mt-[14%] w-[88%]" />}
+      {known.kind === 'arma' && <WeaponArt id={known.id} edition={edition} className="relative mx-auto mt-[25%] w-[84%]" />}
       {known.kind === 'piloto' && <PilotPhoto pilot={known.pilot} className={`size-full ${edition ? PHOTO[edition] : ''}`} />}
       {/* Só muda a cor da foto: a imagem oficial não é redesenhada. */}
       {known.kind === 'piloto' && edition && (
@@ -88,12 +90,15 @@ export function CardShell({ item, known, children }: CardShellProps) {
   const frame = frameOf(item)
   const colors = FRAME_COLORS[frame]
   const edition = known.kind === 'coringa' ? known.edition : item.edition
+  const rarity = rarityOf(known)
   const [title, detail] =
     known.kind === 'piloto'
       ? [known.pilot.name, known.pilot.animeLabel]
       : known.kind === 'peca'
         ? [t(SLOT_LABELS[known.slot]), t(SETS[known.set].label)]
-        : [t(PACKS.joker), known.edition ? t(EDITION.fits, { level: ROMAN[EDITIONS[known.edition].level - 1] ?? '' }) : t(PACKS.jokerShort)]
+        : known.kind === 'arma'
+          ? [t(known.info.label), t(MOUNT_LABELS[known.info.mount])]
+          : [t(PACKS.joker), known.edition ? t(EDITION.fits, { level: ROMAN[EDITIONS[known.edition].level - 1] ?? '' }) : t(PACKS.jokerShort)]
   const tag = edition ? t(EDITIONS[edition].label) : item.special ? t(PACKS.special) : null
   return (
     <span className="@container relative block aspect-[2/3] w-full text-left">
@@ -107,7 +112,7 @@ export function CardShell({ item, known, children }: CardShellProps) {
       </span>
       <span aria-hidden="true" className="pointer-events-none absolute -inset-x-[6%] -inset-y-[4%] bg-size-[100%_100%]" style={{ backgroundImage: svgUrl(`moldura:${frame}`, () => frameSvg(frame)) }} />
       <span className={`absolute top-[7%] left-[9%] flex ${known.kind === 'coringa' ? 'max-w-[82%]' : edition ? 'max-w-[64%]' : 'max-w-[62%] @[7.5rem]:max-w-[54%]'} flex-col items-start gap-[1cqw] text-[clamp(0.75rem,7.5cqw,1.1rem)] leading-snug font-bold text-ink`}>
-        {known.kind === 'piloto' && <span className={`hidden max-w-full truncate rounded-md border-2 border-ink px-[0.4em] @[5.6rem]:block ${RARITY_BAND[known.pilot.rarity]}`}>{t(RARITIES[known.pilot.rarity].label)}</span>}
+        {rarity && <span className={`hidden max-w-full truncate rounded-md border-2 border-ink px-[0.4em] @[5.6rem]:block ${RARITY_BAND[rarity]}`}>{t(RARITIES[rarity].label)}</span>}
         {tag && (
           <span className={`max-w-full truncate rounded-md border-2 border-ink px-[0.4em] ${known.kind === 'coringa' ? '' : 'hidden @[5.6rem]:block'}`} style={{ background: edition ? colors.light : 'var(--color-energy)' }}>
             {tag}

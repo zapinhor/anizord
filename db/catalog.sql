@@ -10,10 +10,13 @@ insert into game.rule (key, value) values
   ('powerPackPrice', 900),
   ('partPackPrice', 400),
   ('statPackPrice', 520),
+  ('weaponPackPrice', 500),
+  ('mountPackPrice', 620),
   ('cardsPerPack', 5),
   ('maxPacksPerBuy', 999),
   ('packsPerOpening', 5),
   ('pilotsPerCycleBox', 3),
+  ('weaponsPerCycleBox', 1),
   ('specialIncome', 2),
   ('winCoins', 18),
   ('loseCoins', 6),
@@ -39,6 +42,7 @@ insert into game.rule (key, value) values
   ('bazaarPart', 150),
   ('bazaarJoker', 3500),
   ('bazaarShiny', 4),
+  ('bazaarWeaponPercent', 70),
   ('showcaseSize', 6),
   ('maxFriends', 100),
   ('pityPacks', 300),
@@ -55,7 +59,9 @@ insert into game.rule (key, value) values
   ('campaignBaseCoins', 80),
   ('campaignStepCoins', 20),
   ('energyBase', 14),
-  ('battleVersion', 2)
+  ('loadBase', 12),
+  ('loadPerLevel', 1),
+  ('battleVersion', 3)
 on conflict (key) do update set value = excluded.value;
 
 insert into game.anime (id, label) values
@@ -396,31 +402,97 @@ insert into game.part_pack (pack, ref, weight) values
   ('velocidade', 'curinga:pernas', 1)
 on conflict (pack, ref) do update set weight = excluded.weight;
 
+insert into game.weapon (ref, mount, rarity, load, weight) values
+  ('espada', 'mao', 'comum', 3, 60),
+  ('marreta', 'mao', 'comum', 3, 60),
+  ('machado', 'mao', 'comum', 3, 60),
+  ('lanca', 'mao', 'comum', 2, 60),
+  ('broca', 'mao', 'comum', 3, 60),
+  ('metralhadora', 'mao', 'comum', 3, 60),
+  ('escudo', 'mao', 'comum', 3, 60),
+  ('serra', 'mao', 'raro', 4, 27),
+  ('mangual', 'mao', 'raro', 4, 27),
+  ('escopeta', 'mao', 'raro', 4, 27),
+  ('lancaChamas', 'mao', 'raro', 4, 27),
+  ('garra', 'mao', 'raro', 3, 27),
+  ('bumerangue', 'mao', 'raro', 3, 27),
+  ('canhaoLaser', 'mao', 'epico', 5, 10),
+  ('arpao', 'mao', 'epico', 4, 10),
+  ('chicote', 'mao', 'epico', 4, 10),
+  ('escudoEspinho', 'mao', 'epico', 4, 10),
+  ('punhoFoguete', 'mao', 'lendario', 5, 3),
+  ('laminaPlasma', 'mao', 'lendario', 5, 3),
+  ('torreta', 'costas', 'comum', 3, 60),
+  ('moinho', 'costas', 'comum', 3, 60),
+  ('fumaca', 'costas', 'comum', 2, 60),
+  ('misseis', 'costas', 'raro', 4, 27),
+  ('morteiro', 'costas', 'raro', 4, 27),
+  ('gerador', 'costas', 'raro', 4, 27),
+  ('reparo', 'costas', 'raro', 3, 27),
+  ('drone', 'costas', 'epico', 4, 10),
+  ('bobina', 'costas', 'epico', 5, 10),
+  ('sino', 'costas', 'epico', 4, 10),
+  ('satelite', 'costas', 'lendario', 6, 3),
+  ('turbina', 'base', 'comum', 2, 60),
+  ('rampa', 'base', 'comum', 2, 60),
+  ('serraDeChao', 'base', 'comum', 3, 60),
+  ('plataforma', 'base', 'raro', 4, 27),
+  ('mina', 'base', 'raro', 3, 27),
+  ('ancora', 'base', 'raro', 3, 27),
+  ('mola', 'base', 'raro', 3, 27),
+  ('gelo', 'base', 'epico', 4, 10),
+  ('ima', 'base', 'epico', 4, 10),
+  ('repulsor', 'base', 'raro', 3, 27),
+  ('marchaRe', 'base', 'comum', 2, 60)
+on conflict (ref) do update set mount = excluded.mount, rarity = excluded.rarity, load = excluded.load, weight = excluded.weight;
+
+update game.weapon set active = ref in ('espada', 'marreta', 'machado', 'lanca', 'broca', 'metralhadora', 'escudo', 'serra', 'mangual', 'escopeta', 'lancaChamas', 'garra', 'bumerangue', 'canhaoLaser', 'arpao', 'chicote', 'escudoEspinho', 'punhoFoguete', 'laminaPlasma', 'torreta', 'moinho', 'fumaca', 'misseis', 'morteiro', 'gerador', 'reparo', 'drone', 'bobina', 'sino', 'satelite', 'turbina', 'rampa', 'serraDeChao', 'plataforma', 'mina', 'ancora', 'mola', 'gelo', 'ima', 'repulsor', 'marchaRe');
+
 insert into game.income (kind, rarity, level, coins) values
   ('piloto', 'lendario', 1, 10),
   ('piloto', 'epico', 1, 5),
   ('piloto', 'raro', 1, 3),
   ('piloto', 'comum', 1, 2),
+  ('arma', 'lendario', 1, 6),
+  ('arma', 'epico', 1, 3),
+  ('arma', 'raro', 1, 2),
+  ('arma', 'comum', 1, 1),
   ('peca', 'peca', 1, 1),
   ('piloto', 'lendario', 2, 15),
   ('piloto', 'epico', 2, 8),
   ('piloto', 'raro', 2, 5),
   ('piloto', 'comum', 2, 3),
+  ('arma', 'lendario', 2, 9),
+  ('arma', 'epico', 2, 5),
+  ('arma', 'raro', 2, 3),
+  ('arma', 'comum', 2, 2),
   ('peca', 'peca', 2, 2),
   ('piloto', 'lendario', 3, 20),
   ('piloto', 'epico', 3, 10),
   ('piloto', 'raro', 3, 6),
   ('piloto', 'comum', 3, 4),
+  ('arma', 'lendario', 3, 12),
+  ('arma', 'epico', 3, 6),
+  ('arma', 'raro', 3, 4),
+  ('arma', 'comum', 3, 2),
   ('peca', 'peca', 3, 3),
   ('piloto', 'lendario', 4, 30),
   ('piloto', 'epico', 4, 15),
   ('piloto', 'raro', 4, 9),
   ('piloto', 'comum', 4, 6),
+  ('arma', 'lendario', 4, 18),
+  ('arma', 'epico', 4, 9),
+  ('arma', 'raro', 4, 6),
+  ('arma', 'comum', 4, 3),
   ('peca', 'peca', 4, 4),
   ('piloto', 'lendario', 5, 40),
   ('piloto', 'epico', 5, 20),
   ('piloto', 'raro', 5, 12),
   ('piloto', 'comum', 5, 8),
+  ('arma', 'lendario', 5, 24),
+  ('arma', 'epico', 5, 12),
+  ('arma', 'raro', 5, 8),
+  ('arma', 'comum', 5, 4),
   ('peca', 'peca', 5, 6)
 on conflict (kind, rarity, level) do update set coins = excluded.coins;
 
@@ -616,16 +688,16 @@ insert into game.auction_hours (hours) values
 on conflict (hours) do nothing;
 
 insert into game.npc (stage, name, trophies, robot) values
-  (1, 'Geladeira Valente', 820, '{"name":"Geladeira Valente","slots":{"cabeca":{"pilot":18044,"pilotLevel":1,"part":"guardiao:cabeca","partLevel":1},"tronco":{"pilot":5500,"pilotLevel":1,"part":"curinga:tronco","partLevel":1},"bracoDireito":{"pilot":14739,"pilotLevel":1,"part":"farol:bracoDireito","partLevel":1},"bracoEsquerdo":{"pilot":7805,"pilotLevel":1,"part":"socorro:bracoEsquerdo","partLevel":1},"pernas":{"pilot":14764,"pilotLevel":1,"part":"perfurador:pernas","partLevel":1}}}'),
-  (2, 'Tio do Guincho', 880, '{"name":"Tio do Guincho","slots":{"cabeca":{"pilot":14764,"pilotLevel":1,"part":"farol:cabeca","partLevel":1},"tronco":{"pilot":5501,"pilotLevel":1,"part":"guardiao:tronco","partLevel":1},"bracoDireito":{"pilot":2159,"pilotLevel":1,"part":"perfurador:bracoDireito","partLevel":1},"bracoEsquerdo":{"pilot":81141,"pilotLevel":1,"part":"guardiao:bracoEsquerdo","partLevel":1},"pernas":{"pilot":5627,"pilotLevel":1,"part":"relampago:pernas","partLevel":1}}}'),
-  (3, 'Liquidificador do Caos', 940, '{"name":"Liquidificador do Caos","slots":{"cabeca":{"pilot":5407,"pilotLevel":1,"part":"curinga:cabeca","partLevel":1},"tronco":{"pilot":88907,"pilotLevel":1,"part":"curinga:tronco","partLevel":1},"bracoDireito":{"pilot":136071,"pilotLevel":1,"part":"curinga:bracoDireito","partLevel":1},"bracoEsquerdo":{"pilot":3195,"pilotLevel":1,"part":"perfurador:bracoEsquerdo","partLevel":1},"pernas":{"pilot":306,"pilotLevel":1,"part":"relampago:pernas","partLevel":1}}}'),
-  (4, 'Senhor Boleto', 1000, '{"name":"Senhor Boleto","slots":{"cabeca":{"pilot":136070,"pilotLevel":1,"part":"espectro:cabeca","partLevel":1},"tronco":{"pilot":129132,"pilotLevel":1,"part":"espectro:tronco","partLevel":1},"bracoDireito":{"pilot":89226,"pilotLevel":1,"part":"espectro:bracoDireito","partLevel":1},"bracoEsquerdo":{"pilot":89898,"pilotLevel":1,"part":"espectro:bracoEsquerdo","partLevel":1},"pernas":{"pilot":7805,"pilotLevel":1,"part":"espectro:pernas","partLevel":1}}}'),
-  (5, 'Estagiário 3000', 1060, '{"name":"Estagiário 3000","slots":{"cabeca":{"pilot":2535,"pilotLevel":2,"part":"relampago:cabeca","partLevel":2},"tronco":{"pilot":5627,"pilotLevel":2,"part":"relampago:tronco","partLevel":2},"bracoDireito":{"pilot":4368,"pilotLevel":2,"part":"relampago:bracoDireito","partLevel":2},"bracoEsquerdo":{"pilot":1555,"pilotLevel":2,"part":"relampago:bracoEsquerdo","partLevel":2},"pernas":{"pilot":89028,"pilotLevel":2,"part":"relampago:pernas","partLevel":2}}}'),
-  (6, 'Dona Explosão', 1120, '{"name":"Dona Explosão","slots":{"cabeca":{"pilot":2367,"pilotLevel":2,"part":"campanario:cabeca","partLevel":2},"tronco":{"pilot":2423,"pilotLevel":2,"part":"campanario:tronco","partLevel":2},"bracoDireito":{"pilot":907,"pilotLevel":2,"part":"campanario:bracoDireito","partLevel":2},"bracoEsquerdo":{"pilot":6,"pilotLevel":2,"part":"campanario:bracoEsquerdo","partLevel":2},"pernas":{"pilot":81931,"pilotLevel":2,"part":"campanario:pernas","partLevel":2}}}'),
-  (7, 'Wi-Fi do Vizinho', 1190, '{"name":"Wi-Fi do Vizinho","slots":{"cabeca":{"pilot":8945,"pilotLevel":2,"part":"farol:cabeca","partLevel":3},"tronco":{"pilot":73979,"pilotLevel":2,"part":"farol:tronco","partLevel":3},"bracoDireito":{"pilot":246,"pilotLevel":2,"part":"farol:bracoDireito","partLevel":3},"bracoEsquerdo":{"pilot":2883,"pilotLevel":2,"part":"farol:bracoEsquerdo","partLevel":3},"pernas":{"pilot":6379,"pilotLevel":2,"part":"farol:pernas","partLevel":3}}}'),
-  (8, 'Lag Supremo', 1270, '{"name":"Lag Supremo","slots":{"cabeca":{"pilot":89225,"pilotLevel":3,"part":"guardiao:cabeca","partLevel":3},"tronco":{"pilot":137975,"pilotLevel":3,"part":"guardiao:tronco","partLevel":3},"bracoDireito":{"pilot":4003,"pilotLevel":3,"part":"guardiao:bracoDireito","partLevel":3},"bracoEsquerdo":{"pilot":143335,"pilotLevel":3,"part":"guardiao:bracoEsquerdo","partLevel":3},"pernas":{"pilot":89277,"pilotLevel":3,"part":"guardiao:pernas","partLevel":3}}}'),
-  (9, 'Despertador das Cinco', 1360, '{"name":"Despertador das Cinco","slots":{"cabeca":{"pilot":28,"pilotLevel":3,"part":"perfurador:cabeca","partLevel":3},"tronco":{"pilot":17,"pilotLevel":3,"part":"perfurador:tronco","partLevel":3},"bracoDireito":{"pilot":62,"pilotLevel":3,"part":"perfurador:bracoDireito","partLevel":3},"bracoEsquerdo":{"pilot":913,"pilotLevel":3,"part":"perfurador:bracoEsquerdo","partLevel":3},"pernas":{"pilot":12359,"pilotLevel":3,"part":"perfurador:pernas","partLevel":3}}}'),
-  (10, 'Segunda-Feira', 1460, '{"name":"Segunda-Feira","slots":{"cabeca":{"pilot":127691,"pilotLevel":3,"part":"curinga:cabeca","partLevel":5},"tronco":{"pilot":218641,"pilotLevel":3,"part":"curinga:tronco","partLevel":5},"bracoDireito":{"pilot":88892,"pilotLevel":3,"part":"curinga:bracoDireito","partLevel":5},"bracoEsquerdo":{"pilot":40,"pilotLevel":3,"part":"curinga:bracoEsquerdo","partLevel":5},"pernas":{"pilot":133704,"pilotLevel":3,"part":"curinga:pernas","partLevel":5}}}')
+  (1, 'Geladeira Valente', 820, '{"name":"Geladeira Valente","slots":{"cabeca":{"pilot":18044,"pilotLevel":1,"part":"guardiao:cabeca","partLevel":1},"tronco":{"pilot":5500,"pilotLevel":1,"part":"curinga:tronco","partLevel":1},"bracoDireito":{"pilot":14739,"pilotLevel":1,"part":"farol:bracoDireito","partLevel":1,"weapon":"metralhadora","weaponLevel":1},"bracoEsquerdo":{"pilot":7805,"pilotLevel":1,"part":"socorro:bracoEsquerdo","partLevel":1},"pernas":{"pilot":14764,"pilotLevel":1,"part":"perfurador:pernas","partLevel":1}}}'),
+  (2, 'Tio do Guincho', 880, '{"name":"Tio do Guincho","slots":{"cabeca":{"pilot":14764,"pilotLevel":1,"part":"farol:cabeca","partLevel":1},"tronco":{"pilot":5501,"pilotLevel":1,"part":"guardiao:tronco","partLevel":1},"bracoDireito":{"pilot":2159,"pilotLevel":1,"part":"perfurador:bracoDireito","partLevel":1,"weapon":"marreta","weaponLevel":1},"bracoEsquerdo":{"pilot":81141,"pilotLevel":1,"part":"guardiao:bracoEsquerdo","partLevel":1},"pernas":{"pilot":5627,"pilotLevel":1,"part":"relampago:pernas","partLevel":1,"weapon":"rampa","weaponLevel":1}}}'),
+  (3, 'Liquidificador do Caos', 940, '{"name":"Liquidificador do Caos","slots":{"cabeca":{"pilot":5407,"pilotLevel":1,"part":"curinga:cabeca","partLevel":1},"tronco":{"pilot":88907,"pilotLevel":1,"part":"curinga:tronco","partLevel":1},"bracoDireito":{"pilot":136071,"pilotLevel":1,"part":"curinga:bracoDireito","partLevel":1,"weapon":"mangual","weaponLevel":1},"bracoEsquerdo":{"pilot":3195,"pilotLevel":1,"part":"perfurador:bracoEsquerdo","partLevel":1,"weapon":"machado","weaponLevel":1},"pernas":{"pilot":306,"pilotLevel":1,"part":"relampago:pernas","partLevel":1}}}'),
+  (4, 'Senhor Boleto', 1000, '{"name":"Senhor Boleto","slots":{"cabeca":{"pilot":136070,"pilotLevel":1,"part":"espectro:cabeca","partLevel":1,"weapon":"fumaca","weaponLevel":1},"tronco":{"pilot":129132,"pilotLevel":1,"part":"espectro:tronco","partLevel":1},"bracoDireito":{"pilot":89226,"pilotLevel":1,"part":"espectro:bracoDireito","partLevel":1,"weapon":"lancaChamas","weaponLevel":1},"bracoEsquerdo":{"pilot":89898,"pilotLevel":1,"part":"espectro:bracoEsquerdo","partLevel":1},"pernas":{"pilot":7805,"pilotLevel":1,"part":"espectro:pernas","partLevel":1,"weapon":"mina","weaponLevel":1}}}'),
+  (5, 'Estagiário 3000', 1060, '{"name":"Estagiário 3000","slots":{"cabeca":{"pilot":2535,"pilotLevel":2,"part":"relampago:cabeca","partLevel":2,"weapon":"torreta","weaponLevel":2},"tronco":{"pilot":5627,"pilotLevel":2,"part":"relampago:tronco","partLevel":2},"bracoDireito":{"pilot":4368,"pilotLevel":2,"part":"relampago:bracoDireito","partLevel":2,"weapon":"chicote","weaponLevel":2},"bracoEsquerdo":{"pilot":1555,"pilotLevel":2,"part":"relampago:bracoEsquerdo","partLevel":2,"weapon":"lanca","weaponLevel":2},"pernas":{"pilot":89028,"pilotLevel":2,"part":"relampago:pernas","partLevel":2,"weapon":"turbina","weaponLevel":2}}}'),
+  (6, 'Dona Explosão', 1120, '{"name":"Dona Explosão","slots":{"cabeca":{"pilot":2367,"pilotLevel":2,"part":"campanario:cabeca","partLevel":2,"weapon":"sino","weaponLevel":2},"tronco":{"pilot":2423,"pilotLevel":2,"part":"campanario:tronco","partLevel":2},"bracoDireito":{"pilot":907,"pilotLevel":2,"part":"campanario:bracoDireito","partLevel":2,"weapon":"lancaChamas","weaponLevel":2},"bracoEsquerdo":{"pilot":6,"pilotLevel":2,"part":"campanario:bracoEsquerdo","partLevel":2,"weapon":"arpao","weaponLevel":2},"pernas":{"pilot":81931,"pilotLevel":2,"part":"campanario:pernas","partLevel":2}}}'),
+  (7, 'Wi-Fi do Vizinho', 1190, '{"name":"Wi-Fi do Vizinho","slots":{"cabeca":{"pilot":8945,"pilotLevel":2,"part":"farol:cabeca","partLevel":3,"weapon":"misseis","weaponLevel":3},"tronco":{"pilot":73979,"pilotLevel":2,"part":"farol:tronco","partLevel":3},"bracoDireito":{"pilot":246,"pilotLevel":2,"part":"farol:bracoDireito","partLevel":3,"weapon":"canhaoLaser","weaponLevel":3},"bracoEsquerdo":{"pilot":2883,"pilotLevel":2,"part":"farol:bracoEsquerdo","partLevel":3,"weapon":"metralhadora","weaponLevel":3},"pernas":{"pilot":6379,"pilotLevel":2,"part":"farol:pernas","partLevel":3,"weapon":"turbina","weaponLevel":3}}}'),
+  (8, 'Lag Supremo', 1270, '{"name":"Lag Supremo","slots":{"cabeca":{"pilot":89225,"pilotLevel":2,"part":"guardiao:cabeca","partLevel":2,"weapon":"torreta","weaponLevel":3},"tronco":{"pilot":137975,"pilotLevel":2,"part":"guardiao:tronco","partLevel":2},"bracoDireito":{"pilot":4003,"pilotLevel":2,"part":"guardiao:bracoDireito","partLevel":2,"weapon":"marreta","weaponLevel":3},"bracoEsquerdo":{"pilot":143335,"pilotLevel":2,"part":"guardiao:bracoEsquerdo","partLevel":2,"weapon":"escudoEspinho","weaponLevel":3},"pernas":{"pilot":89277,"pilotLevel":2,"part":"guardiao:pernas","partLevel":2,"weapon":"ancora","weaponLevel":3}}}'),
+  (9, 'Despertador das Cinco', 1360, '{"name":"Despertador das Cinco","slots":{"cabeca":{"pilot":28,"pilotLevel":3,"part":"perfurador:cabeca","partLevel":4,"weapon":"misseis","weaponLevel":3},"tronco":{"pilot":17,"pilotLevel":3,"part":"perfurador:tronco","partLevel":4},"bracoDireito":{"pilot":62,"pilotLevel":3,"part":"perfurador:bracoDireito","partLevel":4,"weapon":"broca","weaponLevel":3},"bracoEsquerdo":{"pilot":913,"pilotLevel":3,"part":"perfurador:bracoEsquerdo","partLevel":4,"weapon":"punhoFoguete","weaponLevel":3},"pernas":{"pilot":12359,"pilotLevel":3,"part":"perfurador:pernas","partLevel":4,"weapon":"rampa","weaponLevel":3}}}'),
+  (10, 'Segunda-Feira', 1460, '{"name":"Segunda-Feira","slots":{"cabeca":{"pilot":127691,"pilotLevel":3,"part":"curinga:cabeca","partLevel":5,"weapon":"satelite","weaponLevel":3},"tronco":{"pilot":218641,"pilotLevel":3,"part":"curinga:tronco","partLevel":5},"bracoDireito":{"pilot":88892,"pilotLevel":3,"part":"curinga:bracoDireito","partLevel":5,"weapon":"laminaPlasma","weaponLevel":3},"bracoEsquerdo":{"pilot":40,"pilotLevel":3,"part":"curinga:bracoEsquerdo","partLevel":5,"weapon":"metralhadora","weaponLevel":3},"pernas":{"pilot":133704,"pilotLevel":3,"part":"curinga:pernas","partLevel":5,"weapon":"rampa","weaponLevel":3}}}')
 on conflict (stage) do update set name = excluded.name, trophies = excluded.trophies, robot = excluded.robot;
 
 commit;

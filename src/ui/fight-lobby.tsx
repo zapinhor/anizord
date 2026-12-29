@@ -30,7 +30,7 @@ export function FightLobby({ game, guest, mine, busy, onStart }: FightLobbyProps
       <div className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Panel className="flex items-center gap-3">
           <div className="halftone shrink-0 rounded-xl border-3 border-night">
-            <RobotArt sets={setsOf(mine.parts)} label="" className="w-28" />
+            <RobotArt sets={setsOf(mine.parts)} weapons={mine.weapons} label="" className="w-28" />
           </div>
           <div className="flex min-w-0 flex-col gap-2">
             <p className="leading-tight">
@@ -56,12 +56,13 @@ export function FightLobby({ game, guest, mine, busy, onStart }: FightLobbyProps
         <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {OPPONENTS.map((opponent) => {
             const { stage, name, taunt } = opponent
+            const { parts, weapons } = opponentBuild(opponent)
             const open = stage <= reached
             const beaten = game.campaign.includes(stage)
             return (
               <li key={stage} className="panel flex flex-col overflow-hidden">
                 <div className="halftone relative flex justify-center border-b-3 border-night">
-                  <RobotArt sets={setsOf(opponentBuild(opponent).parts)} label="" className={`w-44 -scale-x-100 ${open ? '' : 'opacity-35'}`} />
+                  <RobotArt sets={setsOf(parts)} weapons={weapons} label="" className={`w-44 -scale-x-100 ${open ? '' : 'opacity-35'}`} />
                   <span className="absolute top-2 left-2 rounded-lg bg-ink px-2 font-bold text-white">{t(FIGHT.stage, { stage })}</span>
                   {beaten && <span className="absolute top-2 right-2 rounded-lg border-2 border-night bg-energy px-2 font-bold text-ink">{t(FIGHT.beaten)}</span>}
                 </div>

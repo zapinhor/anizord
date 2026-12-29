@@ -4,14 +4,17 @@ import { useMemo, useState } from 'react'
 import { PILOTS } from '@/data/pilots'
 import { SET_IDS } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
+import { WEAPON_IDS } from '@/data/weapons'
 import { COLLECTION } from '@/i18n/collection'
 import { FILTERS } from '@/i18n/filters'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
+import { WEAPON } from '@/i18n/weapons'
 import type { CardKind, CardRef, GameState } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
 import { knownOf, stacksOf } from '@/state/items'
 import { SetList, UniverseList } from './albums'
+import { WeaponList } from './arsenal'
 import { Button } from './button'
 import { CardFilterBar } from './card-filters'
 import { ITEM_GRID, ItemCard } from './item-card'
@@ -19,9 +22,9 @@ import { ItemDetails } from './item-details'
 import { Screen } from './screen'
 import { Tabs } from './tabs'
 
-type View = 'todas' | 'pilotos' | 'pecas' | 'sets' | 'universos'
-const KIND: Partial<Readonly<Record<View, CardKind>>> = { pilotos: 'piloto', pecas: 'peca' }
-const CARD_TOTAL = PILOTS.length + SET_IDS.length * SLOT_IDS.length
+type View = 'todas' | 'pilotos' | 'pecas' | 'armas' | 'sets' | 'universos' | 'arsenal'
+const KIND: Partial<Readonly<Record<View, CardKind>>> = { pilotos: 'piloto', pecas: 'peca', armas: 'arma' }
+const CARD_TOTAL = PILOTS.length + SET_IDS.length * SLOT_IDS.length + WEAPON_IDS.length
 const PAGE = 60
 
 /** Os quatro números da coleção. */
@@ -84,14 +87,18 @@ function Collection({ game }: { game: GameState }) {
           { id: 'todas', label: t(COLLECTION.all) },
           { id: 'pilotos', label: t(COLLECTION.pilots) },
           { id: 'pecas', label: t(COLLECTION.parts) },
+          { id: 'armas', label: t(WEAPON.title) },
           { id: 'sets', label: t(COLLECTION.sets) },
           { id: 'universos', label: t(COLLECTION.animes) },
+          { id: 'arsenal', label: t(WEAPON.arsenal) },
         ]}
       />
       {view === 'sets' ? (
         <SetList items={items} onOpen={setOpenCard} />
       ) : view === 'universos' ? (
         <UniverseList items={items} onOpen={setOpenCard} />
+      ) : view === 'arsenal' ? (
+        <WeaponList items={items} onOpen={setOpenCard} />
       ) : (
         <>
           <CardFilterBar filters={filters} onChange={setFilters} kind={kind} />

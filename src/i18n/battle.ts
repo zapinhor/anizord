@@ -15,19 +15,25 @@ export const SOUNDS: Readonly<Record<ClassId, readonly GameText[]>> = {
 }
 
 export const BLOCKED: GameText = { pt: 'CLANG!', en: 'CLANG!' }
+export const CLASH: GameText = { pt: 'TROMBADA!', en: 'CRASH!' }
+export const SHATTERED: GameText = { pt: 'escudo quebrado!', en: 'shield broken!' }
+export const FLIPPED: GameText = { pt: 'CAPOTOU!', en: 'FLIPPED!' }
 export const KNOCKOUT: GameText = { pt: 'CABRUM!', en: 'KABOOM!' }
 
 export const EVADES: Readonly<Record<EvadeReason, GameText>> = {
   errou: { pt: 'errou!', en: 'missed!' },
   esquivou: { pt: 'esquivou!', en: 'dodged!' },
   longe: { pt: 'longe demais!', en: 'too far!' },
+  desviou: { pt: 'o ímã desviou!', en: 'the magnet bent it!' },
 }
 
 export const STATUS_LABELS: Readonly<Record<Status, GameText>> = {
   protegido: { pt: 'Protegido', en: 'Guarded' },
-  acelerado: { pt: 'Acelerado', en: 'Hasted' },
   enfraquecido: { pt: 'Enfraquecido', en: 'Weakened' },
   atordoado: { pt: 'Atordoado', en: 'Stunned' },
+  derrubado: { pt: 'Capotado', en: 'Flipped over' },
+  gelado: { pt: 'Congelando', en: 'Freezing' },
+  cego: { pt: 'Na fumaça', en: 'In the smoke' },
 }
 
 export const REASONS: Readonly<Record<EndReason, GameText>> = {
@@ -57,6 +63,7 @@ export const FIGHT = {
   yourMecha: { pt: 'Seu robô', en: 'Your mecha' },
   versus: { pt: 'contra', en: 'versus' },
   hull: { pt: 'Casco de {name}', en: '{name} hull' },
+  attack: { pt: 'Ataque por segundo', en: 'Attack per second' },
   fusionBar: { pt: 'Barra de fusão de {name}', en: '{name} fusion bar' },
   time: { pt: 'Tempo de luta', en: 'Fight time' },
   scene: { pt: 'Luta entre {a} e {b}', en: 'Fight between {a} and {b}' },

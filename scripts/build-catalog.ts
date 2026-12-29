@@ -7,7 +7,7 @@ import { POSTS } from '../src/data/posts'
 import { WHEEL } from '../src/data/wheel'
 import { STICKER_IDS } from '../src/data/stickers'
 import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
-import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, EXTRA_CARDS, EXTRA_COUNT } from '../src/data/economy'
+import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, weaponIncome, RARITY_WEIGHT, RULES, EXTRA_CARDS, EXTRA_COUNT } from '../src/data/economy'
 import { EDITION_IDS, EDITIONS } from '../src/data/editions'
 import { JOBS } from '../src/data/jobs'
 import { MEDALS } from '../src/data/medals'
@@ -16,6 +16,7 @@ import { PART_PACKS, partWeights } from '../src/data/packs'
 import { PILOTS } from '../src/data/pilots'
 import { RARITY_IDS } from '../src/data/rarities'
 import { PART_REFS, parsePartRef } from '../src/data/sets'
+import { LOAD, WEAPON_IDS, WEAPONS } from '../src/data/weapons'
 import { opponentBuild } from '../src/game/opponent-build'
 import { toSnapshot } from '../src/game/snapshot'
 
@@ -33,10 +34,11 @@ function upsert(table: string, columns: readonly string[], keys: readonly string
   return `insert into ${table} (${columns.join(', ')}) values\n${rows(lines)}\non conflict (${keys.join(', ')}) ${update};`
 }
 
-/** SQL do catálogo: pilotos, peças, rendas e regras vindos de src/data. */
+/** SQL do catálogo: pilotos, peças, armas, rendas e regras vindos de src/data. */
 export function catalogSql(): string {
   const income = LEVELS.flatMap((level) => [
     ...RARITY_IDS.map((rarity) => ['piloto', rarity, level, pilotIncome(rarity, level)] as const),
+    ...RARITY_IDS.map((rarity) => ['arma', rarity, level, weaponIncome(rarity, level)] as const),
     ['peca', 'peca', level, partIncome(level)] as const,
   ])
   const parts = PART_REFS.map((ref) => {
@@ -50,6 +52,8 @@ export function catalogSql(): string {
     upsert('game.rule', ['key', 'value'], ['key'], [
       ...Object.entries(RULES),
       ['energyBase', ENERGY.base],
+      ['loadBase', LOAD.base],
+      ['loadPerLevel', LOAD.perLevel],
       ['battleVersion', BATTLE_VERSION],
     ]),
     upsert('game.anime', ['id', 'label'], ['id'], ANIMES.map(({ id, label }) => [id, label])),
@@ -71,6 +75,11 @@ export function catalogSql(): string {
     `update game.pilot set active = id in (${PILOTS.map(({ id }) => id).join(', ')});`,
     upsert('game.part', ['ref', 'set_id', 'slot'], ['ref'], parts),
     upsert('game.part_pack', ['pack', 'ref', 'weight'], ['pack', 'ref'], PART_PACKS.flatMap((pack) => partWeights(pack).map(({ ref, weight }) => [pack.id, ref, weight] as const))),
+    upsert('game.weapon', ['ref', 'mount', 'rarity', 'load', 'weight'], ['ref'], WEAPON_IDS.map((id) => {
+      const { mount, rarity, weight } = WEAPONS[id]
+      return [id, mount, rarity, weight, RARITY_WEIGHT[rarity]] as const
+    })),
+    `update game.weapon set active = ref in (${WEAPON_IDS.map(quote).join(', ')});`,
     upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
     upsert('game.extra_count', ['count', 'percent'], ['count'], EXTRA_COUNT.map(({ count, percent }) => [count, percent])),
     upsert('game.edition', ['id', 'level', 'pilot_coins', 'part_coins'], ['id'], EDITION_IDS.map((id) => [id, EDITIONS[id].level, EDITIONS[id].pilotIncome, EDITIONS[id].partIncome])),

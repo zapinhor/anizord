@@ -2,9 +2,14 @@ import { parseSkin, type Skin } from '@/data/editions'
 import type { SetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
 import { FRAME, LAYERS, type JointId } from './frame'
+import { disc as discPath } from './geometry'
 import { paintOf } from './palette'
 import { SET_ART } from './parts'
 import { Pen, type Op } from './pen'
+import type { EditionId } from '@/data/editions'
+import { WEAPON_SLOTS, type WeaponId } from '@/data/weapons'
+import type { RobotWeapons } from '@/game/weapons'
+import { anchorOf, drawWeaponLayer, levelScale, WEAPON_AFTER, WEAPON_ART } from './weapons'
 
 export type SetBySlot = Readonly<Record<SlotId, Skin>>
 
@@ -33,9 +38,69 @@ function svg(viewBox: readonly number[], body: string, attributes: string): stri
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox.join(' ')}" stroke-linejoin="round" stroke-linecap="round" ${attributes}>${body}</svg>`
 }
 
-/** Robô montado na pose de guarda. */
-export function robotSvg(sets: SetBySlot, attributes = ''): string {
-  return svg([0, 0, FRAME, FRAME], LAYERS.map(({ slot, joint }) => jointSvg(sets[slot], joint)).join(''), attributes)
+const COMMAND = /([MLQZa])([-\d.\s]*)/g
+
+/** Passa o caminho pela escala, pelo giro e pelo deslocamento da arma. Discos só escalam e mudam de lugar. */
+function placed([color, path, width]: Op, turn: number, scale: number, [dx, dy]: readonly [number, number]): Op {
+  const [cos, sin] = [Math.cos(turn) * scale, Math.sin(turn) * scale]
+  const round = (value: number) => Math.round(value * 10) / 10
+  const move = (x: number, y: number) => `${round(x * cos - y * sin + dx)} ${round(x * sin + y * cos + dy)}`
+  const disc = /^M([-\d.]+) ([-\d.]+)a([\d.]+) ([\d.]+)/.exec(path)
+  let moved: string
+  if (disc) {
+    const [x, y, rx, ry] = disc.slice(1).map(Number) as [number, number, number, number]
+    const [cx, cy] = move(x + rx, y).split(' ').map(Number) as [number, number]
+    moved = discPath(cx, cy, rx * scale, ry * scale)
+  } else {
+    moved = path.replace(COMMAND, (_, command: string, numbers: string) => {
+      const values = numbers.trim().split(/\s+/).filter(Boolean).map(Number)
+      const pairs: string[] = []
+      for (let index = 0; index + 1 < values.length; index += 2) pairs.push(move(values[index] ?? 0, values[index + 1] ?? 0))
+      return command + pairs.join(' ')
+    })
+  }
+  return width === undefined ? [color, moved] : [color, moved, round(width * scale)]
+}
+
+/** Arma parada, com a origem em `at`. */
+function weaponOps(id: WeaponId, edition: EditionId | null, scale: number, at: readonly [number, number]): readonly Op[] {
+  const { layers, rest = 0 } = WEAPON_ART[id]
+  return layers.flatMap((_, index) => drawWeaponLayer(id, index, edition).map((op) => placed(op, (rest * Math.PI) / 180, scale, at)))
+}
+
+const bodySvg = (ops: readonly Op[]) => ops.map(opSvg).join('')
+
+/** Robô montado na pose de guarda, com as armas. O quadro cresce para caber tudo. */
+export function robotSvg(sets: SetBySlot, attributes = '', weapons: RobotWeapons = {}): string {
+  const armed = WEAPON_SLOTS.flatMap((slot) => {
+    const weapon = weapons[slot]
+    if (!weapon) return []
+    const { at, scale } = anchorOf(weapon.id, slot)
+    return [{ after: WEAPON_ART[weapon.id].front ? null : WEAPON_AFTER[slot], ops: weaponOps(weapon.id, weapon.edition ?? null, scale * levelScale(weapon.level), at) }]
+  })
+  const body = LAYERS.map(({ slot, joint }) => jointSvg(sets[slot], joint) + armed.filter(({ after }) => after === joint).map(({ ops }) => bodySvg(ops)).join('')).join('')
+  const front = armed.filter(({ after }) => after === null).map(({ ops }) => bodySvg(ops)).join('')
+  const [left, top, right, bottom] = armed.reduce(
+    (box, { ops }) => {
+      const area = boundsOf(ops)
+      return [Math.min(box[0], area[0]), Math.min(box[1], area[1]), Math.max(box[2], area[2]), Math.max(box[3], area[3])] as const
+    },
+    [0, 0, FRAME, FRAME] as readonly [number, number, number, number],
+  )
+  // Folga para a ponta da arma não encostar na beira.
+  const side = Math.max(right - left + 24, bottom - top + 12)
+  // O chão fica sempre na mesma altura do quadro, com ou sem armas.
+  const box = [(left + right - side) / 2, bottom - side, side, side].map((value) => Math.round(value))
+  return svg(armed.length > 0 ? box : [0, 0, FRAME, FRAME], body + front, attributes)
+}
+
+/** Arma sozinha para cartas e listas, num quadrado. */
+export function weaponSvg(id: WeaponId, edition: EditionId | null = null, attributes = ''): string {
+  const ops = weaponOps(id, edition, 1, [0, 0])
+  const [left, top, right, bottom] = boundsOf(ops)
+  const side = Math.max(right - left, bottom - top) + 16
+  const box = [(left + right - side) / 2, (top + bottom - side) / 2, side, side].map((value) => Math.round(value))
+  return svg(box, bodySvg(ops), attributes)
 }
 
 /** Área ocupada pelo desenho, com a folga do contorno. Os traços usam M, L e Q absolutos e discos com arco relativo. */

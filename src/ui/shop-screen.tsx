@@ -76,6 +76,7 @@ function Shop({ game }: { game: GameState }) {
         options={[
           { id: 'pilotos', label: t(SHOP.universes) },
           { id: 'pecas', label: t(SHOP.boxes) },
+          { id: 'armas', label: t(SHOP.weapons) },
           { id: 'roleta', label: t(WHEEL_TEXT.tab) },
         ]}
       />

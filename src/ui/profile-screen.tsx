@@ -53,7 +53,7 @@ function Robot({ profile }: { profile: Profile }) {
   return (
     <section aria-label={t(PROFILE.robo)} className="halftone flex flex-col items-center rounded-2xl border-3 border-night p-4 text-ink">
       <h2 className="font-display text-2xl">{profile.robot?.name}</h2>
-      <RobotArt sets={setsOf(build.parts)} label={profile.robot?.name ?? ''} className="w-full max-w-sm" />
+      <RobotArt sets={setsOf(build.parts)} weapons={build.weapons} label={profile.robot?.name ?? ''} className="w-full max-w-sm" />
     </section>
   )
 }

@@ -6,6 +6,7 @@ import { AUCTIONS } from '@/i18n/market'
 import { PACKS } from '@/i18n/packs'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
+import { WEAPON } from '@/i18n/weapons'
 import { rpc } from '@/net/rpc'
 import type { Bidding, GameState, Item } from '@/net/types'
 import { act } from '@/state/session'
@@ -90,6 +91,7 @@ function Auctions({ game }: { game: GameState }) {
                   { id: 'todos', label: t(COLLECTION.all) },
                   { id: 'piloto', label: t(COLLECTION.pilots) },
                   { id: 'peca', label: t(COLLECTION.parts) },
+                  { id: 'arma', label: t(WEAPON.title) },
                   { id: 'coringa', label: t(PACKS.joker) },
                 ]}
               />

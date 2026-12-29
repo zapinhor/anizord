@@ -8,7 +8,7 @@ import { useLang } from '@/i18n/use-lang'
 import type { GameText } from '@/data/text'
 import type { Item } from '@/net/types'
 import { INK, paintOf } from '@/render/palette'
-import { knownOf } from '@/state/items'
+import { knownOf, rarityOf as cardRarity } from '@/state/items'
 import { CardShell } from './card-shell'
 
 export const RARITY_COLORS: Readonly<Record<RarityId, string>> = { comum: '#C9BBC6', raro: '#5BB8FF', epico: '#EE7ADE', lendario: '#FFC01C' }
@@ -24,8 +24,7 @@ function editionOf(item: Shown): EditionId | null {
 
 /** Peça não tem raridade: na cena ela conta como comum. */
 function rarityOf(item: Shown): RarityId {
-  const known = knownOf(item)
-  return known?.kind === 'piloto' ? known.pilot.rarity : 'comum'
+  return cardRarity(knownOf(item)) ?? 'comum'
 }
 
 export const isExtra = (item: Shown): boolean => item.special === true || item.kind === 'coringa' || Boolean(item.edition)

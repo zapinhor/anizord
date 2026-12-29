@@ -31,6 +31,22 @@ describe('modo convidado', () => {
     }
   })
 
+  it('dá quatro armas a quem já jogava antes delas', async () => {
+    const { guestState } = await load()
+    const { items, robot } = guestState()
+    const old = JSON.parse(stored.get(KEY) ?? '{}')
+    old.items = old.items.filter(({ kind }: { kind: string }) => kind !== 'arma')
+    for (const slot of SLOT_IDS) delete old.slots[slot].weapon
+    stored.set(KEY, JSON.stringify(old))
+    vi.resetModules()
+    const again = (await load()).guestState()
+    const { snapshotOf } = await import('@/state/robot-items')
+    expect(again.items.filter(({ kind }) => kind !== 'arma')).toEqual(items.filter(({ kind }) => kind !== 'arma'))
+    expect(again.items.filter(({ kind }) => kind === 'arma')).toHaveLength(4)
+    expect(again.robot.name).toBe(robot.name)
+    expect(Object.values(fromSnapshot(snapshotOf(again.items, again.robot))?.weapons ?? {})).toHaveLength(4)
+  })
+
   it('guarda o jogo e volta igual em outra visita', async () => {
     const first = (await load()).guestState()
     vi.resetModules()

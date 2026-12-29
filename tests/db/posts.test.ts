@@ -153,6 +153,6 @@ describe('sucataria', () => {
       `select count(*)::integer as good, count(distinct kind)::integer as kinds from generate_series(1, 200) cycle, game.bazaar_offers($1, cycle) where price > 0 and ref is not null`,
       [eva.id],
     )
-    expect(rows[0]).toEqual({ good: 800, kinds: 3 })
+    expect(rows[0]).toEqual({ good: 800, kinds: 4 })
   })
 })

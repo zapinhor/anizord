@@ -1,16 +1,17 @@
 'use client'
 
 import type { CSSProperties } from 'react'
-import { pilotsOfPack, partWeights, type PartPack, type PilotPack } from '@/data/packs'
+import { pilotsOfPack, partWeights, weaponsOfPack, type PartPack, type PilotPack, type WeaponPack } from '@/data/packs'
 import type { Pilot } from '@/data/pilots'
 import { parsePartRef, type SetId } from '@/data/sets'
 import type { SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
+import { WEAPONS, type WeaponId } from '@/data/weapons'
 import { useLang } from '@/i18n/use-lang'
 import { POWER_COLORS } from '@/render/battle/effects'
 import { GALAXIES } from '@/render/galaxy'
 import { CREAM, INK } from '@/render/palette'
-import { PartArt } from './robot-art'
+import { PartArt, WeaponArt } from './robot-art'
 import { UniverseArt } from './universe-art'
 
 interface LookInfo {
@@ -29,6 +30,8 @@ export interface BoxLook extends LookInfo {
   readonly kind: 'caixa'
   /** Peça pintada na caixa. */
   readonly part?: { readonly set: SetId; readonly slot: SlotId }
+  /** Ou a arma pintada nela. */
+  readonly weapon?: WeaponId
 }
 
 export type PackLook = UniverseLook | BoxLook
@@ -56,6 +59,14 @@ export function partPackLook(pack: PartPack): BoxLook {
   return { kind: 'caixa', color: BOX_COLORS[pack.id], label: pack.label, part: part ? { set: part.setId, slot: part.slot } : undefined }
 }
 
+const WEAPON_COLORS: Readonly<Record<WeaponPack['id'], string>> = { geral: '#FF5924', mao: POWER_COLORS.ataque, costas: POWER_COLORS.laser, base: POWER_COLORS.velocidade }
+
+/** Cada caixa de armas mostra a lendária que pode sair dela ou, se não houver, uma épica. */
+export function weaponPackLook({ id, label }: WeaponPack): BoxLook {
+  const best = (['lendario', 'epico'] as const).flatMap((rarity) => weaponsOfPack(id).filter((weapon) => WEAPONS[weapon].rarity === rarity))
+  return { kind: 'caixa', color: WEAPON_COLORS[id], label, weapon: best[0] }
+}
+
 export const cycleBoxLook = (label: GameText): BoxLook => ({ kind: 'caixa', color: '#53FFDF', label, part: { set: 'socorro', slot: 'cabeca' } })
 
 const mix = (color: string, share: number, other: string): CSSProperties => ({ fill: `color-mix(in oklab, ${color} ${share}%, ${other})` })
@@ -75,7 +86,7 @@ function Crate({ color }: { color: string }) {
   )
 }
 
-function Box({ look: { color, label, part }, className }: { look: BoxLook; className: string }) {
+function Box({ look: { color, label, part, weapon }, className }: { look: BoxLook; className: string }) {
   const { t } = useLang()
   return (
     <span className={`relative block aspect-[5/7] ${className}`} style={{ containerType: 'inline-size' }}>
@@ -84,6 +95,7 @@ function Box({ look: { color, label, part }, className }: { look: BoxLook; class
       </svg>
       <span className="halftone absolute inset-x-[12%] top-[21%] bottom-[27%] flex items-center justify-center overflow-hidden rounded-[6%] border-[2.5cqw] border-ink">
         {part && <PartArt set={part.set} slot={part.slot} className="w-[88%]" />}
+        {weapon && <WeaponArt id={weapon} className="w-[80%]" />}
       </span>
       <span className="absolute inset-x-[5%] bottom-[13.5%] flex h-[13%] items-center justify-center bg-ink text-center font-display text-[11.5cqw] leading-[0.95] text-white uppercase">
         {t(label)}

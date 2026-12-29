@@ -5,6 +5,7 @@ import { OPPONENTS } from '@/data/opponents'
 import { PILOT_BY_ID, PILOTS } from '@/data/pilots'
 import { parsePartRef, SET_IDS } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { isStarter, isWeaponId, MOUNT_OF, WEAPON_SLOTS, weaponsOf } from '@/data/weapons'
 import { autoName } from '@/game/naming'
 import { opponentBuild } from '@/game/opponent-build'
 import { randomBuild } from '@/game/random-build'
@@ -59,7 +60,22 @@ const newItem = (kind: CardKind, ref: string): Item => ({
   busy: null,
 })
 
-/** Mesmo começo de quem tem conta: 6 comuns, 2 raros e uma peça de cada encaixe. */
+/** Uma arma comum em cada encaixe. Serve ao jogo novo e a quem jogava antes das armas. */
+function armed(save: Save): Save {
+  if (save.items.some(({ kind }) => kind === 'arma')) return save
+  const slots = { ...save.slots }
+  const weapons: Item[] = []
+  for (const slot of WEAPON_SLOTS) {
+    const [ref] = shuffled(weaponsOf(MOUNT_OF[slot]).filter((id) => isStarter(id) && !weapons.some((item) => item.ref === id)))
+    if (!ref) continue
+    const item = newItem('arma', ref)
+    weapons.push(item)
+    slots[slot] = { ...slots[slot], weapon: item.id }
+  }
+  return { ...save, items: [...save.items, ...weapons], slots }
+}
+
+/** Mesmo começo de quem tem conta: 6 comuns, 2 raros, uma peça de cada encaixe e quatro armas. */
 function newSave(): Save {
   const pick = (rarity: string, count: number) =>
     shuffled(PILOTS.filter((pilot) => pilot.rarity === rarity)).slice(0, count).map(({ id }) => newItem('piloto', String(id)))
@@ -70,7 +86,7 @@ function newSave(): Save {
     slots[slot] = { pilot: pilots[index]?.id ?? '', part: part.id }
     return part
   })
-  return { version: VERSION, items: [...pilots, ...parts], name: 'Mecha Visitante', slots, campaign: [], wins: 0, losses: 0, pilotWins: 0 }
+  return armed({ version: VERSION, items: [...pilots, ...parts], name: 'Mecha Visitante', slots, campaign: [], wins: 0, losses: 0, pilotWins: 0 })
 }
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
@@ -79,6 +95,7 @@ const isCount = (value: unknown): value is number => typeof value === 'number' &
 function isItem(value: unknown): value is Item {
   if (!isRecord(value) || typeof value.id !== 'string' || typeof value.ref !== 'string' || !isLevel(value.level)) return false
   if (value.kind === 'piloto') return PILOT_BY_ID.has(Number(value.ref))
+  if (value.kind === 'arma') return isWeaponId(value.ref)
   return value.kind === 'peca' && parsePartRef(value.ref) !== null
 }
 
@@ -106,7 +123,7 @@ function read(): Save {
     // Sem armazenamento, o jogo do convidado vale até fechar a página.
   }
   const save = parseSave(saved)
-  if (save) memory = save
+  if (save) memory = armed(save)
   else write(newSave())
   return memory as Save
 }
@@ -122,7 +139,7 @@ function write(save: Save): void {
 
 export function guestState(): GameState {
   const save = read()
-  const used = new Set(SLOT_IDS.flatMap((slot) => [save.slots[slot].pilot, save.slots[slot].part]))
+  const used = new Set(SLOT_IDS.flatMap((slot) => [save.slots[slot].pilot, save.slots[slot].part, save.slots[slot].weapon]))
   return {
     now: 0,
     nextCycleAt: 0,

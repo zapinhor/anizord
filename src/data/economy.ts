@@ -1,6 +1,5 @@
 import type { EditionId } from './editions'
 import { MAX_LEVEL } from './levels'
-import type { Pilot } from './pilots'
 import type { RarityId } from './rarities'
 
 /**
@@ -19,6 +18,9 @@ export const RULES = {
   /** Caixa de peças: geral e de um atributo só. */
   partPackPrice: 400,
   statPackPrice: 520,
+  /** Caixa de armas: geral e de um encaixe só. */
+  weaponPackPrice: 500,
+  mountPackPrice: 620,
   /** Cartas que todo pacote e toda caixa trazem. As extras vêm além destas. */
   cardsPerPack: 5,
   /** Quantos dá para comprar por vez e quantos se abrem juntos. */
@@ -26,6 +28,7 @@ export const RULES = {
   packsPerOpening: 5,
   /** Caixa grátis do ciclo: as outras cartas, até completar, são peças. */
   pilotsPerCycleBox: 3,
+  weaponsPerCycleBox: 1,
   /** Quantas vezes a carta brilhante rende mais que a comum. */
   specialIncome: 2,
   winCoins: 18,
@@ -55,6 +58,8 @@ export const RULES = {
   bazaarPart: 150,
   bazaarJoker: 3500,
   bazaarShiny: 4,
+  /** Quanto a arma custa lá, em % do preço de um piloto da mesma raridade. */
+  bazaarWeaponPercent: 70,
   /** Cartas na vitrine do perfil. */
   showcaseSize: 6,
   maxFriends: 100,
@@ -107,6 +112,7 @@ export const EXTRA_CARDS = [
 const PILOT_INCOME: Readonly<Record<RarityId, number>> = { comum: 2, raro: 3, epico: 5, lendario: 10 }
 const PILOT_LEVEL_INCOME = [1, 1.5, 2, 3, 4] as const
 const PART_INCOME = [1, 2, 3, 4, 6] as const
+const WEAPON_INCOME: Readonly<Record<RarityId, number>> = { comum: 1, raro: 2, epico: 3, lendario: 6 }
 
 export function pilotIncome(rarity: RarityId, level: number): number {
   return Math.round(PILOT_INCOME[rarity] * (PILOT_LEVEL_INCOME[level - 1] ?? 0))
@@ -116,14 +122,18 @@ export function partIncome(level: number): number {
   return PART_INCOME[level - 1] ?? 0
 }
 
+export function weaponIncome(rarity: RarityId, level: number): number {
+  return Math.round(WEAPON_INCOME[rarity] * (PILOT_LEVEL_INCOME[level - 1] ?? 0))
+}
+
 export const LEVELS: readonly number[] = Array.from({ length: MAX_LEVEL }, (_, index) => index + 1)
 
-/** Chance de cada piloto sair em um sorteio entre os da lista, de 0 a 1. A raridade sai antes do piloto. */
-export function drawOdds(pilots: readonly Pilot[]): Map<number, number> {
+/** Chance de cada piloto ou arma sair em um sorteio entre os da lista, de 0 a 1. A raridade sai antes da carta. */
+export function drawOdds<Id>(cards: readonly { readonly id: Id; readonly rarity: RarityId }[]): Map<Id, number> {
   const amount = new Map<RarityId, number>()
-  for (const { rarity } of pilots) amount.set(rarity, (amount.get(rarity) ?? 0) + 1)
+  for (const { rarity } of cards) amount.set(rarity, (amount.get(rarity) ?? 0) + 1)
   const total = [...amount.keys()].reduce((sum, rarity) => sum + RARITY_WEIGHT[rarity], 0)
-  return new Map(pilots.map(({ id, rarity }) => [id, RARITY_WEIGHT[rarity] / total / (amount.get(rarity) ?? 1)]))
+  return new Map(cards.map(({ id, rarity }) => [id, RARITY_WEIGHT[rarity] / total / (amount.get(rarity) ?? 1)]))
 }
 
 export function campaignCoins(stage: number): number {

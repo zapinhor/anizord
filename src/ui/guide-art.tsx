@@ -5,13 +5,14 @@ import { EDITION_IDS, EDITIONS } from '@/data/editions'
 import { PILOT_BY_ID } from '@/data/pilots'
 import type { SetId } from '@/data/sets'
 import type { SlotId } from '@/data/slots'
+import type { WeaponId } from '@/data/weapons'
 import type { GuideId } from '@/i18n/guide'
 import { wholeSet, type SetBySlot } from '@/render/svg'
 import { CoinIcon } from './bits'
 import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
 import { MERCHANT_SETS } from './merchant'
-import { PartArt, RobotArt } from './robot-art'
+import { PartArt, RobotArt, WeaponArt } from './robot-art'
 import { StickerArt } from './sticker'
 import { WheelArt } from './wheel-art'
 
@@ -30,6 +31,7 @@ function Sketch({ children, className = 'w-24 min-w-0' }: { children: ReactNode;
 const Row = ({ children }: { children: ReactNode }) => <div className="flex w-full items-center justify-center gap-2 text-ink">{children}</div>
 const Sign = ({ children }: { children: string }) => <span className="shrink-0 font-display text-4xl whitespace-nowrap">{children}</span>
 const Part = ({ set, slot }: { set: SetId; slot: SlotId }) => <PartArt set={set} slot={slot} className="w-20 min-w-0" />
+const Weapon = ({ id }: { id: WeaponId }) => <WeaponArt id={id} className="w-20 min-w-0" />
 /** Naruto, Sasuke, Kakashi, Luffy, Killua e All Might, pelo id do AniList. */
 const FACES = { naruto: 17, sasuke: 13, kakashi: 85, luffy: 40, killua: 27, allMight: 89224 } as const
 function Face({ who }: { who: keyof typeof FACES }) {
@@ -65,6 +67,35 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       <Face who="luffy" />
       <Face who="killua" />
       <Part set="farol" slot="bracoDireito" />
+    </Row>
+  ),
+  armas: () => (
+    <RobotArt
+      sets={wholeSet('farol')}
+      weapons={{ bracoDireito: { id: 'punhoFoguete', level: 1 }, bracoEsquerdo: { id: 'serra', level: 1 }, cabeca: { id: 'moinho', level: 1 }, pernas: { id: 'turbina', level: 1 } }}
+      label=""
+      className="w-40"
+    />
+  ),
+  carga: () => (
+    <Row>
+      <Weapon id="canhaoLaser" />
+      <Sign>&gt;</Sign>
+      <Weapon id="lanca" />
+    </Row>
+  ),
+  combina: () => (
+    <Row>
+      <Weapon id="marreta" />
+      <Sign>+</Sign>
+      <Part set="guardiao" slot="tronco" />
+    </Row>
+  ),
+  golpes: () => (
+    <Row>
+      <Weapon id="mangual" />
+      <Weapon id="morteiro" />
+      <Weapon id="rampa" />
     </Row>
   ),
   poder: () => (

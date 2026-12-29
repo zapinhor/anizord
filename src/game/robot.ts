@@ -3,7 +3,9 @@ import { isLevel } from '@/data/levels'
 import { PILOT_BY_ID, type Pilot } from '@/data/pilots'
 import { isSetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { isWeaponId, WEAPON_SLOTS, type WeaponSlot } from '@/data/weapons'
 import type { RobotParts } from './parts'
+import { fitsSlot, loadUse, type RobotWeapons } from './weapons'
 
 /** Robô montado: um piloto (id do AniList) e uma peça em cada encaixe. */
 export interface RobotBuild {
@@ -12,6 +14,7 @@ export interface RobotBuild {
   /** Nível de cada piloto. */
   readonly levels: Readonly<Record<SlotId, number>>
   readonly parts: RobotParts
+  readonly weapons: RobotWeapons
 }
 
 export type Crew = Readonly<Record<SlotId, Pilot>>
@@ -21,7 +24,9 @@ export type BuildIssue =
   | { readonly code: 'piloto-repetido'; readonly slot: SlotId }
   | { readonly code: 'nivel-invalido'; readonly slot: SlotId }
   | { readonly code: 'peca-invalida'; readonly slot: SlotId }
+  | { readonly code: 'arma-invalida'; readonly slot: WeaponSlot }
   | { readonly code: 'energia-excedida'; readonly cost: number; readonly limit: number }
+  | { readonly code: 'carga-excedida'; readonly weight: number; readonly limit: number }
 
 export interface EnergyUse {
   readonly cost: number
@@ -62,6 +67,14 @@ export function checkBuild(build: RobotBuild): BuildIssue[] {
     const part = build.parts[slot]
     if (!isLevel(build.levels[slot])) issues.push({ code: 'nivel-invalido', slot })
     if (!isSetId(part.set) || !isLevel(part.level)) issues.push({ code: 'peca-invalida', slot })
+  }
+  for (const slot of WEAPON_SLOTS) {
+    const weapon = build.weapons[slot]
+    if (weapon && (!isWeaponId(weapon.id) || !isLevel(weapon.level) || !fitsSlot(weapon.id, slot))) issues.push({ code: 'arma-invalida', slot })
+  }
+  if (!issues.some(({ code }) => code === 'arma-invalida')) {
+    const { weight, limit, fits } = loadUse(build.weapons, build.parts)
+    if (!fits) issues.push({ code: 'carga-excedida', weight, limit })
   }
   const crew = crewOf(build)
   if (crew) {

@@ -3,6 +3,7 @@ import type { GameText } from '@/data/text'
 /** Ordem e texto da página "Como jogar". O desenho de cada cartão fica em src/ui/guide-art.tsx. */
 export type GuideId =
   | 'robo' | 'ciclo' | 'caixa' | 'loja'
+  | 'armas' | 'carga' | 'combina' | 'golpes'
   | 'poder' | 'set' | 'energia' | 'sincronia'
   | 'par' | 'mistura' | 'coringa' | 'especial' | 'album' | 'bicos'
   | 'luta' | 'campanha' | 'ranking' | 'desafio'
@@ -16,8 +17,8 @@ export interface GuideCard {
 }
 
 export const GUIDE_INTRO: GameText = {
-  pt: 'Monte um robô com pilotos e peças, faça a coleção render e mande o robô brigar.',
-  en: 'Build a mecha from pilots and parts, make your collection earn coins and send the mecha to fight.',
+  pt: 'Monte um robô com pilotos, peças e armas, faça a coleção render e mande o robô brigar.',
+  en: 'Build a mecha from pilots, parts and weapons, make your collection earn coins and send the mecha to fight.',
 }
 
 export const GUIDE: readonly { readonly title: GameText; readonly cards: readonly GuideCard[] }[] = [
@@ -26,8 +27,17 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     cards: [
       { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
       { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora, e um botão recebe todos.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away, and one button claims them all.' } },
-      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos e peças. Ela vai para "Para abrir", na Loja.', en: 'Each cycle also brings a box with {cards} cards or more, pilots and parts. It goes to "Ready to open" in the Shop.' } },
+      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos, peças e armas. Ela vai para "Para abrir", na Loja.', en: 'Each cycle also brings a box with {cards} cards or more: pilots, parts and weapons. It goes to "Ready to open" in the Shop.' } },
       { id: 'loja', title: { pt: 'Universos e caixas', en: 'Universes and boxes' }, text: { pt: 'Compre quantos quiser e abra até {open} de uma vez, misturando. Cada um traz {cards} cartas ou mais. As extras são brilhantes, que rendem o dobro, ou coringas, que valem como cópia na fusão.', en: 'Buy as many as you like and open up to {open} at once, mixed. Each gives {cards} cards or more. Extras are foils, which earn double, or jokers, which count as a copy when fusing.' } },
+    ],
+  },
+  {
+    title: { pt: 'Armas', en: 'Weapons' },
+    cards: [
+      { id: 'armas', title: { pt: 'Quem bate são as armas', en: 'The weapons do the hitting' }, text: { pt: 'São {count}: duas nas mãos, uma nas costas e uma na base. Os robôs andam reto um para o outro e cada arma trabalha sozinha.', en: 'There are {count}: two in the hands, one on the back and one on the base. The mechas walk straight at each other and every weapon works on its own.' } },
+      { id: 'carga', title: { pt: 'Arma pesa', en: 'Weapons weigh' }, text: { pt: 'O robô aguenta {base} de carga, mais {level} por nível da peça do tronco acima do I. Com arma pesada em uma mão, sobra menos para o resto.', en: 'A mecha carries {base} load, plus {level} per torso part level above I. A heavy weapon in one hand leaves less for the rest.' } },
+      { id: 'combina', title: { pt: 'Piloto e tronco certos', en: 'The right pilot and torso' }, text: { pt: 'A arma rende +{match}% com piloto do poder dela e +{torso}% com o tronco do set que combina. O nível da arma também aumenta o dano.', en: 'A weapon does +{match}% with a pilot of its power and +{torso}% with the torso of its matching set. Weapon level also raises the damage.' } },
+      { id: 'golpes', title: { pt: 'Cada uma ganha de um jeito', en: 'Each one wins its own way' }, text: { pt: 'Serra gira sem parar, morteiro cai por cima do escudo, rampa vira o rival de costas. Caído, o robô só usa as armas que giram, lançam por cima ou pulsam.', en: 'Saws never stop, mortars drop over shields, ramps flip the rival on its back. On the ground, only spinning, lobbing and pulsing weapons keep working.' } },
     ],
   },
   {

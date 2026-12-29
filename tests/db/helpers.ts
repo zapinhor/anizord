@@ -4,7 +4,7 @@ import { LocalDb } from '../../scripts/lib/local-db'
 
 export interface ItemRow {
   id: string
-  kind: 'piloto' | 'peca' | 'coringa'
+  kind: 'piloto' | 'peca' | 'arma' | 'coringa'
   ref: string
   level: number
   bound: boolean
@@ -20,8 +20,8 @@ export interface State {
   now: number
   player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number; pity: number }
   items: ItemRow[]
-  packs: { kind: 'piloto' | 'peca' | 'ciclo'; pack: string; count: number }[]
-  robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
+  packs: { kind: 'piloto' | 'peca' | 'arma' | 'ciclo'; pack: string; count: number }[]
+  robot: { name: string; slots: Record<SlotId, { pilot: string; part: string; weapon?: string }> }
   campaign: number[]
   offersWaiting: number
   notices: number
@@ -52,7 +52,7 @@ export async function openDb() {
       call: <T = unknown>(fn: string, args?: Record<string, unknown>) => db.rpc(id, fn, args) as Promise<T>,
       state: () => db.rpc(id, 'get_state') as Promise<State>,
       /** Compra um pacote e abre em seguida. */
-      openPack: async (kind: 'piloto' | 'peca', pack: string) => {
+      openPack: async (kind: 'piloto' | 'peca' | 'arma', pack: string) => {
         await db.rpc(id, 'buy_packs', { p_kind: kind, p_pack: pack, p_count: 1 })
         const { packs } = (await db.rpc(id, 'open_packs', { p_packs: [{ kind, pack }] })) as { packs: { items: ItemRow[] }[] }
         return packs[0]?.items ?? []

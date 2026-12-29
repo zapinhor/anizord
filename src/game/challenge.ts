@@ -3,7 +3,7 @@ import type { RobotBuild } from './robot'
 import { fromSnapshot, toSnapshot, type SnapshotSlot } from './snapshot'
 
 /** Um robô cabe folgado nisto. Link maior é lixo. */
-const MAX_LENGTH = 700
+const MAX_LENGTH = 1000
 const NAME = /^[A-Za-z0-9À-ÖØ-öø-ÿ .'-]{2,24}$/
 
 function toBase64Url(text: string): string {
@@ -19,7 +19,7 @@ function fromBase64Url(code: string): string {
 /** Robô escrito em um código curto para ir no link. */
 export function encodeChallenge(build: RobotBuild): string {
   const { name, slots } = toSnapshot(build)
-  return toBase64Url(JSON.stringify([name, ...SLOT_IDS.map((slot) => [slots[slot].pilot, slots[slot].pilotLevel, slots[slot].part, slots[slot].partLevel])]))
+  return toBase64Url(JSON.stringify([name, ...SLOT_IDS.map((slot) => [slots[slot].pilot, slots[slot].pilotLevel, slots[slot].part, slots[slot].partLevel, ...(slots[slot].weapon ? [slots[slot].weapon, slots[slot].weaponLevel] : [])])]))
 }
 
 /** Lê o código de um link. O link pode vir de qualquer um: tudo é conferido, e o que não puder lutar vira null. */
@@ -33,9 +33,10 @@ export function decodeChallenge(code: string): RobotBuild | null {
     const slots = {} as Record<SlotId, SnapshotSlot>
     for (const [index, slot] of SLOT_IDS.entries()) {
       const entry = entries[index]
-      if (!Array.isArray(entry) || entry.length !== 4) return null
-      const [pilot, pilotLevel, part, partLevel] = entry as [number, number, SnapshotSlot['part'], number]
-      slots[slot] = { pilot, pilotLevel, part, partLevel }
+      // Links de antes das armas têm só quatro valores por encaixe.
+      if (!Array.isArray(entry) || (entry.length !== 4 && entry.length !== 6)) return null
+      const [pilot, pilotLevel, part, partLevel, weapon, weaponLevel] = entry as [number, number, SnapshotSlot['part'], number, SnapshotSlot['weapon'], number | undefined]
+      slots[slot] = { pilot, pilotLevel, part, partLevel, ...(entry.length === 6 ? { weapon, weaponLevel } : {}) }
     }
     return fromSnapshot({ name, slots })
   } catch {

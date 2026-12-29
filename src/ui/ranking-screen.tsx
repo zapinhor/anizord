@@ -30,7 +30,7 @@ function PlayerRow({ player }: { player: RankedPlayer }) {
     <li className={`panel flex items-center gap-3 p-2 pr-3 ${player.mine ? 'outline-3 outline-energy' : ''}`}>
       <span className={`flex size-10 shrink-0 items-center justify-center rounded-lg font-display text-xl ${MEDAL[player.position - 1] ?? 'bg-night text-cream'}`}>{player.position}</span>
       <span className="halftone hidden size-16 shrink-0 items-center justify-center overflow-hidden rounded-lg min-[400px]:flex">
-        {build && <RobotArt sets={setsOf(build.parts)} label="" className="w-full" />}
+        {build && <RobotArt sets={setsOf(build.parts)} weapons={build.weapons} label="" className="w-full" />}
       </span>
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
         <span className="truncate text-lg">

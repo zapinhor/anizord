@@ -113,6 +113,8 @@ export const ERRORS: Readonly<Record<string, GameText>> = {
   'sugestao-repetida': { pt: 'Este personagem já está em votação, foi aprovado ou saiu dela há pouco.', en: 'This character is already being voted on, was approved, or left the vote recently.' },
   'robo-incompleto': { pt: 'O robô precisa de 5 pilotos e 5 peças.', en: 'The mecha needs 5 pilots and 5 parts.' },
   'piloto-repetido': { pt: 'O mesmo piloto não cabe em dois lugares.', en: 'The same pilot cannot be in two places.' },
+  'arma-invalida': { pt: 'Esta arma não cabe neste encaixe.', en: 'This weapon does not fit this slot.' },
+  'carga-excedida': { pt: 'Estas armas pesam mais do que o robô aguenta.', en: 'These weapons weigh more than the mecha can carry.' },
   'energia-excedida': { pt: 'Estes pilotos gastam mais energia do que o robô tem.', en: 'These pilots use more energy than the mecha has.' },
   'prazo-invalido': { pt: 'Escolha um dos prazos da lista.', en: 'Pick one of the listed durations.' },
   'limite-de-leiloes': { pt: 'Você já tem 5 leilões abertos.', en: 'You already have 5 open auctions.' },

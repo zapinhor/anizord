@@ -55,7 +55,7 @@ function Challenge({ rival, busy, onAccept }: { rival: RobotBuild; busy: boolean
   return (
     <div className="panel mx-auto max-w-xl overflow-hidden">
       <div className="halftone flex justify-center">
-        <RobotArt sets={setsOf(rival.parts)} label={rival.name} className="w-72 -scale-x-100" />
+        <RobotArt sets={setsOf(rival.parts)} weapons={rival.weapons} label={rival.name} className="w-72 -scale-x-100" />
       </div>
       <div className="flex flex-col gap-3 p-5">
         <h2 className="font-display text-3xl leading-tight">{t(FIGHT.challengeTitle)}</h2>
