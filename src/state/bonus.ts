@@ -29,7 +29,7 @@ function albumOf(items: readonly Item[], kind: Item['kind'], refs: readonly stri
   const levels = refs.map((ref) => items.reduce((best, item) => (item.kind === kind && item.ref === ref ? Math.max(best, item.level) : best), 0))
   const owned = levels.filter((level) => level > 0).length
   const level = Math.min(...levels)
-  return { levels, owned, medal: medalOf(owned, refs.length), level, bonus: level > 0 ? coins * 2 ** (level - 1) : 0 }
+  return { levels, owned, medal: medalOf(owned, refs.length), level, bonus: coins * level }
 }
 
 export const setAlbums = (items: readonly Item[]) =>

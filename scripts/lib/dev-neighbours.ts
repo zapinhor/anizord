@@ -40,6 +40,13 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
     await db.rpc(id, 'set_wish', { p_kind: 'peca', p_ref: 'farol:cabeca', p_on: true })
     neighbours.push({ id, items: items.slice(2) })
   }
+  // Uma troca já feita, para a aba Novidades ter o que mostrar.
+  const [, giver, taker] = neighbours
+  if (giver?.items[0] && taker?.items[0]) {
+    await db.rpc(giver.id, 'create_offer', { p_player: NAMES[2], p_give: [giver.items[0]], p_want: [taker.items[0]] })
+    const { rows } = await db.pg.query<{ id: string }>('select id from game.offer where receiver = $1', [taker.id])
+    await db.rpc(taker.id, 'answer_offer', { p_offer: rows[0]?.id, p_accept: true })
+  }
   return neighbours
 }
 

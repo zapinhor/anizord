@@ -15,7 +15,7 @@ create index wish_item on game.wish (kind, ref);
 alter table game.wish enable row level security;
 create index item_kind_ref on game.item (kind, ref);
 
--- O nível do bônus é o da carta mais fraca, contando a melhor cópia de cada uma. Cada nível dobra.
+-- O nível do bônus é o da carta mais fraca, contando a melhor cópia de cada uma.
 create function game.bonus_of(p_player uuid) returns integer
 language sql stable set search_path = '' as $$
   with best as (
@@ -30,18 +30,21 @@ language sql stable set search_path = '' as $$
     group by pilot.anime_id
     having count(*) = (select count(*) from game.pilot every where every.active and every.anime_id = pilot.anime_id)
   )
-  select coalesce(sum(coins * power(2, level - 1)), 0)::integer from whole
+  select coalesce(sum(coins * level), 0)::integer from whole
 $$;
 
+-- Só a melhor cópia de cada carta rende, senão a renda cresceria sem limite.
 create or replace function game.income_of(p_player uuid) returns integer
 language sql stable set search_path = '' as $$
+  with best as (
+    select kind, ref, max(level) as level from game.item where owner = p_player group by kind, ref
+  )
   select coalesce(sum(income.coins), 0)::integer + game.bonus_of(p_player)
-  from game.item
-  left join game.pilot on item.kind = 'piloto' and pilot.id::text = item.ref
-  join game.income on income.kind = item.kind
-    and income.level = item.level
+  from best
+  left join game.pilot on best.kind = 'piloto' and pilot.id::text = best.ref
+  join game.income on income.kind = best.kind
+    and income.level = best.level
     and income.rarity = coalesce(pilot.rarity, 'peca')
-  where item.owner = p_player
 $$;
 
 create or replace function game.begin_turn() returns uuid

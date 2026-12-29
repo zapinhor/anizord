@@ -17,6 +17,7 @@
     "db:catalog": "tsx scripts/build-catalog.ts",
     "db:audit": "tsx scripts/audit-fights.ts",
     "balance": "tsx scripts/balance.ts",
+    "balance:economy": "tsx scripts/economy.ts",
     "balance:campaign": "tsx scripts/campaign.ts"
   },
   "dependencies": {

@@ -49,6 +49,10 @@ describe('bônus de coleção', () => {
     const { rows } = await game.db.pg.query<{ bonus: number }>('select game.bonus_of($1) as bonus', [ana.id])
     expect(rows[0]?.bonus).toBe(bonus)
     expect(player.income).toBeGreaterThan(before + bonus)
+    // Cópia repetida ou de nível menor não rende de novo.
+    await ana.give('peca', 'farol:cabeca', 1)
+    await ana.give('peca', 'farol:cabeca', 2)
+    expect(await incomeOf(ana)).toBe(player.income)
   })
 })
 

@@ -20,7 +20,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'Ele puxa. Pesa duas toneladas.', en: 'He pulls. He weighs two tons.' },
     slots: [null],
     cycles: 1,
-    coins: 15,
+    coins: 8,
   },
   {
     id: 'entregar-pastel',
@@ -28,7 +28,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'Quente em 5 minutos ou o cliente chora.', en: 'Hot within 5 minutes or the customer cries.' },
     slots: ['velocidade', null],
     cycles: 1,
-    coins: 40,
+    coins: 20,
   },
   {
     id: 'segurar-elevador',
@@ -36,7 +36,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'O técnico vem na terça. Alguém precisa segurar até lá.', en: 'The repair crew comes on Tuesday. Someone has to hold it until then.' },
     slots: ['resistencia', null],
     cycles: 2,
-    coins: 70,
+    coins: 35,
   },
   {
     id: 'show-de-luzes',
@@ -44,7 +44,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'A padaria faz 30 anos e quer laser de verdade.', en: 'The bakery turns 30 and wants real lasers.' },
     slots: ['laser', 'magia'],
     cycles: 2,
-    coins: 95,
+    coins: 50,
   },
   {
     id: 'plantao-no-posto',
@@ -52,7 +52,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'Fila de torradeiras com febre.', en: 'A line of toasters with a fever.' },
     slots: ['cura', null, null],
     cycles: 3,
-    coins: 60,
+    coins: 30,
     prize: 'peca',
   },
   {
@@ -61,7 +61,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'Já tentaram conversar. Os pombos não assinaram nada.', en: 'They tried talking. The pigeons signed nothing.' },
     slots: ['maldicao', null],
     cycles: 3,
-    coins: 40,
+    coins: 20,
     prize: 'peca',
   },
   {
@@ -70,7 +70,7 @@ export const JOBS: readonly Job[] = [
     text: { pt: 'Tem piano. Não tem elevador.', en: 'There is a piano. There is no elevator.' },
     slots: ['ataque', 'resistencia', null],
     cycles: 4,
-    coins: 200,
+    coins: 100,
   },
   {
     id: 'barraca-de-recrutamento',

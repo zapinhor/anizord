@@ -11,9 +11,9 @@ export const RULES = {
   /** Ciclos que se acumulam sem o jogador entrar. */
   maxCycles: 6,
   startCoins: 400,
-  universePrice: 250,
-  mixedBoxPrice: 120,
-  setBoxPrice: 260,
+  universePrice: 400,
+  mixedBoxPrice: 200,
+  setBoxPrice: 420,
   partsPerBox: 3,
   winCoins: 18,
   loseCoins: 6,
@@ -28,9 +28,9 @@ export const RULES = {
   maxOpenAuctions: 5,
   maxOpenOffers: 10,
   maxItemsPerSide: 5,
-  /** Moedas por ciclo de quem tem o set ou o universo inteiro no nível 1. Cada nível dobra. */
-  setBonus: 10,
-  universeBonus: 25,
+  /** Moedas por ciclo de quem tem o set ou o universo inteiro, vezes o nível da carta mais fraca. */
+  setBonus: 5,
+  universeBonus: 10,
   maxWishes: 20,
   offerHours: 48,
   maxGigs: 2,
@@ -51,17 +51,20 @@ export const UNIVERSE_COUNT = [
   { count: 5, percent: 5 },
 ] as const
 
-const PILOT_INCOME: Readonly<Record<RarityId, number>> = { comum: 4, raro: 7, epico: 12, lendario: 25 }
-const PART_INCOME = 3
-/** Cada nível rende um pouco mais que as duas cartas que ele custou. */
-const LEVEL_INCOME = [1, 2.25, 5, 11, 24] as const
+/**
+ * Renda por ciclo. Só a melhor cópia de cada carta rende: se toda cópia rendesse,
+ * a renda compraria mais renda e cresceria sem limite. Cópias repetidas são para fundir.
+ */
+const PILOT_INCOME: Readonly<Record<RarityId, number>> = { comum: 2, raro: 3, epico: 5, lendario: 10 }
+const PILOT_LEVEL_INCOME = [1, 1.5, 2, 3, 4] as const
+const PART_INCOME = [1, 2, 3, 4, 6] as const
 
 export function pilotIncome(rarity: RarityId, level: number): number {
-  return Math.round(PILOT_INCOME[rarity] * (LEVEL_INCOME[level - 1] ?? 0))
+  return Math.round(PILOT_INCOME[rarity] * (PILOT_LEVEL_INCOME[level - 1] ?? 0))
 }
 
 export function partIncome(level: number): number {
-  return Math.round(PART_INCOME * (LEVEL_INCOME[level - 1] ?? 0))
+  return PART_INCOME[level - 1] ?? 0
 }
 
 export const LEVELS: readonly number[] = Array.from({ length: MAX_LEVEL }, (_, index) => index + 1)

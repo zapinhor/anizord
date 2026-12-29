@@ -3,6 +3,7 @@ import { partIncome, pilotIncome, RULES } from '@/data/economy'
 import { PILOT_BY_ID } from '@/data/pilots'
 import { parsePartRef } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
+import { totalBonus } from '@/state/bonus'
 import { openDb, robotSlots, type ItemRow, type State } from './helpers'
 
 let game: Awaited<ReturnType<typeof openDb>>
@@ -10,11 +11,16 @@ beforeAll(async () => {
   game = await openDb()
 })
 
-const incomeOf = (items: readonly ItemRow[]) =>
-  items.reduce((sum, item) => {
-    const pilot = PILOT_BY_ID.get(Number(item.ref))
-    return sum + (pilot && item.kind === 'piloto' ? pilotIncome(pilot.rarity, item.level) : partIncome(item.level))
-  }, 0)
+/** Só a melhor cópia de cada carta rende. */
+function incomeOf(items: readonly ItemRow[]): number {
+  const best = new Map<string, number>()
+  for (const { kind, ref, level } of items) {
+    const pilot = PILOT_BY_ID.get(Number(ref))
+    const coins = pilot && kind === 'piloto' ? pilotIncome(pilot.rarity, level) : partIncome(level)
+    best.set(`${kind}:${ref}`, Math.max(best.get(`${kind}:${ref}`) ?? 0, coins))
+  }
+  return [...best.values()].reduce((sum, coins) => sum + coins, 0)
+}
 
 describe('começo do jogo', () => {
   it('entrega 8 pilotos, 5 peças, moedas e um robô montado', async () => {
@@ -61,7 +67,7 @@ describe('ciclo de 4 horas', () => {
     await duda.call('open_box', { p_set: null })
     const { player } = await duda.state()
     expect(player.pending).toBe(before)
-    expect(player.income).toBe(before + 3 * partIncome(1))
+    expect(player.income).toBe(incomeOf((await duda.state()).items) + totalBonus((await duda.state()).items))
   })
 })
 

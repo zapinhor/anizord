@@ -24,7 +24,7 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     title: { pt: 'Primeiro ciclo', en: 'First cycle' },
     cards: [
       { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
-      { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Tudo o que você tem rende moedas por ciclo. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Everything you own makes coins each cycle. Up to {cycles} cycles are stored while you are away.' } },
+      { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away.' } },
       { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com um piloto e uma peça.', en: 'Each cycle also brings a box with one pilot and one part.' } },
       { id: 'loja', title: { pt: 'Universos e caixas', en: 'Universes and boxes' }, text: { pt: 'Um universo traz de 2 a 5 pilotos do mesmo anime. Uma caixa de peças traz 3 diferentes.', en: 'A universe gives 2 to 5 pilots from one anime. A part box gives 3 different parts.' } },
     ],
@@ -43,7 +43,7 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     cards: [
       { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. O máximo é {max}.', en: 'Two equal ones of the same level become one, a level higher. The top level is {max}.' } },
       { id: 'mistura', title: { pt: 'Três diferentes viram surpresa', en: 'Three different ones, one surprise' }, text: { pt: 'Três do mesmo tipo e nível viram um sorteado, um nível acima.', en: 'Three of the same kind and level become a random one, a level higher.' } },
-      { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Universo completo: +{universe}. Dobra a cada nível.', en: 'Full set: +{set} coins per cycle. Full universe: +{universe}. Doubles with each level.' } },
+      { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Universo completo: +{universe}. Cresce com o nível.', en: 'Full set: +{set} coins per cycle. Full universe: +{universe}. Grows with level.' } },
       { id: 'bicos', title: { pt: 'Bicos', en: 'Odd jobs' }, text: { pt: 'Piloto parado pode trabalhar por alguns ciclos e trazer moedas, peça ou outro piloto.', en: 'Idle pilots can work for a few cycles and bring coins, a part or another pilot.' } },
     ],
   },

@@ -23,7 +23,7 @@ export const COLLECTION = {
   bound: { pt: 'Não negociável', en: 'Not tradable' },
   boundNote: { pt: 'Itens iniciais e de prêmio não podem ser vendidos nem trocados.', en: 'Starter and prize items cannot be sold or traded.' },
   income: { pt: 'Rende {count} moedas por ciclo', en: 'Makes {count} coins per cycle' },
-  incomeLabel: { pt: 'Renda', en: 'Income' },
+  incomeLabel: { pt: 'Renda (só a melhor cópia)', en: 'Income (best copy only)' },
   incomeValue: { pt: '{count} por ciclo', en: '{count} per cycle' },
   power: { pt: 'Poder', en: 'Power' },
   bestSlot: { pt: 'Rende mais em', en: 'Best at' },

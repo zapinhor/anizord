@@ -3,7 +3,7 @@ import type { GameText } from '@/data/text'
 export const ALBUM = {
   bonus: { pt: 'Bônus: +{count} moedas por ciclo', en: 'Bonus: +{count} coins per cycle' },
   promise: { pt: 'Complete para ganhar +{count} moedas por ciclo.', en: 'Complete it to earn +{count} coins per cycle.' },
-  grow: { pt: 'O bônus dobra a cada nível que todas as cinco alcançam.', en: 'The bonus doubles with every level all five reach.' },
+  grow: { pt: 'O bônus é multiplicado pelo menor nível entre as cinco.', en: 'The bonus is multiplied by the lowest level among the five.' },
   nenhuma: { pt: 'Sem medalha', en: 'No medal' },
   bronze: { pt: 'Bronze', en: 'Bronze' },
   prata: { pt: 'Prata', en: 'Silver' },

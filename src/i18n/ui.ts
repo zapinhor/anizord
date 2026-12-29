@@ -101,3 +101,8 @@ export const ERRORS: Readonly<Record<string, GameText>> = {
   'versao-antiga': { pt: 'O jogo foi atualizado. Recarregue a página antes de lutar.', en: 'The game was updated. Reload the page before fighting.' },
   'desafio-invalido': { pt: 'Este link de desafio está quebrado. Peça outro para quem mandou.', en: 'This challenge link is broken. Ask your friend for a new one.' },
 }
+
+export const MISSING = {
+  title: { pt: 'Esta página não existe', en: 'This page does not exist' },
+  text: { pt: 'O robô procurou em tudo, inclusive embaixo do sofá.', en: 'The mecha looked everywhere, even under the couch.' },
+} as const satisfies Record<string, GameText>

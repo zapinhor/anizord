@@ -41,7 +41,7 @@ export function AuctionForm({ items, onCreated }: { items: readonly Item[]; onCr
         {stacks.length === 0 ? (
           <p className="text-soft">{t(AUCTIONS.nothing)}</p>
         ) : (
-          <ul className={ITEM_GRID}>
+          <ul className={`${ITEM_GRID} max-h-[26rem] overflow-y-auto p-1 lg:max-h-none lg:overflow-visible`}>
             {stacks.map(({ key, top, items: same }) => (
               <li key={key}>
                 <ItemCard item={top} count={same.length} selected={key === picked} onClick={() => setPicked(key === picked ? null : key)} />
