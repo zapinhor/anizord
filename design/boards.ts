@@ -11,6 +11,7 @@ import { partSvg, robotSvg, wholeSet } from '../src/render/svg'
 import { JokerArt } from '../src/ui/joker-art'
 import { button, coin, DISPLAY, icon, mixed, page, PANEL, phone, phoneNav, phoneTop, picture, STAGE } from './kit'
 import { placeBoards } from './places'
+import { systemBoards } from './systems'
 
 /** Gera as pranchetas do canvas "Anizord: robôs e telas" com o mesmo desenho do jogo. */
 const out = process.argv[2]
@@ -75,5 +76,5 @@ ${row('Níveis I a V', 'A moldura muda com o nível. Os pacotes só trazem níve
 ${row('Especiais', 'Não têm nível: mostram S e rendem um valor próprio.', EDITION_IDS.map((edition) => card(edition, partArt('guardiao', 'cabeca', edition), 'S', EDITIONS[edition].label.pt, `Rende ${EDITIONS[edition].partIncome} por ciclo`, edition)).join(''))}
 ${row('Coringas', 'O comum vale uma cópia. Os outros são raríssimos e só fundem com uma carta do nível exato.', [card('coringa', jokerArt(null), 'Comum', 'Coringa', 'Vale uma cópia', null), ...EDITION_IDS.map((edition) => card(edition, jokerArt(edition), EDITIONS[edition].label.pt, 'Coringa', `Funde com nível ${ROMAN[EDITIONS[edition].level - 1]}`, edition))].join(''))}`)
 
-const boards = { Cartas: cardsBoard, Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions, ...placeBoards }
+const boards = { Cartas: cardsBoard, Mechas: mechas, InicioNovo: home, EntrarNovo: login, LojaNova: shop, OficinaNova: workshop, LeiloesNovos: auctions, ...placeBoards, ...systemBoards }
 for (const [name, html] of Object.entries(boards)) writeFileSync(`${out}/project/${name}.dc.html`, html)

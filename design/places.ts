@@ -2,14 +2,12 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MEDAL_GROUPS } from '../src/data/medals'
 import { PILOT_PACKS } from '../src/data/packs'
-import { POSTS, type Post } from '../src/data/posts'
 import { SETS } from '../src/data/sets'
 import { SLOT_LABELS } from '../src/data/slots'
 import { STICKER_IDS, type StickerId } from '../src/data/stickers'
 import { GALAXIES, galaxySvg, skySvg, type UniverseId } from '../src/render/galaxy'
 import { robotSvg } from '../src/render/svg'
 import { MERCHANT_SETS } from '../src/ui/merchant'
-import { PostScene } from '../src/ui/post-scene'
 import { StickerArt } from '../src/ui/sticker'
 import { button, DISPLAY, icon, mixed, page, PANEL, phone, phoneNav, phoneTop, picture, STAGE } from './kit'
 
@@ -27,12 +25,6 @@ const universes = page('Anizord: universos', 1280, 800, `padding: 36px 56px; dis
 <div><h1 style="margin: 0; ${DISPLAY}; font-size: 34px; line-height: 1.1">Universos</h1><p style="margin: 4px 0 0; color: #C9BBC6">Um para cada poder e o Multiverso com todos. As cartas pulam para fora da galáxia.</p></div>
 <div style="display: grid; grid-template-columns: repeat(5, 192px); justify-content: space-between; row-gap: 32px">${PILOT_PACKS.map(({ id, label }) => universe(id, label.pt)).join('')}</div>`)
 
-const sceneOf = (id: Post['id']) => renderToStaticMarkup(createElement(PostScene, { id })).replace('<svg', '<svg width="352" height="198" style="display: block"')
-const progress = (percent: number) => `<div style="height: 16px; border-radius: 8px; background: #0D0916; overflow: hidden"><div style="width: ${percent}%; height: 16px; background: #FF8FD8"></div></div>`
-const posts = phone('Anizord: postos', `${phoneTop('Postos')}
-<main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 14px"><p style="margin: 0; color: #C9BBC6">Cada piloto no posto junta pontos por ciclo. Barra cheia vira prêmio.</p>${POSTS.map((post, index) => `<section style="${PANEL}; flex: none; overflow: hidden"><div style="position: relative">${sceneOf(post.id)}<h2 style="position: absolute; left: 10px; top: 10px; margin: 0; padding: 3px 12px; background: #FFF0D2; color: #181324; border: 3px solid #0D0916; border-radius: 8px; ${DISPLAY}; font-size: 21px">${post.name.pt}</h2></div><div style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">${progress([75, 40, 15][index] ?? 0)}<div style="display: flex; justify-content: space-between"><span>${post.goal} pontos</span><span style="color: #FFC01C">${['Caixa geral', 'Multiverso', 'Coringa'][index]}</span></div></div></section>`).join('')}</main>
-${phoneNav('Menu')}`)
-
 const offers = [['guardiao', 'cabeca', '150'], ['relampago', 'pernas', '150'], ['farol', 'tronco', '290'], ['espectro', 'bracoEsquerdo', '150']] as const
 const scrapyard = phone('Anizord: sucataria', `${phoneTop('Sucataria')}
 <main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px; display: flex; flex-direction: column; gap: 14px"><section style="${STAGE}; border: 3px solid #0D0916; border-radius: 14px; color: #181324; display: flex; align-items: center; gap: 6px; padding: 8px 12px 0 4px">${robotSvg(MERCHANT_SETS, 'width="176" height="176" role="img" aria-label="Robô vendedor feito de sucata"')}<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; ${DISPLAY}; font-size: 23px">Zé Rebimboca</h2><p style="margin: 0; padding: 10px 12px; background: #fff; border: 3px solid #0D0916; border-radius: 12px; font-weight: 700">Caiu de um caminhão. O caminhão era meu.</p></div></section><p style="margin: 0; color: #FFC01C">Carga nova em 1h 21min</p><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px">${offers.map(([set, slot, price]) => `<section style="${PANEL}; padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px">${icon(set, slot, 104)}<h3 style="margin: 0; font-size: 16px; font-weight: 700; text-align: center">${SLOT_LABELS[slot].pt} ${SETS[set].label.pt}</h3>${button(`Comprar por ${price}`, '#FFC01C', '#181324', 'min-height: 44px; width: 100%; box-sizing: border-box; padding: 0 6px; font-size: 16px')}</section>`).join('')}</div></main>
@@ -49,4 +41,4 @@ const chat = phone('Anizord: amigos', `${phoneTop('Amigos')}
 <main style="flex: 1; min-height: 0; overflow: hidden; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 14px"><section style="${PANEL}; flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 12px"><div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; ${DISPLAY}; font-size: 23px">Bolacha</h2>${button('Propor troca', '#FFC01C', '#181324', 'min-height: 44px; font-size: 16px')}</div>${bubble('Oi! Vi que você tem um Perfurador repetido. Troca comigo?', false)}<div>${sticker(STICKER_IDS[0], 140)}</div>${bubble('Troco sim!', true)}<div style="align-self: flex-end">${sticker('fechado', 140)}</div></section><section style="${PANEL}; padding: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; justify-items: center">${STICKER_IDS.slice(0, 8).map((id) => sticker(id, 76)).join('')}</section></main>
 ${phoneNav('Menu')}`)
 
-export const placeBoards = { Universos: universes, Postos: posts, Sucataria: scrapyard, Perfil: profile, Amigos: chat }
+export const placeBoards = { Universos: universes, Sucataria: scrapyard, Perfil: profile, Amigos: chat }
