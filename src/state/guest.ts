@@ -55,6 +55,7 @@ const newItem = (kind: Item['kind'], ref: string): Item => ({
   ref,
   level: 1,
   bound: true,
+  locked: false,
   busy: null,
 })
 
@@ -135,11 +136,14 @@ export function guestState(): GameState {
       losses: save.losses,
       pilotWins: save.pilotWins,
       paidFightsLeft: 0,
+      boxes: 0,
     },
-    items: save.items.map((item) => ({ ...item, busy: used.has(item.id) ? 'robo' : null })),
+    items: save.items.map((item) => ({ ...item, locked: false, busy: used.has(item.id) ? 'robo' : null })),
     robot: { name: save.name, slots: save.slots },
     campaign: save.campaign,
     offersWaiting: 0,
+    wishes: [],
+    gigs: [],
   }
 }
 

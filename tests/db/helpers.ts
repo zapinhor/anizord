@@ -8,17 +8,20 @@ export interface ItemRow {
   ref: string
   level: number
   bound: boolean
-  busy: 'leilao' | 'robo' | null
+  locked: boolean
+  busy: 'leilao' | 'robo' | 'bico' | null
 }
 
 export interface State {
   nextCycleAt: number
   now: number
-  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number }
+  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number }
   items: ItemRow[]
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
   campaign: number[]
   offersWaiting: number
+  wishes: { kind: string; ref: string }[]
+  gigs: { id: string; job: string; level: number; endsAt: number }[]
 }
 
 /** Banco novo com o relógio na mão do teste. */

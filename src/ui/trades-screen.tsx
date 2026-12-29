@@ -15,13 +15,14 @@ import { ConfirmButton } from './confirm-button'
 import { ItemFace } from './item-card'
 import { Screen } from './screen'
 import { Tabs } from './tabs'
+import { duration, useServerNow } from './time'
 import { TradeForm } from './trade-form'
 import { useAction } from './use-action'
 import { useRemote } from './use-remote'
 
 type View = 'recebidas' | 'enviadas' | 'nova'
 
-const STATUS: Readonly<Record<Offer['status'], GameText>> = { aberta: TRADES.open, aceita: TRADES.accepted, recusada: TRADES.declined, cancelada: TRADES.cancelled }
+const STATUS: Readonly<Record<Offer['status'], GameText>> = { aberta: TRADES.open, aceita: TRADES.accepted, recusada: TRADES.declined, cancelada: TRADES.cancelled, vencida: TRADES.expired, respondida: TRADES.answered }
 
 function Side({ title, items }: { title: string; items: readonly Item[] }) {
   return (
@@ -38,8 +39,17 @@ function Side({ title, items }: { title: string; items: readonly Item[] }) {
   )
 }
 
-function OfferCard({ offer, busy, onAnswer, onCancel }: { offer: Offer; busy: boolean; onAnswer: (accept: boolean) => void; onCancel: () => void }) {
+interface OfferCardProps {
+  readonly offer: Offer
+  readonly busy: boolean
+  readonly onAnswer: (accept: boolean) => void
+  readonly onCounter: () => void
+  readonly onCancel: () => void
+}
+
+function OfferCard({ offer, busy, onAnswer, onCounter, onCancel }: OfferCardProps) {
   const { t } = useLang()
+  const left = offer.expiresAt - useServerNow()
   const open = offer.status === 'aberta'
   return (
     <li className="panel flex flex-col gap-4 p-4">
@@ -51,6 +61,10 @@ function OfferCard({ offer, busy, onAnswer, onCancel }: { offer: Offer; busy: bo
         <Side title={t(TRADES.give)} items={offer.give} />
         <Side title={t(TRADES.get)} items={offer.get} />
       </div>
+      <p className="flex flex-wrap gap-x-4 font-semibold">
+        {offer.counter && <span className="text-energy">{t(TRADES.counter)}</span>}
+        {open && <span className="text-soft tabular-nums">{t(TRADES.expires, { time: duration(left) })}</span>}
+      </p>
       {open && !offer.valid && <p className="font-semibold text-alert">{t(TRADES.invalid)}</p>}
       {open && (
         <div className="flex flex-wrap gap-3">
@@ -61,6 +75,9 @@ function OfferCard({ offer, busy, onAnswer, onCancel }: { offer: Offer; busy: bo
           ) : (
             <>
               <ConfirmButton tone="energy" label={t(TRADES.accept)} sure={t(TRADES.acceptSure)} disabled={busy || !offer.valid} onConfirm={() => onAnswer(true)} />
+              <Button tone="cream" disabled={busy} onClick={onCounter}>
+                {t(TRADES.makeCounter)}
+              </Button>
               <Button tone="plain" disabled={busy} onClick={() => onAnswer(false)}>
                 {t(TRADES.decline)}
               </Button>
@@ -78,6 +95,7 @@ function Trades({ items }: { items: readonly Item[] }) {
   const { t } = useLang()
   const partner = useSearchParams().get('com') ?? ''
   const [view, setView] = useState<View>(partner ? 'nova' : 'recebidas')
+  const [counter, setCounter] = useState<Offer | null>(null)
   const [note, setNote] = useState<string | null>(null)
   const { data, error: loadError, reload } = useRemote(loadOffers)
   const { run, busy, error } = useAction()
@@ -101,6 +119,7 @@ function Trades({ items }: { items: readonly Item[] }) {
         value={view}
         onChange={(next) => {
           setView(next)
+          setCounter(null)
           setNote(null)
         }}
         options={[
@@ -117,10 +136,13 @@ function Trades({ items }: { items: readonly Item[] }) {
       <ErrorNote error={error ?? loadError} />
       {view === 'nova' ? (
         <TradeForm
+          key={counter?.id ?? 'nova'}
           items={items}
-          partner={partner}
+          partner={counter?.other ?? partner}
+          counter={counter}
           onSent={(name) => {
             setView('enviadas')
+            setCounter(null)
             setNote(t(TRADES.sentNote, { name }))
             void reload()
           }}
@@ -137,6 +159,11 @@ function Trades({ items }: { items: readonly Item[] }) {
               offer={offer}
               busy={busy}
               onAnswer={(accept) => change(() => rpc('answer_offer', { p_offer: offer.id, p_accept: accept }), accept ? t(TRADES.done) : undefined)}
+              onCounter={() => {
+                setCounter(offer)
+                setView('nova')
+                setNote(null)
+              }}
               onCancel={() => change(() => rpc('cancel_offer', { p_offer: offer.id }))}
             />
           ))}

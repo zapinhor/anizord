@@ -29,7 +29,7 @@ const GROUPS: readonly { readonly label: GameText; readonly entries: readonly En
     label: NAV.collectionGroup,
     entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
   },
-  { label: NAV.playGroup, entries: [FIGHT, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
+  { label: NAV.playGroup, entries: [FIGHT, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
   {
     label: NAV.communityGroup,
     entries: [

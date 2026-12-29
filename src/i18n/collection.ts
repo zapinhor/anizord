@@ -62,7 +62,7 @@ export const SHOP = {
 export const FUSION = {
   ready: { pt: 'Pares prontos', en: 'Pairs ready' },
   readyText: { pt: 'Dois iguais do mesmo nível viram o mesmo item, um nível acima.', en: 'Two equal items of the same level become the same item, one level up.' },
-  noPairs: { pt: 'Nenhum par livre ainda. Itens no robô ou em leilão não entram.', en: 'No free pairs yet. Items on the mecha or in auction do not count.' },
+  noPairs: { pt: 'Nenhum par livre ainda. Itens no robô, em leilão, em bico ou travados não entram.', en: 'No free pairs yet. Items on the mecha, in auction, at work or locked do not count.' },
   fusePair: { pt: 'Fundir par', en: 'Fuse pair' },
   mix: { pt: 'Misturar três', en: 'Mix three' },
   mixText: { pt: 'Três diferentes do mesmo tipo e nível viram um sorteado, um nível acima.', en: 'Three different ones of the same kind and level become a random one, one level up.' },

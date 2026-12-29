@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
+import { useState } from 'react'
 import { GAME_NAME } from '@/config'
 import { RULES } from '@/data/economy'
 import { OPPONENTS } from '@/data/opponents'
 import { SLOT_IDS } from '@/data/slots'
 import { ACCOUNT, HOME } from '@/i18n/account'
+import { BOX, GIGS } from '@/i18n/systems'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
@@ -15,6 +17,7 @@ import { buildOf } from '@/state/robot-items'
 import { act, playAsGuest, refresh, useSession } from '@/state/session'
 import { ErrorNote, Panel, Steps } from './bits'
 import { Button, LinkButton } from './button'
+import { openingOf, Reveal, type Opening } from './reveal'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
 import { duration, useServerNow } from './time'
@@ -48,10 +51,42 @@ function CyclePanel({ game }: { game: GameState }) {
   )
 }
 
+function BoxPanel({ game }: { game: GameState }) {
+  const { t } = useLang()
+  const { run, busy, error } = useAction()
+  const [opening, setOpening] = useState<Opening | null>(null)
+  const { boxes } = game.player
+  const open = () =>
+    void run(async () => {
+      const { items } = await act(() => rpc('open_cycle_box', {}))
+      setOpening(openingOf(items, game.items))
+    })
+  return (
+    <Panel title={t(BOX.title)} className="flex flex-col gap-3">
+      <p className="text-soft">{t(BOX.text, { count: RULES.maxCycles })}</p>
+      <ErrorNote error={error} />
+      <Button tone="gold" disabled={busy || boxes <= 0} onClick={open}>
+        {boxes > 0 ? t(BOX.open, { count: boxes }) : t(BOX.empty)}
+      </Button>
+      {opening && (
+        <Reveal key={opening.items[0]?.id} title={t(BOX.title)} opening={opening} onClose={() => setOpening(null)}>
+          {boxes > 0 && (
+            <Button tone="gold" disabled={busy} onClick={open}>
+              {t(BOX.open, { count: boxes })}
+            </Button>
+          )}
+        </Reveal>
+      )}
+    </Panel>
+  )
+}
+
 function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const { t } = useLang()
   const build = buildOf(game)
   const sets = build ? (Object.fromEntries(SLOT_IDS.map((slot) => [slot, build.parts[slot].set])) as SetBySlot) : null
+  const now = useServerNow()
+  const jobsDone = game.gigs.filter(({ endsAt }) => endsAt <= now).length
   const next = OPPONENTS.find(({ stage }) => !game.campaign.includes(stage))
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
@@ -69,6 +104,12 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
       </section>
       <div className="flex flex-col gap-4">
         {!guest && <CyclePanel game={game} />}
+        {!guest && <BoxPanel game={game} />}
+        {jobsDone > 0 && (
+          <Link href="/bicos/" className="panel flex min-h-12 items-center p-4 text-lg font-bold text-energy">
+            {t(GIGS.waiting, { count: jobsDone })}
+          </Link>
+        )}
         <Panel title={t(HOME.nextOpponent)} className="flex flex-col gap-2">
           {next ? (
             <>

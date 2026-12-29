@@ -4,7 +4,7 @@ import { SLOT_IDS, type SlotId } from '@/data/slots'
 import type { Item } from '@/net/types'
 import { draftBuild, isSameDraft, issuesOf, NAME_RULE, placePart, placePilot, type Draft } from '@/state/draft'
 
-const item = (id: string, kind: Item['kind'], ref: string, level = 1): Item => ({ id, kind, ref, level, bound: false, busy: null })
+const item = (id: string, kind: Item['kind'], ref: string, level = 1): Item => ({ id, kind, ref, level, bound: false, locked: false, busy: null })
 const cheap = PILOTS.filter(({ rarity }) => rarity === 'comum').slice(0, 6)
 const pilots = cheap.map((pilot, index) => item(`p${index}`, 'piloto', String(pilot.id)))
 const parts = SLOT_IDS.map((slot) => item(`m-${slot}`, 'peca', `farol:${slot}`))

@@ -5,6 +5,8 @@ const PATHS = {
   caixa: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
   fusao: 'M5 4v5l7 5 7-5V4M12 14v7M8 18l4 3 4-3',
   punho: 'M5 10V6h3v4M8 10V5h4v5M12 10V5h4v5M16 10V7h3v7l-3 6H8l-3-5v-5h7v4',
+  maleta: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16M12 12v3',
+  ajuda: 'M12 3a9 9 0 1 0 .1 0zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.5v.5',
   taca: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8',
   troca: 'M4 8h13l-4-4M20 16H7l4 4',
   martelo: 'M10 5l6 6M7 8l6 6M12 3l7 7M9 12l-6 6 3 3 6-6M14 21h7',

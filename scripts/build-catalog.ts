@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { ANIMES } from '../src/data/animes'
 import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
 import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, UNIVERSE_COUNT } from '../src/data/economy'
+import { JOBS } from '../src/data/jobs'
 import { OPPONENTS } from '../src/data/opponents'
 import { PILOTS } from '../src/data/pilots'
 import { RARITY_IDS } from '../src/data/rarities'
@@ -12,11 +13,13 @@ import { toSnapshot } from '../src/game/snapshot'
 
 const FILE = fileURLToPath(new URL('../db/catalog.sql', import.meta.url))
 
-const quote = (value: string | number) => (typeof value === 'number' ? String(value) : `'${value.replaceAll("'", "''")}'`)
-const rows = (lines: readonly (readonly (string | number)[])[]) =>
+type Cell = string | number | null
+
+const quote = (value: Cell) => (value === null ? 'null' : typeof value === 'number' ? String(value) : `'${value.replaceAll("'", "''")}'`)
+const rows = (lines: readonly (readonly Cell[])[]) =>
   lines.map((line) => `  (${line.map(quote).join(', ')})`).join(',\n')
 
-function upsert(table: string, columns: readonly string[], keys: readonly string[], lines: readonly (readonly (string | number)[])[]): string {
+function upsert(table: string, columns: readonly string[], keys: readonly string[], lines: readonly (readonly Cell[])[]): string {
   const rest = columns.filter((column) => !keys.includes(column))
   const update = rest.length > 0 ? `do update set ${rest.map((column) => `${column} = excluded.${column}`).join(', ')}` : 'do nothing'
   return `insert into ${table} (${columns.join(', ')}) values\n${rows(lines)}\non conflict (${keys.join(', ')}) ${update};`
@@ -44,7 +47,7 @@ export function catalogSql(): string {
     upsert('game.anime', ['id', 'label'], ['id'], ANIMES.map(({ id, label }) => [id, label])),
     upsert(
       'game.pilot',
-      ['id', 'anime_id', 'name', 'rarity', 'cost', 'torso_bonus', 'weight'],
+      ['id', 'anime_id', 'name', 'rarity', 'cost', 'torso_bonus', 'weight', 'class'],
       ['id'],
       PILOTS.map((pilot) => [
         pilot.id,
@@ -54,12 +57,14 @@ export function catalogSql(): string {
         pilot.cost,
         ENERGY.torsoBonus[pilot.rarity],
         RARITY_WEIGHT[pilot.rarity],
+        pilot.classId,
       ]),
     ),
     `update game.pilot set active = id in (${PILOTS.map(({ id }) => id).join(', ')});`,
     upsert('game.part', ['ref', 'set_id', 'slot'], ['ref'], parts),
     upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
     upsert('game.universe_count', ['count', 'percent'], ['count'], UNIVERSE_COUNT.map(({ count, percent }) => [count, percent])),
+    upsert('game.job', ['id', 'coins', 'cycles', 'prize', 'slots'], ['id'], JOBS.map(({ id, coins, cycles, prize, slots }) => [id, coins, cycles, prize ?? null, JSON.stringify(slots)])),
     upsert('game.auction_hours', ['hours'], ['hours'], AUCTION_HOURS.map((hours) => [hours])),
     upsert(
       'game.npc',

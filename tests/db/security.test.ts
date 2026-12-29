@@ -4,9 +4,10 @@ import { catalogSql } from '../../scripts/build-catalog'
 import { openDb } from './helpers'
 
 const PLAYER_FUNCTIONS = [
-  'answer_offer', 'cancel_auction', 'cancel_offer', 'claim_cycle', 'create_auction', 'create_offer', 'finish_fight',
-  'fuse', 'get_market', 'get_offers', 'get_ranking', 'get_state', 'open_box', 'open_universe', 'place_bid',
-  'save_robot', 'start_fight', 'start_game', 'view_player',
+  'answer_offer', 'cancel_auction', 'cancel_gig', 'cancel_offer', 'claim_cycle', 'counter_offer', 'create_auction', 'create_offer',
+  'finish_fight', 'finish_gig', 'fuse', 'get_card', 'get_market', 'get_offers', 'get_ranking', 'get_state', 'open_box',
+  'open_cycle_box', 'open_universe', 'place_bid', 'save_robot', 'set_lock', 'set_wish', 'start_fight', 'start_game', 'start_gig',
+  'view_player',
 ]
 
 let game: Awaited<ReturnType<typeof openDb>>

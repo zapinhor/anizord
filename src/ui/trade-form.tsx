@@ -5,16 +5,26 @@ import { RULES } from '@/data/economy'
 import { TRADES } from '@/i18n/market'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
-import type { Item, OtherPlayer } from '@/net/types'
+import type { CardRef, Item, Offer, OtherPlayer } from '@/net/types'
 import { isFree, stacksOf } from '@/state/items'
-import { act } from '@/state/session'
+import { act, useSession } from '@/state/session'
 import { ErrorNote, Panel } from './bits'
 import { Button } from './button'
 import { ItemCard } from './item-card'
 import { TextField } from './text-field'
 import { useAction } from './use-action'
 
-function PickList({ title, items, picked, onChange }: { title: string; items: readonly Item[]; picked: readonly string[]; onChange: (ids: readonly string[]) => void }) {
+interface PickListProps {
+  readonly title: string
+  readonly items: readonly Item[]
+  /** Desejos de quem vai receber estes itens, e o que escrever neles. */
+  readonly wishes: readonly CardRef[]
+  readonly wishLabel: string
+  readonly picked: readonly string[]
+  readonly onChange: (ids: readonly string[]) => void
+}
+
+function PickList({ title, items, wishes, wishLabel, picked, onChange }: PickListProps) {
   const { t } = useLang()
   return (
     <Panel title={`${title} (${picked.length}/${RULES.maxItemsPerSide})`} className="flex flex-col gap-3">
@@ -29,6 +39,7 @@ function PickList({ title, items, picked, onChange }: { title: string; items: re
                 <li key={item.id}>
                   <ItemCard
                     item={item}
+                    note={wishes.some(({ kind, ref }) => kind === item.kind && ref === item.ref) ? wishLabel : undefined}
                     selected={selected}
                     disabled={!selected && picked.length >= RULES.maxItemsPerSide}
                     onClick={() => onChange(selected ? picked.filter((id) => id !== item.id) : [...picked, item.id])}
@@ -43,20 +54,36 @@ function PickList({ title, items, picked, onChange }: { title: string; items: re
   )
 }
 
+interface TradeFormProps {
+  readonly items: readonly Item[]
+  readonly partner: string
+  /** Proposta que está sendo respondida: começa com os mesmos itens. */
+  readonly counter: Offer | null
+  readonly onSent: (name: string) => void
+}
+
 /** Monta uma proposta: procura o outro piloto e escolhe itens dos dois lados. */
-export function TradeForm({ items, partner, onSent }: { items: readonly Item[]; partner: string; onSent: (name: string) => void }) {
+export function TradeForm({ items, partner, counter, onSent }: TradeFormProps) {
   const { t } = useLang()
+  const { game } = useSession()
   const { run, busy, error } = useAction()
   const [name, setName] = useState(partner)
   const [other, setOther] = useState<OtherPlayer | null>(null)
   const [give, setGive] = useState<readonly string[]>([])
   const [want, setWant] = useState<readonly string[]>([])
 
+  const mine = items.filter((item) => isFree(item) && !item.bound)
+
   const search = (who: string) =>
     run(async () => {
       setOther(null)
       setWant([])
-      setOther(await rpc('view_player', { p_name: who }))
+      const found = await rpc('view_player', { p_name: who })
+      setOther(found)
+      if (counter) {
+        setGive(counter.give.flatMap(({ id }) => (mine.some((item) => item.id === id) ? [id] : [])))
+        setWant(counter.get.flatMap(({ id }) => (found.items.some((item) => item.id === id) ? [id] : [])))
+      }
     })
   useEffect(() => {
     if (!partner) return
@@ -71,29 +98,35 @@ export function TradeForm({ items, partner, onSent }: { items: readonly Item[]; 
   }
   const send = (to: string) =>
     void run(async () => {
-      await act(() => rpc('create_offer', { p_player: to, p_give: give, p_want: want }))
+      await act(() => (counter ? rpc('counter_offer', { p_offer: counter.id, p_give: give, p_want: want }) : rpc('create_offer', { p_player: to, p_give: give, p_want: want })))
       onSent(to)
     })
 
   return (
     <div className="flex flex-col gap-4">
-      <form onSubmit={submit} className="panel flex flex-wrap items-end gap-3 p-4">
-        <TextField label={t(TRADES.who)} value={name} onChange={setName} minLength={3} maxLength={16} autoComplete="off" required className="min-w-52 flex-1" />
-        <Button type="submit" disabled={busy}>
-          {t(TRADES.search)}
-        </Button>
-        <p className="w-full text-soft">{t(TRADES.whoNote)}</p>
-      </form>
+      {counter ? (
+        <p className="text-lg">{t(TRADES.counterNote, { name: counter.other })}</p>
+      ) : (
+        <form onSubmit={submit} className="panel flex flex-wrap items-end gap-3 p-4">
+          <TextField label={t(TRADES.who)} value={name} onChange={setName} minLength={3} maxLength={16} autoComplete="off" required className="min-w-52 flex-1" />
+          <Button type="submit" disabled={busy}>
+            {t(TRADES.search)}
+          </Button>
+          <p className="w-full text-soft">{t(TRADES.whoNote)}</p>
+        </form>
+      )}
       <ErrorNote error={error} />
       {other && (
         <>
-          <p>{t(TRADES.pickLimit)}</p>
+          <p>
+            {t(TRADES.pickLimit)} <span className="text-soft">{t(TRADES.wishNote)}</span>
+          </p>
           <div className="grid gap-4 lg:grid-cols-2">
-            <PickList title={`${t(TRADES.give)}: ${t(TRADES.myItems).toLowerCase()}`} items={items.filter((item) => isFree(item) && !item.bound)} picked={give} onChange={setGive} />
-            <PickList title={`${t(TRADES.get)}: ${t(TRADES.theirItems, { name: other.name })}`} items={other.items} picked={want} onChange={setWant} />
+            <PickList title={`${t(TRADES.give)}: ${t(TRADES.myItems).toLowerCase()}`} items={mine} wishes={other.wishes} wishLabel={t(TRADES.theyWant)} picked={give} onChange={setGive} />
+            <PickList title={`${t(TRADES.get)}: ${t(TRADES.theirItems, { name: other.name })}`} items={other.items} wishes={game?.wishes ?? []} wishLabel={t(TRADES.youWant)} picked={want} onChange={setWant} />
           </div>
           <Button tone="energy" disabled={busy || give.length === 0 || want.length === 0} onClick={() => send(other.name)} className="self-start">
-            {t(TRADES.send)}
+            {t(counter ? TRADES.sendCounter : TRADES.send)}
           </Button>
         </>
       )}

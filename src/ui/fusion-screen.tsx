@@ -26,7 +26,7 @@ function Fusion({ items }: { items: readonly Item[] }) {
   const [picked, setPicked] = useState<readonly string[]>([])
   const [opening, setOpening] = useState<Opening | null>(null)
 
-  const usable = items.filter((item) => isFree(item) && item.level < MAX_LEVEL)
+  const usable = items.filter((item) => isFree(item) && !item.locked && item.level < MAX_LEVEL)
   const pairs = stacksOf(usable).filter((stack) => stack.items.length > 1)
   const chosen = picked.flatMap((id) => usable.find((item) => item.id === id) ?? [])
   const first = chosen[0]

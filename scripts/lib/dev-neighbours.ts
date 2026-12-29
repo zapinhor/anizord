@@ -37,6 +37,7 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
     ]
     await db.rpc(id, 'create_auction', { p_item: items[0], p_price: 120 + index * 80, p_hours: 4 })
     await db.rpc(id, 'create_auction', { p_item: items[1], p_price: 40, p_hours: 12 })
+    await db.rpc(id, 'set_wish', { p_kind: 'peca', p_ref: 'farol:cabeca', p_on: true })
     neighbours.push({ id, items: items.slice(2) })
   }
   return neighbours

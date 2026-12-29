@@ -28,6 +28,12 @@ export const RULES = {
   maxOpenAuctions: 5,
   maxOpenOffers: 10,
   maxItemsPerSide: 5,
+  /** Moedas por ciclo de quem tem o set ou o universo inteiro no nível 1. Cada nível dobra. */
+  setBonus: 10,
+  universeBonus: 25,
+  maxWishes: 20,
+  offerHours: 48,
+  maxGigs: 2,
   campaignBaseCoins: 80,
   campaignStepCoins: 20,
 } as const

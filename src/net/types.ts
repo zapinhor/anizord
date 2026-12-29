@@ -12,7 +12,26 @@ export interface Item {
   readonly level: number
   /** Item inicial ou de prêmio: não pode ser vendido nem trocado. */
   readonly bound: boolean
-  readonly busy: 'leilao' | 'robo' | null
+  /** Travado: ninguém pode pedir em troca, e não entra em fusão. */
+  readonly locked: boolean
+  readonly busy: 'leilao' | 'robo' | 'bico' | null
+}
+
+/** Carta sem dono definido: o que se deseja ou procura. */
+export type CardRef = Pick<Item, 'kind' | 'ref'>
+
+export interface Gig {
+  readonly id: string
+  readonly job: string
+  readonly level: number
+  readonly endsAt: number
+}
+
+export interface CardInfo {
+  readonly have: number
+  readonly want: number
+  readonly owners: readonly { readonly name: string; readonly level: number }[]
+  readonly wishers: readonly string[]
 }
 
 export interface PlayerInfo {
@@ -25,6 +44,8 @@ export interface PlayerInfo {
   readonly losses: number
   readonly pilotWins: number
   readonly paidFightsLeft: number
+  /** Caixas do ciclo guardadas. */
+  readonly boxes: number
 }
 
 export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string }>>
@@ -38,6 +59,8 @@ export interface GameState {
   readonly robot: { readonly name: string; readonly slots: Partial<SlotItems> }
   readonly campaign: readonly number[]
   readonly offersWaiting: number
+  readonly wishes: readonly CardRef[]
+  readonly gigs: readonly Gig[]
 }
 
 export interface Drawn {
@@ -66,9 +89,12 @@ export interface Offer {
   readonly other: string
   readonly give: readonly Item[]
   readonly get: readonly Item[]
-  readonly status: 'aberta' | 'aceita' | 'recusada' | 'cancelada'
+  readonly status: 'aberta' | 'aceita' | 'recusada' | 'cancelada' | 'vencida' | 'respondida'
+  /** Resposta a uma proposta anterior. */
+  readonly counter: boolean
   readonly valid: boolean
   readonly createdAt: number
+  readonly expiresAt: number
 }
 
 export interface FightStart {
@@ -117,6 +143,7 @@ export interface OtherPlayer {
   readonly trophies: number
   readonly robot: RobotSnapshot | null
   readonly items: readonly Item[]
+  readonly wishes: readonly CardRef[]
 }
 
 /** Funções do banco que o navegador pode chamar: argumentos e resposta. */
@@ -127,6 +154,13 @@ export interface Rpc {
   open_universe: [{ p_anime: number }, Drawn]
   open_box: [{ p_set: SetId | null }, Drawn]
   fuse: [{ p_items: readonly string[] }, Drawn]
+  open_cycle_box: [Record<string, never>, Drawn]
+  set_lock: [{ p_item: string; p_locked: boolean }, null]
+  set_wish: [{ p_kind: ItemKind; p_ref: string; p_on: boolean }, null]
+  get_card: [{ p_kind: ItemKind; p_ref: string }, CardInfo]
+  start_gig: [{ p_job: string; p_items: readonly string[] }, null]
+  finish_gig: [{ p_gig: string }, Drawn & { readonly coins: number }]
+  cancel_gig: [{ p_gig: string }, null]
   save_robot: [{ p_name: string; p_slots: SlotItems }, RobotSnapshot]
   create_auction: [{ p_item: string; p_price: number; p_hours: number }, null]
   place_bid: [{ p_auction: string; p_amount: number }, null]
@@ -135,6 +169,7 @@ export interface Rpc {
   create_offer: [{ p_player: string; p_give: readonly string[]; p_want: readonly string[] }, null]
   answer_offer: [{ p_offer: string; p_accept: boolean }, null]
   cancel_offer: [{ p_offer: string }, null]
+  counter_offer: [{ p_offer: string; p_give: readonly string[]; p_want: readonly string[] }, null]
   get_offers: [Record<string, never>, readonly Offer[]]
   start_fight: [{ p_stage: number | null }, FightStart]
   finish_fight: [{ p_fight: string; p_won: boolean }, FightReward]

@@ -9,12 +9,18 @@ import { SET_IDS, SETS, STAT_IDS, STAT_LABELS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
 import { partStats } from '@/game/parts'
 import { COLLECTION } from '@/i18n/collection'
+import { CARD } from '@/i18n/systems'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
-import { incomeOf, isFree, knownOf, nameOf, type Stack } from '@/state/items'
-import { Dialog } from './bits'
-import { LinkButton } from './button'
+import { rpc } from '@/net/rpc'
+import type { CardRef, Item } from '@/net/types'
+import { incomeOf, isFree, knownOf, nameOf } from '@/state/items'
+import { act, useSession } from '@/state/session'
+import { Dialog, ErrorNote } from './bits'
+import { Button, LinkButton } from './button'
+import { CardMarket } from './card-market'
 import { ItemFace } from './item-card'
+import { useAction } from './use-action'
 
 function Fact({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -27,9 +33,40 @@ function Fact({ label, children }: { label: string; children: ReactNode }) {
 
 export const percentOf = (value: number) => Math.round(value * 1000) / 10
 
-export function ItemDetails({ stack, onClose }: { stack: Stack; onClose: () => void }) {
+/** Trava ou destrava todas as cópias iguais de uma vez. */
+function LockButton({ items }: { items: readonly Item[] }) {
   const { t } = useLang()
-  const { top, items } = stack
+  const { run, busy, error } = useAction()
+  const locked = items.every((item) => item.locked)
+  const change = () =>
+    void run(() =>
+      act(async () => {
+        for (const item of items) if (item.locked === locked) await rpc('set_lock', { p_item: item.id, p_locked: !locked })
+      }),
+    )
+  return (
+    <div className="flex flex-col gap-2">
+      <ErrorNote error={error} />
+      <Button tone={locked ? 'gold' : 'plain'} disabled={busy} onClick={change} className="self-start">
+        {t(locked ? CARD.unlock : CARD.lock)}
+      </Button>
+      <p className="text-soft">{t(CARD.lockNote)}</p>
+    </div>
+  )
+}
+
+interface ItemDetailsProps {
+  readonly card: CardRef
+  /** Cópias iguais, do mesmo nível. Vazio quando a pessoa ainda não tem a carta. */
+  readonly items: readonly Item[]
+  readonly onClose: () => void
+}
+
+export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
+  const { t } = useLang()
+  const { phase } = useSession()
+  const top = items[0] ?? { ...card, level: 1 }
+  const lockable = items.filter(({ busy, bound }) => busy !== 'leilao' && !bound)
   const known = knownOf(top)
   if (!known) return null
   const free = items.filter(isFree)
@@ -38,8 +75,8 @@ export function ItemDetails({ stack, onClose }: { stack: Stack; onClose: () => v
   return (
     <Dialog title={t(nameOf(top))} onClose={onClose}>
       <div className="grid gap-5 sm:grid-cols-[12rem_minmax(0,1fr)]">
-        <div className="mx-auto w-44 sm:w-full">
-          <ItemFace item={top} count={items.length} />
+        <div className="mx-auto w-44 self-start sm:w-full">
+          <ItemFace item={top} count={items.length} note={items.length === 0 ? t(CARD.notOwned) : undefined} />
         </div>
         <div className="flex flex-col gap-4">
           <dl>
@@ -84,15 +121,21 @@ export function ItemDetails({ stack, onClose }: { stack: Stack; onClose: () => v
           )}
           {items.some(({ bound }) => bound) && <p className="text-soft">{t(COLLECTION.boundNote)}</p>}
           <div className="flex flex-wrap gap-3">
-            <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>
+            {items.length > 0 && <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>}
             {free.length > 1 && (
               <LinkButton href="/fundir/" tone="energy">
                 {t(NAV.fuse)}
               </LinkButton>
             )}
           </div>
+          {phase === 'conta' && lockable.length > 0 && <LockButton items={lockable} />}
         </div>
       </div>
+      {phase === 'conta' && (
+        <div className="mt-5">
+          <CardMarket card={card} />
+        </div>
+      )}
     </Dialog>
   )
 }
