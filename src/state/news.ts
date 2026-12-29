@@ -51,6 +51,7 @@ export function newsLine(entry: FeedEntry): NewsLine | null {
     const { packs, cards } = openedIn(entry)
     return packs.length > 0 && cards.length > 0 ? { text: NEWS.pacote, values: { player }, item: packNames(packs) } : null
   }
+  if (kind === 'prestigio') return typeof data.level === 'number' ? { text: NEWS.prestigio, values: { player, level: data.level }, item: null } : null
   if (kind === 'campeonato') {
     const league = leagueOf(Number(data.league))
     return league ? { text: NEWS.campeonato, values: { player }, item: league.name } : null

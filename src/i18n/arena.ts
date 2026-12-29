@@ -40,7 +40,7 @@ export const CUP_TEXT = {
   guests: { pt: 'Às vezes o rival é o robô de outro jogador da mesma liga.', en: "Sometimes the rival is another player's mecha from the same league." },
   champion: { pt: 'Você é campeão da temporada!', en: 'You are the season champion!' },
   promoted: { pt: 'Liga vencida!', en: 'League beaten!' },
-  promotedText: { pt: 'Você passou da {league}. O prêmio está em "Para abrir", na Loja.', en: 'You beat the {league}. Your prize is in "Ready to open" in the Shop.' },
+  promotedText: { pt: 'Você passou da {league}. Os pacotes estão em "Para abrir", na Loja, e os kits já são seus.', en: 'You beat the {league}. Your packs are in "Ready to open" in the Shop, and the kits are already yours.' },
   open: { pt: 'Abrir na Loja', en: 'Open in the Shop' },
   ended: { pt: 'Fim da sequência. Vitórias: {count}', en: 'End of the run. Wins: {count}' },
   going: { pt: 'Vitórias que faltam para vencer a liga: {count}', en: 'Wins left to beat the league: {count}' },

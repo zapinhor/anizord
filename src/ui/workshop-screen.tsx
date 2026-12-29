@@ -40,7 +40,7 @@ function Workshop({ game }: { game: GameState }) {
   // O tronco não leva arma.
   const kind = picked === 'arma' && !armSlot ? 'peca' : picked
   const usable = game.items.filter(({ busy: use }) => use !== 'leilao')
-  const build = draftBuild(draft, usable)
+  const build = draftBuild(draft, usable, game.prestige.perks)
   const crew = build && crewOf(build)
   const issues = issuesOf(build)
   const energy = crew && energyUse(crew)
@@ -156,7 +156,7 @@ function Workshop({ game }: { game: GameState }) {
           </ul>
         </div>
       </div>
-      {build && crew && <WorkshopStats build={build} saved={draftBuild(saved, usable)} />}
+      {build && crew && <WorkshopStats build={build} saved={draftBuild(saved, usable, game.prestige.perks)} />}
     </div>
   )
 }

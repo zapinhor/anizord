@@ -23,6 +23,14 @@ describe('link de desafio', () => {
     expect(decodeChallenge(encodeChallenge(cheat))).toBeNull()
   })
 
+  it('leva os kits e o prestígio, e recusa bônus impossível', () => {
+    const better = { ...robot, parts: { ...robot.parts, tronco: { ...robot.parts.tronco, tune: 6 }, cabeca: { ...robot.parts.cabeca, tune: 2 } }, boost: { mao: 10, energia: 4 } }
+    expect(decodeChallenge(encodeChallenge(better))).toEqual(better)
+    expect(decodeChallenge(encodeChallenge({ ...better, boost: { mao: 500 } }))).toBeNull()
+    expect(decodeChallenge(encodeChallenge({ ...better, parts: { ...better.parts, tronco: { ...better.parts.tronco, tune: 50 } } }))).toBeNull()
+    for (const extras of [[], [0, 0, 0, 0, 0, 0], [-2, 0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1.5, 0], ['x', 0, 0, 0, 0, 0, 0], 'x']) expect(decodeChallenge(pack([...unpack(), extras]))).toBeNull()
+  })
+
   it.each(['', 'x', '%%%', 'a'.repeat(701), pack(null), pack({}), pack(['Nome']), pack('texto')])('recusa código estranho: %j', (code) => {
     expect(decodeChallenge(code)).toBeNull()
   })

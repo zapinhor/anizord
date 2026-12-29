@@ -65,7 +65,10 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
               <LinkButton href="/lutar/">{t(HOME.face)}</LinkButton>
             </>
           ) : (
-            <p>{t(HOME.campaignDone)}</p>
+            <>
+              <p>{t(HOME.campaignDone)}</p>
+              {!guest && game.prestige.level < RULES.maxPrestige && <LinkButton href="/prestigio/">{t(NAV.prestige)}</LinkButton>}
+            </>
           )}
         </Panel>
         <Panel title={t(HOME.newPilot)} className="flex flex-col gap-3">

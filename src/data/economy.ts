@@ -51,6 +51,17 @@ export const RULES = {
   guessesPerCycle: 3,
   tuneStep: 3,
   maxTune: 10,
+  /** Kits de ferramentas: quanto cada um melhora a carta (em %, no mesmo limite dos palpites), preço e compras por dia. */
+  kitStep: 2,
+  kitPrice: 300,
+  kitsPerDay: 3,
+  /** Prestígio: quantas vezes dá para recomeçar a campanha, pontos de cada vez, níveis por melhoria e o preço de redistribuir. */
+  maxPrestige: 10,
+  prestigePoints: 3,
+  perkMax: 5,
+  perkResetPrice: 2000,
+  /** Quanto os rivais da campanha ficam mais fortes a cada recomeço, em %. */
+  prestigeRival: 2,
   startTrophies: 1000,
   auctionFeePercent: 5,
   auctionMinPrice: 10,

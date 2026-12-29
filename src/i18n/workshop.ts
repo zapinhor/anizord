@@ -30,6 +30,7 @@ export const WORKSHOP = {
   dodge: { pt: 'Esquiva', en: 'Dodge' },
   speed: { pt: 'Velocidade', en: 'Speed' },
   tempo: { pt: 'Ritmo', en: 'Tempo' },
+  charge: { pt: 'Carga da fusão', en: 'Fusion charge' },
   weapons: { pt: 'Armas', en: 'Weapons' },
   perSecond: { pt: '{count} de dano por segundo', en: '{count} damage per second' },
   matchPilot: { pt: 'piloto +{percent}%', en: 'pilot +{percent}%' },

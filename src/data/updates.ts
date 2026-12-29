@@ -11,6 +11,16 @@ export interface Update {
 export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-29',
+    title: { pt: 'Prestígio e kits', en: 'Prestige and kits' },
+    notes: [
+      { pt: 'Kits de ataque, casco e energia melhoram uma arma, um tronco ou uma cabeça para sempre, até 10%.', en: 'Attack, hull and energy kits improve a weapon, a torso or a head forever, up to 10%.' },
+      { pt: 'Cada fase da campanha dá um kit na primeira vitória. Quem já tinha vencido fases recebeu os kits delas.', en: 'Each campaign stage gives a kit on the first win. If you had already beaten stages, you received their kits.' },
+      { pt: 'Kits também vêm nos prêmios do campeonato e podem ser comprados com moedas do jogo, até 3 por dia.', en: 'Kits also come in championship prizes and can be bought with game coins, up to 3 a day.' },
+      { pt: 'Prestígio: vença a campanha inteira, recomece contra rivais mais fortes e ganhe pontos para bônus permanentes.', en: 'Prestige: beat the whole campaign, start over against stronger rivals and earn points for permanent bonuses.' },
+    ],
+  },
+  {
+    date: '2026-12-29',
     title: { pt: 'Campeonato, série de vitórias e palpites', en: 'Championship, win streaks and predictions' },
     notes: [
       { pt: 'Campeonato: cinco ligas e lutas em sequência até você perder. Quem vence a liga sobe na hora e leva pacotes e coringa.', en: 'Championship: five leagues and back-to-back fights until you lose. Beat a league to move up at once and take packs and a joker.' },

@@ -28,6 +28,7 @@ const ROWS: readonly Row[] = [
   { label: WORKSHOP.dodge, value: ({ dodge }) => percentOf(dodge), unit: '%' },
   { label: WORKSHOP.speed, value: ({ speed }) => Math.round(speed * 10) / 10, unit: ' m/s' },
   { label: WORKSHOP.tempo, value: ({ haste }) => percentOf(haste), unit: '%' },
+  { label: WORKSHOP.charge, value: ({ fusionRate }) => percentOf(fusionRate), unit: '%' },
 ]
 
 /** Números da montagem, com a diferença para o robô que está salvo. */

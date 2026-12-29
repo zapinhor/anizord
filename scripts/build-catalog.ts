@@ -14,6 +14,7 @@ import { JOBS } from '../src/data/jobs'
 import { MEDALS } from '../src/data/medals'
 import { OPPONENTS } from '../src/data/opponents'
 import { PART_PACKS, partWeights } from '../src/data/packs'
+import { BOOST_IDS, PERK_IDS, PERKS } from '../src/data/prestige'
 import { PILOTS } from '../src/data/pilots'
 import { RARITY_IDS } from '../src/data/rarities'
 import { PART_REFS, parsePartRef } from '../src/data/sets'
@@ -24,9 +25,9 @@ import { toSnapshot } from '../src/game/snapshot'
 
 const FILE = fileURLToPath(new URL('../db/catalog.sql', import.meta.url))
 
-type Cell = string | number | null
+type Cell = string | number | boolean | null
 
-const quote = (value: Cell) => (value === null ? 'null' : typeof value === 'number' ? String(value) : `'${value.replaceAll("'", "''")}'`)
+const quote = (value: Cell) => (value === null ? 'null' : typeof value !== 'string' ? String(value) : `'${value.replaceAll("'", "''")}'`)
 const rows = (lines: readonly (readonly Cell[])[]) =>
   lines.map((line) => `  (${line.map(quote).join(', ')})`).join(',\n')
 
@@ -58,6 +59,7 @@ export function catalogSql(): string {
       ['loadPerLevel', LOAD.perLevel],
       ['battleVersion', BATTLE_VERSION],
     ]),
+    upsert('game.perk', ['id', 'step', 'combat'], ['id'], PERK_IDS.map((id) => [id, PERKS[id].step, BOOST_IDS.some((boost) => boost === id)])),
     upsert('game.anime', ['id', 'label'], ['id'], ANIMES.map(({ id, label }) => [id, label])),
     upsert(
       'game.pilot',

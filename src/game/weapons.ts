@@ -4,6 +4,7 @@ import type { EditionId } from '@/data/editions'
 import { levelFactor } from '@/data/levels'
 import { TOUCH, type Touch } from '@/data/moves'
 import { FISTS, LOAD, MOUNT_OF, WEAPON_AFFINITY, WEAPON_LEVEL, WEAPON_MATCH, WEAPON_SLOTS, WEAPONS, type WeaponId, type WeaponInfo, type WeaponSlot } from '@/data/weapons'
+import { boosted, type Boost } from './boost'
 import type { RobotParts } from './parts'
 
 /** Arma presa no robô. */
@@ -12,7 +13,7 @@ export interface RobotWeapon {
   readonly level: number
   /** Só muda a pintura. Quem define a força é o nível. */
   readonly edition?: EditionId | null
-  /** Afinação ganha nos palpites, em % a mais de força. */
+  /** Afinação dos palpites e dos kits, em % a mais de força. */
   readonly tune?: number
 }
 
@@ -54,7 +55,7 @@ export interface Operator {
 }
 
 /** Armas do robô. Mão vazia vira punho; costas e base vazias não fazem nada. */
-export function armedWeapons(weapons: RobotWeapons, torso: SetId, operatorOf: (slot: WeaponSlot) => Operator): ArmedWeapon[] {
+export function armedWeapons(weapons: RobotWeapons, torso: SetId, operatorOf: (slot: WeaponSlot) => Operator, boost?: Boost): ArmedWeapon[] {
   return WEAPON_SLOTS.flatMap((slot) => {
     const weapon = weapons[slot]
     if (!weapon && MOUNT_OF[slot] !== 'mao') return []
@@ -62,7 +63,7 @@ export function armedWeapons(weapons: RobotWeapons, torso: SetId, operatorOf: (s
     const { classId, quality } = operatorOf(slot)
     const touch = TOUCH[classId]
     const match = weapon ? 1 + (info.power === classId ? WEAPON_MATCH : 0) + (info.paint === torso ? WEAPON_AFFINITY : 0) : 1
-    return [{ slot, id: weapon?.id ?? null, info, power: quality * match * levelFactor(WEAPON_LEVEL, weapon?.level ?? 1) * (1 + (weapon?.tune ?? 0) / 100) * (touch.damage ?? 1), rate: touch.rate ?? 1, touch }]
+    return [{ slot, id: weapon?.id ?? null, info, power: quality * match * levelFactor(WEAPON_LEVEL, weapon?.level ?? 1) * (1 + (weapon?.tune ?? 0) / 100) * boosted(boost, MOUNT_OF[slot]) * (touch.damage ?? 1), rate: touch.rate ?? 1, touch }]
   })
 }
 

@@ -2,6 +2,7 @@
 
 import { CUP, leagueOf, type CupPrize } from '@/data/cup'
 import { RULES } from '@/data/economy'
+import { KITS } from '@/data/kits'
 import { cupBuild } from '@/game/cup-build'
 import { summarizeBattle } from '@/game/battle/summary'
 import { CUP_TEXT } from '@/i18n/arena'
@@ -19,6 +20,7 @@ import { Button, LinkButton } from './button'
 import { FightResult } from './fight-result'
 import { NavIcon } from './icons'
 import { JokerArt } from './joker-art'
+import { KitArt } from './kit-art'
 import { PackArt } from './pack-art'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
@@ -36,9 +38,9 @@ function Prizes({ prize }: { prize: readonly CupPrize[] }) {
     <ul className="flex flex-wrap gap-4">
       {prize.map((one) => (
         <li key={`${one.kind}:${one.pack}`} className="flex items-center gap-2 font-bold">
-          <span className="w-12 shrink-0">{one.kind === 'coringa' ? <JokerArt edition={null} className="w-full rounded-lg" /> : <PackArt look={lookOf(one)} />}</span>
+          <span className="w-12 shrink-0">{one.kind === 'coringa' ? <JokerArt edition={null} className="w-full rounded-lg" /> : one.kind === 'kit' ? <KitArt kit={one.pack} className="w-full" /> : <PackArt look={lookOf(one)} />}</span>
           <span>
-            {one.count}× {t(one.kind === 'coringa' ? CUP_TEXT.joker : packLabel(one))}
+            {one.count}× {t(one.kind === 'coringa' ? CUP_TEXT.joker : one.kind === 'kit' ? KITS[one.pack].label : packLabel(one))}
           </span>
         </li>
       ))}

@@ -4,7 +4,7 @@ import type { RarityId } from './rarities'
 /** Números gerais do jogo. Tempos em segundos, distâncias em metros da arena. */
 
 /** Suba a cada mudança que altere o resultado de uma luta com a mesma seed. */
-export const BATTLE_VERSION = 4
+export const BATTLE_VERSION = 5
 
 export const ENERGY = {
   base: 14,

@@ -1,5 +1,7 @@
+import type { Perks } from '@/data/prestige'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
 import { MOUNT_OF, WEAPON_SLOTS, type WeaponSlot } from '@/data/weapons'
+import { boostOf } from '@/game/boost'
 import { autoName } from '@/game/naming'
 import type { RobotBuild } from '@/game/robot'
 import { checkBuild, crewOf, type BuildIssue } from '@/game/robot'
@@ -46,7 +48,7 @@ export function placeWeapon(draft: Draft, slot: WeaponSlot, id: string | null): 
 }
 
 /** Robô da montagem, mesmo que ainda não possa lutar. Null se faltar item. */
-export function draftBuild(draft: Draft, items: readonly Item[]): RobotBuild | null {
+export function draftBuild(draft: Draft, items: readonly Item[], perks: Perks): RobotBuild | null {
   const pilots = {} as Record<SlotId, number>
   const levels = {} as Record<SlotId, number>
   const parts = {} as Record<SlotId, RobotBuild['parts'][SlotId]>
@@ -57,7 +59,7 @@ export function draftBuild(draft: Draft, items: readonly Item[]): RobotBuild | n
     if (!pilot || !part || who?.kind !== 'piloto' || what?.kind !== 'peca') return null
     pilots[slot] = who.pilot.id
     levels[slot] = pilot.level
-    parts[slot] = { set: what.set, level: part.level, edition: part.edition }
+    parts[slot] = { set: what.set, level: part.level, edition: part.edition, ...(part.tune ? { tune: part.tune } : {}) }
   }
   const weapons: Partial<Record<WeaponSlot, RobotWeapon>> = {}
   for (const slot of WEAPON_SLOTS) {
@@ -65,7 +67,8 @@ export function draftBuild(draft: Draft, items: readonly Item[]): RobotBuild | n
     const known = item && knownOf(item)
     if (item && known?.kind === 'arma') weapons[slot] = { id: known.id, level: item.level, edition: item.edition, ...(item.tune ? { tune: item.tune } : {}) }
   }
-  return { name: draft.name, pilots, levels, parts, weapons }
+  const boost = boostOf(perks)
+  return { name: draft.name, pilots, levels, parts, weapons, ...(Object.keys(boost).length > 0 ? { boost } : {}) }
 }
 
 export const issuesOf = (build: RobotBuild | null): BuildIssue[] => (build ? checkBuild(build) : [])

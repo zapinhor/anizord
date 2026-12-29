@@ -2,7 +2,9 @@ import type { CupPrize } from '@/data/cup'
 import type { EditionId } from '@/data/editions'
 import type { PackRef } from '@/data/packs'
 import type { CosmeticKind, Look } from '@/data/cosmetics'
+import type { KitId } from '@/data/kits'
 import type { MedalStat } from '@/data/medals'
+import type { Perks, PerkId } from '@/data/prestige'
 import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
 
@@ -16,7 +18,7 @@ export interface Item {
   readonly kind: ItemKind
   readonly ref: string
   readonly level: number
-  /** Afinação da arma: % a mais de força, ganha nos palpites. */
+  /** % a mais, dos palpites (só arma) e dos kits: força da arma, casco do tronco ou fusão da cabeça. */
   readonly tune?: number
   /** Carta brilhante: arte laminada e renda maior. Ausente no modo visitante, que não abre pacotes. */
   readonly special?: boolean
@@ -109,7 +111,19 @@ export interface GameState {
   /** O que o robô parado ganhou neste ciclo de quem lutou contra ele e perdeu. */
   readonly defense: { readonly count: number; readonly coins: number }
   readonly cupRunsLeft: number
+  readonly prestige: Prestige
+  /** Kits de ferramentas guardados e quantos ainda dá para comprar hoje. */
+  readonly kits: Partial<Readonly<Record<KitId, number>>>
+  readonly kitsLeft: number
   readonly guessesLeft: number
+}
+
+export interface Prestige {
+  /** Quantas vezes a campanha recomeçou. */
+  readonly level: number
+  /** Pontos livres para a árvore. */
+  readonly points: number
+  readonly perks: Perks
 }
 
 export interface PostState {
@@ -209,6 +223,8 @@ export interface FightReward {
   readonly streak?: number
   /** Esta vitória completou uma série e deu uma coroa. */
   readonly crown?: boolean
+  /** Kit da primeira vitória numa fase da campanha. */
+  readonly kit?: KitId
   readonly cup?: CupResult
 }
 
@@ -285,11 +301,12 @@ export interface RankedPlayer {
   readonly losses: number
   readonly mine: boolean
   readonly look: Look
+  readonly prestige: number
   readonly robot: RobotSnapshot | null
 }
 
 export interface FeedEntry {
-  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca' | 'roleta' | 'comite' | 'campeonato'
+  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca' | 'roleta' | 'comite' | 'campeonato' | 'prestigio'
   readonly player: string
   readonly data: Readonly<Record<string, unknown>>
   readonly at: number
@@ -441,6 +458,11 @@ export interface Rpc {
   get_guess: [Record<string, never>, Guess]
   place_guess: [{ p_guess: string; p_item: string; p_pick: Side }, { readonly seed: number; readonly version: number }]
   finish_guess: [{ p_guess: string; p_winner: Side }, GuessResult]
+  buy_kits: [{ p_kit: KitId; p_count: number }, null]
+  use_kits: [{ p_item: string; p_count: number }, { readonly tune: number; readonly used: number }]
+  start_prestige: [Record<string, never>, { readonly level: number }]
+  add_perk: [{ p_perk: PerkId }, null]
+  reset_perks: [Record<string, never>, null]
   get_ranking: [Record<string, never>, Ranking]
   view_player: [{ p_name: string }, OtherPlayer]
   get_notices: [Record<string, never>, readonly Notice[]]

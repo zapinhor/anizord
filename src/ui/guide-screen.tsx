@@ -33,6 +33,8 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   defesa: { coins: RULES.defenseCoins, limit: RULES.paidDefensesPerCycle },
   campeonato: { leagues: CUP.length, runs: RULES.cupRunsPerDay },
   palpite: { step: RULES.tuneStep, max: RULES.maxTune },
+  kits: { step: RULES.kitStep, max: RULES.maxTune },
+  prestigio: { points: RULES.prestigePoints, rival: RULES.prestigeRival },
   troca: { side: RULES.maxItemsPerSide, hours: RULES.offerHours },
   leilao: { fee: RULES.auctionFeePercent },
   perfil: { showcase: RULES.showcaseSize },

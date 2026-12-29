@@ -13,6 +13,7 @@ import { ErrorNote } from './bits'
 import { LinkButton } from './button'
 import { FeedList } from './feed-list'
 import { PlayerName } from './player-name'
+import { PrestigeTag } from './prestige-tag'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
 import { Skeleton } from './skeleton'
@@ -33,8 +34,11 @@ function PlayerRow({ player }: { player: RankedPlayer }) {
         {build && <RobotArt sets={setsOf(build.parts)} weapons={build.weapons} label="" className="w-full" />}
       </span>
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-        <span className="truncate text-lg">
-          <PlayerName name={player.name} look={player.look} />
+        <span className="flex items-center gap-2 text-lg">
+          <span className="truncate">
+            <PlayerName name={player.name} look={player.look} />
+          </span>
+          <PrestigeTag level={player.prestige} />
         </span>
         <span className="font-semibold text-gold tabular-nums">{t(UI.trophies, { count: player.trophies })}</span>
         <span className="text-sm text-soft">{t(RANKING.record, { wins: player.wins, losses: player.losses })}</span>

@@ -4,12 +4,12 @@ import { catalogSql } from '../../scripts/build-catalog'
 import { openDb } from './helpers'
 
 const PLAYER_FUNCTIONS = [
-  'answer_friend', 'answer_offer', 'ask_friend', 'block_player', 'buy_bazaar', 'buy_cosmetic', 'buy_packs', 'cancel_auction', 'cancel_gig',
+  'add_perk', 'answer_friend', 'answer_offer', 'ask_friend', 'block_player', 'buy_bazaar', 'buy_cosmetic', 'buy_kits', 'buy_packs', 'cancel_auction', 'cancel_gig',
   'cancel_offer', 'claim_cycle', 'claim_post', 'counter_offer', 'create_auction', 'create_offer', 'drop_friend', 'finish_fight',
   'finish_gig', 'finish_guess', 'fuse', 'fuse_all', 'get_bazaar', 'get_card', 'get_chat', 'get_cup', 'get_feed', 'get_friends', 'get_guess', 'get_ledger',
   'get_market', 'get_notices', 'get_offers', 'get_profile', 'get_proposals', 'get_pulse', 'get_ranking', 'get_rival', 'get_state', 'open_packs', 'place_bid', 'place_guess',
-  'react_proposal', 'read_notices', 'save_profile', 'save_robot', 'send_message', 'set_auto_bid', 'set_lock', 'set_look', 'set_post', 'set_wish',
-  'skip_rival', 'spin_wheel', 'start_cup', 'start_fight', 'start_game', 'start_gig', 'suggest_candidate', 'view_player', 'vote_proposal',
+  'react_proposal', 'read_notices', 'reset_perks', 'save_profile', 'save_robot', 'send_message', 'set_auto_bid', 'set_lock', 'set_look', 'set_post', 'set_wish',
+  'skip_rival', 'spin_wheel', 'start_cup', 'start_fight', 'start_game', 'start_gig', 'start_prestige', 'suggest_candidate', 'use_kits', 'view_player', 'vote_proposal',
 ]
 
 let game: Awaited<ReturnType<typeof openDb>>

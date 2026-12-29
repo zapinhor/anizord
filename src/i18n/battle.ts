@@ -45,7 +45,7 @@ export const REASONS: Readonly<Record<EndReason, GameText>> = {
 export const FIGHT = {
   title: { pt: 'Lutar', en: 'Fight' },
   campaign: { pt: 'Campanha', en: 'Campaign' },
-  campaignText: { pt: 'Dez oponentes, um de cada vez. A primeira vitória em cada fase paga moedas.', en: 'Ten opponents, one at a time. The first win on each stage pays coins.' },
+  campaignText: { pt: 'Dez oponentes, um de cada vez. A primeira vitória em cada fase paga moedas e um kit.', en: 'Ten opponents, one at a time. The first win on each stage pays coins and a kit.' },
   campaignTextGuest: { pt: 'Dez oponentes, um de cada vez. Vença um para liberar o próximo.', en: 'Ten opponents, one at a time. Beat one to unlock the next.' },
   ranked: { pt: 'Luta de ranking', en: 'Ranked fight' },
   rankedText: { pt: 'Contra o robô de um jogador com troféus parecidos. {left} lutas ainda pagam moedas neste ciclo.', en: "Against the mecha of a player with similar trophies. {left} fights still pay coins this cycle." },

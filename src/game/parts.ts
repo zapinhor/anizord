@@ -11,6 +11,8 @@ export interface RobotPart {
   readonly edition?: EditionId | null
   readonly set: SetId
   readonly level: number
+  /** Melhora dos kits, em %: casco no tronco, barra de fusão na cabeça. */
+  readonly tune?: number
 }
 
 export type RobotParts = Readonly<Record<SlotId, RobotPart>>

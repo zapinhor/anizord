@@ -14,6 +14,7 @@ import { COMMITTEE } from '@/i18n/committee'
 import { TRADES } from '@/i18n/market'
 import { NOTICES } from '@/i18n/social'
 import { NAV, UI } from '@/i18n/ui'
+import { KIT_TEXT, PRESTIGE } from '@/i18n/upgrades'
 import { useLang } from '@/i18n/use-lang'
 import { fusionCount } from '@/state/fusion'
 import { useLoading } from '@/state/loading'
@@ -39,9 +40,9 @@ const FIGHT: Entry = { href: '/lutar/', label: NAV.fight, icon: 'punho' }
 const GROUPS: readonly { readonly label: GameText; readonly entries: readonly Entry[] }[] = [
   {
     label: NAV.collectionGroup,
-    entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/sucataria/', label: NAV.bazaar, icon: 'sucata' }, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
+    entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/sucataria/', label: NAV.bazaar, icon: 'sucata' }, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }, { href: '/kits/', label: NAV.kits, icon: 'ferramentas' }],
   },
-  { label: NAV.playGroup, entries: [FIGHT, { href: '/campeonato/', label: NAV.cup, icon: 'coroa' }, { href: '/palpites/', label: NAV.guesses, icon: 'alvo' }, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/postos/', label: NAV.posts, icon: 'posto' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
+  { label: NAV.playGroup, entries: [FIGHT, { href: '/campeonato/', label: NAV.cup, icon: 'coroa' }, { href: '/palpites/', label: NAV.guesses, icon: 'alvo' }, { href: '/prestigio/', label: NAV.prestige, icon: 'prestigio' }, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/postos/', label: NAV.posts, icon: 'posto' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
   {
     label: NAV.communityGroup,
     entries: [
@@ -64,13 +65,13 @@ function useWaiting() {
   const fusions = useMemo(() => (items ? fusionCount(items) : 0), [items])
   const mine = phase === 'conta' ? game : null
   const trades = useOpenTrades()
-  return { trades: mine ? trades : 0, fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0, runs: mine?.cupRunsLeft ?? 0, guesses: mine?.guessesLeft ?? 0 }
+  return { trades: mine ? trades : 0, fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0, runs: mine?.cupRunsLeft ?? 0, guesses: mine?.guessesLeft ?? 0, kits: Object.values(mine?.kits ?? {}).reduce((sum, count) => sum + count, 0), points: mine?.prestige.points ?? 0 }
 }
 
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const { fusions, packs, social, posts, votes, trades, runs, guesses } = useWaiting()
+  const { fusions, packs, social, posts, votes, trades, runs, guesses, kits, points } = useWaiting()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -91,6 +92,8 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
                 {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="ml-auto" />}
                 {entry.href === '/campeonato/' && <Badge count={runs} text={CUP_TEXT.waiting} className="ml-auto" />}
                 {entry.href === '/palpites/' && <Badge count={guesses} text={GUESS_TEXT.waiting} className="ml-auto" />}
+                {entry.href === '/kits/' && <Badge count={kits} text={KIT_TEXT.waiting} className="ml-auto" />}
+                {entry.href === '/prestigio/' && <Badge count={points} text={PRESTIGE.waiting} className="ml-auto" />}
                 {entry.href === '/postos/' && <Badge count={posts} text={POST.waiting} className="ml-auto" />}
                 {entry.href === '/comite/' && <Badge count={votes} text={COMMITTEE.waiting} className="ml-auto" />}
                 {entry.href === '/trocas/' && <Badge count={trades} text={TRADES.waiting} className="ml-auto" />}

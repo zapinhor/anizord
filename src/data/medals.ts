@@ -20,6 +20,7 @@ export const MEDAL_GROUPS = {
   pacotes: { name: { pt: 'Big bang', en: 'Big bang' }, text: { pt: 'Universos e caixas abertos: {goal}', en: 'Universes and boxes opened: {goal}' }, goals: [10, 50, 200, 1000] },
   vitorias: { name: { pt: 'Punho de aço', en: 'Steel fist' }, text: { pt: 'Vitórias no ranking: {goal}', en: 'Ranked wins: {goal}' }, goals: [5, 25, 100, 500] },
   campanha: { name: { pt: 'Contra a segunda-feira', en: 'Against Monday' }, text: { pt: 'Fases da campanha: {goal}', en: 'Campaign stages: {goal}' }, goals: [1, 4, 7, 10] },
+  prestigio: { name: { pt: 'De novo, do zero', en: 'Once more, from the top' }, text: { pt: 'Prestígio: {goal}', en: 'Prestige: {goal}' }, goals: [1, 3, 6, 10] },
   trocas: { name: { pt: 'Bom de papo', en: 'Smooth talker' }, text: { pt: 'Trocas feitas: {goal}', en: 'Trades made: {goal}' }, goals: [1, 10, 50, 200] },
   vendas: { name: { pt: 'Camelô', en: 'Street vendor' }, text: { pt: 'Vendas em leilão: {goal}', en: 'Auction sales: {goal}' }, goals: [1, 10, 50, 200] },
   compras: { name: { pt: 'Quem dá mais', en: 'Going twice' }, text: { pt: 'Leilões vencidos: {goal}', en: 'Auctions won: {goal}' }, goals: [1, 10, 50, 200] },

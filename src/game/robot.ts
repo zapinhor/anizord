@@ -4,6 +4,7 @@ import { PILOT_BY_ID, type Pilot } from '@/data/pilots'
 import { isSetId } from '@/data/sets'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
 import { isWeaponId, WEAPON_SLOTS, type WeaponSlot } from '@/data/weapons'
+import type { Boost } from './boost'
 import type { RobotParts } from './parts'
 import { fitsSlot, loadUse, type RobotWeapons } from './weapons'
 
@@ -15,6 +16,8 @@ export interface RobotBuild {
   readonly levels: Readonly<Record<SlotId, number>>
   readonly parts: RobotParts
   readonly weapons: RobotWeapons
+  /** Bônus de prestígio do dono. */
+  readonly boost?: Boost
 }
 
 export type Crew = Readonly<Record<SlotId, Pilot>>

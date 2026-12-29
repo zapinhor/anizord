@@ -11,6 +11,7 @@ import { wholeSet, type SetBySlot } from '@/render/svg'
 import { CoinIcon } from './bits'
 import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
+import { KitArt } from './kit-art'
 import { MERCHANT_SETS } from './merchant'
 import { PartArt, RobotArt, WeaponArt } from './robot-art'
 import { StickerArt } from './sticker'
@@ -219,6 +220,21 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       <Fighter set="relampago" />
       <Sign>?</Sign>
       <Fighter set="perfurador" flip />
+    </Row>
+  ),
+  kits: () => (
+    <Row>
+      <KitArt kit="ataque" className="w-20 min-w-0" />
+      <KitArt kit="casco" className="w-20 min-w-0" />
+      <KitArt kit="energia" className="w-20 min-w-0" />
+    </Row>
+  ),
+  prestigio: () => (
+    <Row>
+      <Fighter set="guardiao" />
+      <Sketch>
+        <path d="M30 34l30-26 30 26v14L60 22 30 48zM30 58l30-26 30 26v14L60 46 30 72z" fill="#FFC01C" />
+      </Sketch>
     </Row>
   ),
   desafio: () => (

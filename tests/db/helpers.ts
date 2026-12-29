@@ -23,6 +23,9 @@ export interface State {
   defense: { count: number; coins: number }
   cupRunsLeft: number
   guessesLeft: number
+  prestige: { level: number; points: number; perks: Record<string, number> }
+  kits: Record<string, number>
+  kitsLeft: number
   items: ItemRow[]
   packs: { kind: 'piloto' | 'peca' | 'arma' | 'ciclo'; pack: string; count: number }[]
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string; weapon?: string }> }

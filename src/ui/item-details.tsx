@@ -5,6 +5,7 @@ import { CLASSES } from '@/data/classes'
 import { RULES } from '@/data/economy'
 import { EDITIONS } from '@/data/editions'
 import { MATCH_BONUS, MAX_LEVEL, ROMAN } from '@/data/levels'
+import { kitFor } from '@/data/kits'
 import { RARITIES } from '@/data/rarities'
 import { SET_IDS, SETS, STAT_IDS, STAT_LABELS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
@@ -14,6 +15,7 @@ import { EDITION } from '@/i18n/editions'
 import { PACKS } from '@/i18n/packs'
 import { CARD } from '@/i18n/systems'
 import { NAV, UI } from '@/i18n/ui'
+import { KIT_TEXT } from '@/i18n/upgrades'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { Item } from '@/net/types'
@@ -65,6 +67,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
   if (!known) return null
   const free = items.filter(isFree)
   const power = known.kind === 'piloto' ? SET_IDS.find((set) => SETS[set].power === known.pilot.classId) : undefined
+  const kit = phase === 'conta' && items.length > 0 ? kitFor(top.kind, top.ref) : null
   const stats = known.kind === 'peca' ? partStats({ set: known.set, level: top.level }) : {}
   return (
     <Dialog title={t(nameOf(top))} onClose={onClose}>
@@ -96,6 +99,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                 <Fact label={t(COLLECTION.stats)}>
                   {STAT_IDS.flatMap((id) => (stats[id] ? [`${t(STAT_LABELS[id])} ${t(COLLECTION.bonus, { percent: percentOf(stats[id]) })}`] : [])).join(', ')}
                 </Fact>
+                {top.tune ? <Fact label={t(KIT_TEXT.upgrade)}>+{top.tune}%</Fact> : null}
                 <Fact label={t(COLLECTION.setBonus)}>{t(SETS[known.set].bonusText)}</Fact>
                 <Fact label={t(COLLECTION.matches)}>
                   {t(CLASSES[SETS[known.set].power].label)} ({t(COLLECTION.bonus, { percent: percentOf(MATCH_BONUS.power) })})
@@ -133,6 +137,11 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
           {items.some(({ bound }) => bound) && <p className="text-soft">{t(COLLECTION.boundNote)}</p>}
           <div className="flex flex-wrap gap-3">
             {items.length > 0 && known.kind !== 'coringa' && <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>}
+            {kit && (top.tune ?? 0) < RULES.maxTune && (
+              <LinkButton href={`/kits/?kit=${kit}`} tone="gold">
+                {t(KIT_TEXT.use)}
+              </LinkButton>
+            )}
             {((free.length > 1 && !top.edition && top.level < MAX_LEVEL) || known.kind === 'coringa') && (
               <LinkButton href="/fundir/" tone="energy">
                 {t(NAV.fuse)}

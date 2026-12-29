@@ -32,6 +32,14 @@ insert into game.rule (key, value) values
   ('guessesPerCycle', 3),
   ('tuneStep', 3),
   ('maxTune', 10),
+  ('kitStep', 2),
+  ('kitPrice', 300),
+  ('kitsPerDay', 3),
+  ('maxPrestige', 10),
+  ('prestigePoints', 3),
+  ('perkMax', 5),
+  ('perkResetPrice', 2000),
+  ('prestigeRival', 2),
   ('startTrophies', 1000),
   ('auctionFeePercent', 5),
   ('auctionMinPrice', 10),
@@ -71,8 +79,18 @@ insert into game.rule (key, value) values
   ('energyBase', 14),
   ('loadBase', 12),
   ('loadPerLevel', 1),
-  ('battleVersion', 4)
+  ('battleVersion', 5)
 on conflict (key) do update set value = excluded.value;
+
+insert into game.perk (id, step, combat) values
+  ('mao', 2, true),
+  ('costas', 2, true),
+  ('base', 2, true),
+  ('casco', 2, true),
+  ('energia', 4, true),
+  ('renda', 4, false),
+  ('premio', 10, false)
+on conflict (id) do update set step = excluded.step, combat = excluded.combat;
 
 insert into game.anime (id, label) values
   (20, 'Naruto'),
@@ -606,6 +624,10 @@ insert into game.medal (id, stat, goal) values
   ('campanha-prata', 'campanha', 4),
   ('campanha-ouro', 'campanha', 7),
   ('campanha-diamante', 'campanha', 10),
+  ('prestigio-bronze', 'prestigio', 1),
+  ('prestigio-prata', 'prestigio', 3),
+  ('prestigio-ouro', 'prestigio', 6),
+  ('prestigio-diamante', 'prestigio', 10),
   ('trocas-bronze', 'trocas', 1),
   ('trocas-prata', 'trocas', 10),
   ('trocas-ouro', 'trocas', 50),
@@ -711,11 +733,11 @@ insert into game.npc (stage, name, trophies, robot) values
 on conflict (stage) do update set name = excluded.name, trophies = excluded.trophies, robot = excluded.robot;
 
 insert into game.cup_league (league, rounds, coins, prize) values
-  (1, 3, 10, '[{"kind":"arma","pack":"geral","count":1}]'),
-  (2, 4, 18, '[{"kind":"arma","pack":"geral","count":1},{"kind":"piloto","pack":"geral","count":1}]'),
-  (3, 5, 28, '[{"kind":"arma","pack":"geral","count":2},{"kind":"piloto","pack":"geral","count":2}]'),
-  (4, 6, 40, '[{"kind":"arma","pack":"geral","count":2},{"kind":"piloto","pack":"geral","count":3}]'),
-  (5, 7, 60, '[{"kind":"arma","pack":"geral","count":3},{"kind":"piloto","pack":"geral","count":4},{"kind":"coringa","pack":"coringa","count":1}]')
+  (1, 3, 10, '[{"kind":"arma","pack":"geral","count":1},{"kind":"kit","pack":"casco","count":1}]'),
+  (2, 4, 18, '[{"kind":"arma","pack":"geral","count":1},{"kind":"piloto","pack":"geral","count":1},{"kind":"kit","pack":"ataque","count":1}]'),
+  (3, 5, 28, '[{"kind":"arma","pack":"geral","count":2},{"kind":"piloto","pack":"geral","count":2},{"kind":"kit","pack":"energia","count":2}]'),
+  (4, 6, 40, '[{"kind":"arma","pack":"geral","count":2},{"kind":"piloto","pack":"geral","count":3},{"kind":"kit","pack":"casco","count":2}]'),
+  (5, 7, 60, '[{"kind":"arma","pack":"geral","count":3},{"kind":"piloto","pack":"geral","count":4},{"kind":"kit","pack":"ataque","count":3},{"kind":"coringa","pack":"coringa","count":1}]')
 on conflict (league) do update set rounds = excluded.rounds, coins = excluded.coins, prize = excluded.prize;
 
 insert into game.cup_robot (league, round, robot) values

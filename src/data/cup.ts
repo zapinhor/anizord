@@ -1,3 +1,4 @@
+import type { KitId } from './kits'
 import type { PackRef } from './packs'
 import type { GameText } from './text'
 
@@ -8,8 +9,8 @@ export interface CupRival {
   readonly level: number
 }
 
-/** O que cai na conta de quem passa de liga: pacotes fechados ou coringas. */
-export type CupPrize = (PackRef | { readonly kind: 'coringa'; readonly pack: 'coringa' }) & { readonly count: number }
+/** O que cai na conta de quem passa de liga: pacotes fechados, kits ou coringas. */
+export type CupPrize = (PackRef | { readonly kind: 'kit'; readonly pack: KitId } | { readonly kind: 'coringa'; readonly pack: 'coringa' }) & { readonly count: number }
 
 export interface CupLeague {
   readonly name: GameText
@@ -25,7 +26,7 @@ export const CUP: readonly CupLeague[] = [
   {
     name: { pt: 'Liga da Garagem', en: 'Garage League' },
     coins: 10,
-    prize: [{ kind: 'arma', pack: 'geral', count: 1 }],
+    prize: [{ kind: 'arma', pack: 'geral', count: 1 }, { kind: 'kit', pack: 'casco', count: 1 }],
     rivals: [
       { name: { pt: 'Rodinha Solta', en: 'Loose Caster' }, seed: 2, level: 1 },
       { name: { pt: 'Marmita Turbo', en: 'Turbo Lunchbox' }, seed: 45, level: 1 },
@@ -35,7 +36,7 @@ export const CUP: readonly CupLeague[] = [
   {
     name: { pt: 'Liga do Bairro', en: 'Neighborhood League' },
     coins: 18,
-    prize: [{ kind: 'arma', pack: 'geral', count: 1 }, { kind: 'piloto', pack: 'geral', count: 1 }],
+    prize: [{ kind: 'arma', pack: 'geral', count: 1 }, { kind: 'piloto', pack: 'geral', count: 1 }, { kind: 'kit', pack: 'ataque', count: 1 }],
     rivals: [
       { name: { pt: 'Portão Eletrônico', en: 'Garage Door' }, seed: 112, level: 1 },
       { name: { pt: 'Liquidificador 3000', en: 'Blender 3000' }, seed: 114, level: 2 },
@@ -46,7 +47,7 @@ export const CUP: readonly CupLeague[] = [
   {
     name: { pt: 'Liga do Ginásio', en: 'Gymnasium League' },
     coins: 28,
-    prize: [{ kind: 'arma', pack: 'geral', count: 2 }, { kind: 'piloto', pack: 'geral', count: 2 }],
+    prize: [{ kind: 'arma', pack: 'geral', count: 2 }, { kind: 'piloto', pack: 'geral', count: 2 }, { kind: 'kit', pack: 'energia', count: 2 }],
     rivals: [
       { name: { pt: 'Chuveiro Queimado', en: 'Burnt Shower' }, seed: 198, level: 2 },
       { name: { pt: 'Professor Parafuso', en: 'Professor Bolt' }, seed: 231, level: 3 },
@@ -58,7 +59,7 @@ export const CUP: readonly CupLeague[] = [
   {
     name: { pt: 'Liga do Estádio', en: 'Stadium League' },
     coins: 40,
-    prize: [{ kind: 'arma', pack: 'geral', count: 2 }, { kind: 'piloto', pack: 'geral', count: 3 }],
+    prize: [{ kind: 'arma', pack: 'geral', count: 2 }, { kind: 'piloto', pack: 'geral', count: 3 }, { kind: 'kit', pack: 'casco', count: 2 }],
     rivals: [
       { name: { pt: 'Reunião que Era E-mail', en: 'Could Have Been an Email' }, seed: 356, level: 3 },
       { name: { pt: 'Trator de Bolso', en: 'Pocket Bulldozer' }, seed: 375, level: 3 },
@@ -71,7 +72,7 @@ export const CUP: readonly CupLeague[] = [
   {
     name: { pt: 'Liga da Órbita', en: 'Orbit League' },
     coins: 60,
-    prize: [{ kind: 'arma', pack: 'geral', count: 3 }, { kind: 'piloto', pack: 'geral', count: 4 }, { kind: 'coringa', pack: 'coringa', count: 1 }],
+    prize: [{ kind: 'arma', pack: 'geral', count: 3 }, { kind: 'piloto', pack: 'geral', count: 4 }, { kind: 'kit', pack: 'ataque', count: 3 }, { kind: 'coringa', pack: 'coringa', count: 1 }],
     rivals: [
       { name: { pt: 'Satélite Aposentado', en: 'Retired Satellite' }, seed: 512, level: 4 },
       { name: { pt: 'Cometa Atrasado', en: 'Late Comet' }, seed: 548, level: 4 },

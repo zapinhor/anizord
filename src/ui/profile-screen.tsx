@@ -19,6 +19,7 @@ import { CosmeticShop } from './cosmetic-shop'
 import { ItemFace } from './item-card'
 import { Medal } from './medal'
 import { BLOCKS, ProfileEditor } from './profile-editor'
+import { PrestigeTag } from './prestige-tag'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
 import { Skeleton } from './skeleton'
@@ -135,8 +136,9 @@ function ProfileView({ name, game }: { name: string | null; game: GameState }) {
   return (
     <div className="flex flex-col gap-4">
       <header className={`panel flex flex-col gap-3 p-4 sm:p-6 ${lookClass(profile.look, 'moldura')}`}>
-        <h2 className="font-display text-4xl leading-tight sm:text-5xl">
+        <h2 className="flex flex-wrap items-center gap-3 font-display text-4xl leading-tight sm:text-5xl">
           <span className={lookClass(profile.look, 'nome')}>{profile.name}</span>
+          <PrestigeTag level={profile.stats.prestigio} className="font-sans" />
         </h2>
         <p className={`text-lg wrap-anywhere ${profile.bio ? '' : 'text-soft'}`}>{profile.bio || t(PROFILE.noBio)}</p>
         <p className="text-soft">
