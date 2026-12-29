@@ -1,0 +1,23 @@
+const PATHS = {
+  casa: 'M4 11l8-7 8 7v9H4zM10 20v-6h4v6',
+  chave: 'M14 4a5 5 0 0 0-5 7l-5 5 4 4 5-5a5 5 0 0 0 7-6l-3 3-3-3 3-4a5 5 0 0 0-3-1z',
+  cartas: 'M4 7l9-3 6 14-9 3zM15 5h5v12',
+  caixa: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
+  fusao: 'M5 4v5l7 5 7-5V4M12 14v7M8 18l4 3 4-3',
+  punho: 'M5 10V6h3v4M8 10V5h4v5M12 10V5h4v5M16 10V7h3v7l-3 6H8l-3-5v-5h7v4',
+  taca: 'M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3M12 15v4M8 20h8',
+  troca: 'M4 8h13l-4-4M20 16H7l4 4',
+  martelo: 'M10 5l6 6M7 8l6 6M12 3l7 7M9 12l-6 6 3 3 6-6M14 21h7',
+  info: 'M12 3a9 9 0 1 0 .1 0zM12 11v6M12 7v.5',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+} as const
+
+export type IconId = keyof typeof PATHS
+
+export function NavIcon({ id }: { id: IconId }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round">
+      <path d={PATHS[id]} />
+    </svg>
+  )
+}

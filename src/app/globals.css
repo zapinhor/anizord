@@ -1,22 +1,63 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ink: #14172a;
-  --color-mat: #146b58;
-  --color-mat-deep: #0c4438;
-  --color-mat-soft: #d3e6dd;
-  --color-paper: #f1f5ee;
-  --color-signal: #ffc629;
-  --font-display: var(--font-dela), 'Arial Black', sans-serif;
+  --color-ink: #181324;
+  --color-night: #0d0916;
+  --color-panel: #302640;
+  --color-line: #5b4b6b;
+  --color-soft: #c9bbc6;
+  --color-cream: #fff0d2;
+  --color-sand: #e0c7a5;
+  --color-flame: #ff5924;
+  --color-gold: #ffc01c;
+  --color-energy: #53ffdf;
+  --color-alert: #ff9d85;
+  --font-display: var(--font-barlow-condensed), 'Arial Narrow', sans-serif;
   --font-sans: var(--font-barlow), 'Arial Narrow', sans-serif;
+  --shadow-block: 0 4px 0 #0d0916;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--color-mat);
+  background: var(--color-ink);
   color: #fff;
 }
 
+/* Fundo claro com retícula: no escuro o contorno do robô some. */
+@utility halftone {
+  background:
+    radial-gradient(circle, #e9cfa6 1.6px, transparent 2px) 0 0 / 11px 11px,
+    var(--color-cream);
+}
+
+@utility panel {
+  background: var(--color-panel);
+  border: 3px solid var(--color-night);
+  border-radius: 14px;
+  box-shadow: var(--shadow-block);
+}
+
 :focus-visible {
-  outline: 3px solid var(--color-signal);
+  outline: 3px solid var(--color-gold);
   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

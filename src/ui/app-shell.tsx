@@ -1,0 +1,166 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState, type ReactNode } from 'react'
+import { GAME_NAME } from '@/config'
+import type { GameText } from '@/data/text'
+import { ACCOUNT } from '@/i18n/account'
+import { LanguageSwitch } from '@/i18n/language-switch'
+import { NAV, UI } from '@/i18n/ui'
+import { useLang } from '@/i18n/use-lang'
+import { logout, useSession } from '@/state/session'
+import { Dialog } from './bits'
+import { NavIcon, type IconId } from './icons'
+
+interface Entry {
+  readonly href: string
+  readonly label: GameText
+  readonly icon: IconId
+}
+
+const HOME: Entry = { href: '/', label: NAV.home, icon: 'casa' }
+const WORKSHOP: Entry = { href: '/oficina/', label: NAV.workshop, icon: 'chave' }
+const SHOP: Entry = { href: '/loja/', label: NAV.shop, icon: 'caixa' }
+const FIGHT: Entry = { href: '/lutar/', label: NAV.fight, icon: 'punho' }
+
+const GROUPS: readonly { readonly label: GameText; readonly entries: readonly Entry[] }[] = [
+  {
+    label: NAV.collectionGroup,
+    entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
+  },
+  { label: NAV.playGroup, entries: [FIGHT, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
+  {
+    label: NAV.communityGroup,
+    entries: [
+      { href: '/trocas/', label: NAV.trades, icon: 'troca' },
+      { href: '/leiloes/', label: NAV.auctions, icon: 'martelo' },
+    ],
+  },
+  { label: NAV.otherGroup, entries: [{ href: '/sobre/', label: NAV.about, icon: 'info' }] },
+]
+const BOTTOM = [HOME, WORKSHOP, FIGHT, SHOP]
+
+const same = (pathname: string, href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
+
+function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useLang()
+  const pathname = usePathname()
+  return GROUPS.map(({ label, entries }) => (
+    <div key={label.pt}>
+      <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
+      <ul>
+        {entries.map((entry) => {
+          const active = same(pathname, entry.href)
+          return (
+            <li key={entry.href}>
+              <Link
+                href={entry.href}
+                onClick={onNavigate}
+                aria-current={active ? 'page' : undefined}
+                className={`flex min-h-11 items-center gap-3 rounded-xl px-3 text-lg font-bold ${active ? 'bg-flame text-ink' : 'text-cream hover:bg-panel'}`}
+              >
+                <NavIcon id={entry.icon} />
+                {t(entry.label)}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </div>
+  ))
+}
+
+function AccountBox({ onNavigate }: { onNavigate?: () => void }) {
+  const { t } = useLang()
+  const { phase, game } = useSession()
+  const inside = phase === 'conta' || phase === 'sem-nome'
+  return (
+    <div className="flex flex-col gap-2 border-t-2 border-panel pt-3">
+      {(phase === 'conta' || phase === 'convidado') && (
+        <p className="truncate px-3 font-bold">{phase === 'conta' ? game?.player.name : t(ACCOUNT.guestBadge)}</p>
+      )}
+      {inside ? (
+        <button
+          type="button"
+          onClick={() => {
+            onNavigate?.()
+            void logout().catch(() => undefined)
+          }}
+          className="flex min-h-11 cursor-pointer items-center rounded-xl px-3 text-left font-bold text-cream hover:bg-panel"
+        >
+          {t(NAV.logout)}
+        </button>
+      ) : (
+        <Link href="/entrar/" onClick={onNavigate} className="flex min-h-11 items-center rounded-xl px-3 font-bold text-gold hover:bg-panel">
+          {t(NAV.login)}
+        </Link>
+      )}
+      <LanguageSwitch />
+    </div>
+  )
+}
+
+export function AppShell({ children }: { children: ReactNode }) {
+  const { t } = useLang()
+  const pathname = usePathname()
+  const [open, setOpen] = useState(false)
+  const close = () => setOpen(false)
+  return (
+    <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      <a href="#conteudo" className="absolute -top-20 left-2 z-50 rounded-lg bg-gold px-4 py-3 font-bold text-ink focus:top-2">
+        {t(UI.skipToContent)}
+      </a>
+      <div className="hidden bg-night lg:block">
+        <nav aria-label={t(UI.mainMenu)} className="sticky top-0 flex h-dvh flex-col gap-4 overflow-y-auto p-3">
+          <Link href="/" className="px-3 pt-2 font-display text-3xl">
+            {GAME_NAME}
+          </Link>
+          <MenuGroups />
+          <div className="mt-auto">
+            <AccountBox />
+          </div>
+        </nav>
+      </div>
+      <main id="conteudo" className="mx-auto w-full max-w-6xl px-3 pt-3 pb-24 sm:px-5 lg:px-7 lg:pt-6 lg:pb-10">
+        {children}
+      </main>
+      <nav
+        aria-label={t(UI.mainMenu)}
+        className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t-3 border-night bg-night pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        {BOTTOM.map((entry) => {
+          const active = same(pathname, entry.href)
+          return (
+            <Link
+              key={entry.href}
+              href={entry.href}
+              aria-current={active ? 'page' : undefined}
+              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-sm font-bold ${active ? 'text-gold' : 'text-soft'}`}
+            >
+              <NavIcon id={entry.icon} />
+              {t(entry.label)}
+            </Link>
+          )
+        })}
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => setOpen(true)}
+          className="flex min-h-16 cursor-pointer flex-col items-center justify-center gap-0.5 text-sm font-bold text-soft"
+        >
+          <NavIcon id="menu" />
+          {t(UI.menu)}
+        </button>
+      </nav>
+      {open && (
+        <Dialog title={GAME_NAME} onClose={close}>
+          <div className="flex flex-col gap-4">
+            <MenuGroups onNavigate={close} />
+            <AccountBox onNavigate={close} />
+          </div>
+        </Dialog>
+      )}
+    </div>
+  )
+}

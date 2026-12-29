@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest'
 import { CLASSES } from '@/data/classes'
 import * as moves from '@/data/moves'
+import { OPPONENTS } from '@/data/opponents'
 import { RARITIES } from '@/data/rarities'
 import { RIVALRIES } from '@/data/rivals'
+import { SETS, STAT_LABELS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
 import type { GameText } from '@/data/text'
 import { detectLang, isLang, translate } from '@/i18n/translate'
-import { UI } from '@/i18n/ui'
+import * as account from '@/i18n/account'
+import { ERRORS, NAV, UI } from '@/i18n/ui'
 
 /** Junta todo objeto { pt, en } que existir dentro dos dados. */
 function collect(value: unknown): GameText[] {
@@ -18,10 +21,10 @@ function collect(value: unknown): GameText[] {
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 
 describe('textos em português e inglês', () => {
-  const texts = collect([UI, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
+  const texts = collect([UI, NAV, ERRORS, { ...account }, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
 
   it('todo texto tem as duas versões preenchidas', () => {
-    expect(texts.length).toBeGreaterThan(90)
+    expect(texts.length).toBeGreaterThan(200)
     for (const text of texts) {
       expect(text.pt.trim()).not.toBe('')
       expect(text.en.trim()).not.toBe('')

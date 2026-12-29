@@ -1,0 +1,57 @@
+import type { GameText } from '@/data/text'
+
+export const ACCOUNT = {
+  signIn: { pt: 'Entrar', en: 'Sign in' },
+  signUp: { pt: 'Criar conta', en: 'Create account' },
+  toSignUp: { pt: 'Não tenho conta', en: 'I have no account' },
+  toSignIn: { pt: 'Já tenho conta', en: 'I have an account' },
+  email: { pt: 'E-mail', en: 'Email' },
+  password: { pt: 'Senha', en: 'Password' },
+  passwordHint: { pt: '8 caracteres ou mais. Use uma senha só deste jogo.', en: '8 or more characters. Use a password only for this game.' },
+  showPassword: { pt: 'Mostrar senha', en: 'Show password' },
+  google: { pt: 'Entrar com o Google', en: 'Sign in with Google' },
+  guest: { pt: 'Jogar sem conta', en: 'Play without an account' },
+  guestNote: {
+    pt: 'Sem conta você monta o robô, luta a campanha e aceita desafios. Loja, trocas, leilões e ranking pedem conta.',
+    en: 'Without an account you can build the mecha, fight the campaign and take challenges. Shop, trades, auctions and ranking need an account.',
+  },
+  emailNote: { pt: 'Seu e-mail nunca aparece para outros jogadores.', en: 'Your email is never shown to other players.' },
+  already: { pt: 'Você já entrou como {name}.', en: 'You are signed in as {name}.' },
+  goHome: { pt: 'Ir para o início', en: 'Go to home' },
+  needLogin: { pt: 'Entre para continuar', en: 'Sign in to continue' },
+  needLoginText: { pt: 'Seu robô, suas moedas e sua coleção ficam guardados na conta.', en: 'Your mecha, coins and collection are kept in your account.' },
+  needAccount: { pt: 'Esta parte pede uma conta', en: 'This part needs an account' },
+  needAccountText: {
+    pt: 'Moedas, loja, trocas, leilões e ranking são divididos com outros jogadores. O robô de visitante fica só neste navegador.',
+    en: 'Coins, shop, trades, auctions and ranking are shared with other players. The guest mecha stays in this browser only.',
+  },
+  chooseName: { pt: 'Escolha seu nome de piloto', en: 'Choose your pilot name' },
+  nameRule: { pt: 'De 3 a 16 letras sem acento, números ou _. Os outros jogadores vão ver.', en: '3 to 16 plain letters, numbers or _. Other players will see it.' },
+  name: { pt: 'Nome', en: 'Name' },
+  start: { pt: 'Receber meu primeiro robô', en: 'Get my first mecha' },
+  offlineTitle: { pt: 'O servidor não respondeu', en: 'The server did not answer' },
+  guestBadge: { pt: 'Visitante', en: 'Guest' },
+} as const satisfies Record<string, GameText>
+
+export const HOME = {
+  pitch: { pt: 'Cinco pilotos. Um robô. Nenhum manual.', en: 'Five pilots. One mecha. No manual.' },
+  pitchText: {
+    pt: 'Abra universos, junte peças, monte seu mecha e veja ele lutar sozinho.',
+    en: 'Open universes, collect parts, build your mecha and watch it fight on its own.',
+  },
+  openWorkshop: { pt: 'Abrir a Oficina', en: 'Open the workshop' },
+  cycle: { pt: 'Ciclo de 4 horas', en: '4-hour cycle' },
+  cycleText: { pt: 'Sua coleção rende {count} moedas por ciclo.', en: 'Your collection makes {count} coins per cycle.' },
+  collect: { pt: 'Receber {count} moedas', en: 'Collect {count} coins' },
+  newCycle: { pt: 'Ciclo novo: atualizar', en: 'New cycle: refresh' },
+  nextCycle: { pt: 'Próximo ciclo em {time}', en: 'Next cycle in {time}' },
+  cycleLimit: { pt: 'Guarda até {count} ciclos sem você entrar.', en: 'Stores up to {count} cycles while you are away.' },
+  nextOpponent: { pt: 'Próximo oponente', en: 'Next opponent' },
+  stage: { pt: 'Fase {stage}: {name}', en: 'Stage {stage}: {name}' },
+  face: { pt: 'Encarar', en: 'Take it on' },
+  campaignDone: { pt: 'Você venceu a campanha. A Segunda-Feira volta semana que vem.', en: 'You beat the campaign. Monday will be back next week.' },
+  newPilot: { pt: 'Piloto novo', en: 'New pilot' },
+  newPilotText: { pt: '{done} de {total} vitórias para ganhar um piloto.', en: '{done} of {total} wins to earn a pilot.' },
+  rankedOnly: { pt: 'Contam as lutas de ranking que pagam moedas.', en: 'Counts ranked fights that pay coins.' },
+  offers: { pt: 'Propostas de troca esperando: {count}', en: 'Trade offers waiting: {count}' },
+} as const satisfies Record<string, GameText>

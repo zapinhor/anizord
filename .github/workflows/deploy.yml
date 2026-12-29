@@ -32,6 +32,9 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
           NEXT_TELEMETRY_DISABLED: 1
+          # Endereços públicos, iguais aos do .env.example.
+          NEXT_PUBLIC_AUTH_URL: https://ep-divine-art-b69f1lwj.neonauth.c-2.sa-east-1.aws.neon.tech/neondb/auth
+          NEXT_PUBLIC_DATA_URL: https://ep-divine-art-b69f1lwj.apirest.c-2.sa-east-1.aws.neon.tech/neondb/rest/v1
       - uses: actions/upload-pages-artifact@v5
         with:
           path: out

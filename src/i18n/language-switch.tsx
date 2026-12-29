@@ -10,7 +10,7 @@ const NAMES: Readonly<Record<Lang, string>> = { pt: 'Português', en: 'English' 
 export function LanguageSwitch() {
   const { lang, t } = useLang()
   return (
-    <div role="group" aria-label={t(UI.language)} className="flex shrink-0 gap-1 rounded-lg bg-ink p-1">
+    <div role="group" aria-label={t(UI.language)} className="flex shrink-0 gap-1 rounded-xl bg-ink p-1">
       {LANGS.map((option) => (
         <button
           key={option}
@@ -18,8 +18,8 @@ export function LanguageSwitch() {
           lang={LOCALES[option]}
           aria-pressed={option === lang}
           onClick={() => setLang(option)}
-          className={`min-h-11 cursor-pointer rounded-md px-3 font-bold ${
-            option === lang ? 'bg-signal text-ink' : 'text-white'
+          className={`min-h-10 flex-1 cursor-pointer rounded-lg px-3 font-bold ${
+            option === lang ? 'bg-gold text-ink' : 'text-white'
           }`}
         >
           {NAMES[option]}
