@@ -1,20 +1,22 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { fromSnapshot } from '@/game/snapshot'
 import { RANKING } from '@/i18n/ranking'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
-import type { FeedEntry, GameState, RankedPlayer } from '@/net/types'
+import type { GameState, RankedPlayer } from '@/net/types'
 import { setsOf } from '@/render/battle/rig'
-import { newsLine, timeAgo } from '@/state/news'
 import { ErrorNote } from './bits'
 import { LinkButton } from './button'
+import { FeedList } from './feed-list'
+import { PlayerName } from './player-name'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
+import { Skeleton } from './skeleton'
 import { Tabs } from './tabs'
-import { useServerNow } from './time'
 import { useRemote } from './use-remote'
 
 type View = 'trofeus' | 'novidades'
@@ -31,7 +33,9 @@ function PlayerRow({ player }: { player: RankedPlayer }) {
         {build && <RobotArt sets={setsOf(build.parts)} label="" className="w-full" />}
       </span>
       <span className="flex min-w-0 flex-1 flex-col leading-tight">
-        <span className="truncate text-lg font-bold">{player.name}</span>
+        <span className="truncate text-lg">
+          <PlayerName name={player.name} look={player.look} />
+        </span>
         <span className="font-semibold text-gold tabular-nums">{t(UI.trophies, { count: player.trophies })}</span>
         <span className="text-sm text-soft">{t(RANKING.record, { wins: player.wins, losses: player.losses })}</span>
       </span>
@@ -46,26 +50,13 @@ function PlayerRow({ player }: { player: RankedPlayer }) {
   )
 }
 
-function NewsRow({ entry }: { entry: FeedEntry }) {
-  const { t } = useLang()
-  const now = useServerNow()
-  const line = newsLine(entry)
-  if (!line) return null
-  const ago = timeAgo(now - entry.at)
-  return (
-    <li className="flex flex-wrap items-baseline justify-between gap-x-4 border-b-2 border-night py-3 last:border-0">
-      <span className="font-semibold">{t(line.text, { ...line.values, item: line.item ? t(line.item) : '' })}</span>
-      <span className="text-sm text-soft">{t(ago.text, { count: ago.count })}</span>
-    </li>
-  )
-}
-
 const loadRanking = () => rpc('get_ranking', {})
 
 function Ranking({ game }: { game: GameState }) {
   const { t } = useLang()
-  const [view, setView] = useState<View>('trofeus')
+  const [view, setView] = useState<View>(useSearchParams().get('aba') === 'novidades' ? 'novidades' : 'trofeus')
   const { data, error } = useRemote(loadRanking)
+  const above = data?.near.find(({ position }) => position === data.position - 1)
   const empty = <p className="py-10 text-center text-lg text-soft">{t(RANKING.empty)}</p>
   return (
     <div className="flex flex-col gap-4">
@@ -80,12 +71,25 @@ function Ranking({ game }: { game: GameState }) {
       />
       <ErrorNote error={error} />
       {!data ? (
-        !error && <p className="py-10 text-center text-soft">{t(UI.loading)}</p>
+        !error && <Skeleton count={6} className="h-20" grid="grid gap-3 lg:grid-cols-2" />
       ) : view === 'trofeus' ? (
         <>
           <p>
             <strong>{t(RANKING.yourPlace, { position: data.position, count: game.player.trophies })}</strong> <span className="text-soft">{t(RANKING.howTo)}</span>
           </p>
+          {above && <p className="font-semibold text-gold">{t(RANKING.overtake, { count: Math.max(1, above.trophies - game.player.trophies + 1), name: above.name })}</p>}
+          {/* Com poucos jogadores, os vizinhos já estão todos na lista de baixo. */}
+          {data.players.length > data.near.length && (
+            <section className="flex flex-col gap-2">
+              <h2 className="font-display text-2xl">{t(RANKING.near)}</h2>
+              <ol className="grid gap-3">
+                {data.near.map((player) => (
+                  <PlayerRow key={player.name} player={player} />
+                ))}
+              </ol>
+            </section>
+          )}
+          <h2 className="font-display text-2xl">{t(RANKING.top)}</h2>
           <ol className="grid gap-3 lg:grid-cols-2">
             {data.players.map((player) => (
               <PlayerRow key={player.name} player={player} />
@@ -95,11 +99,9 @@ function Ranking({ game }: { game: GameState }) {
       ) : data.feed.length === 0 ? (
         empty
       ) : (
-        <ul className="panel px-4">
-          {data.feed.map((entry, index) => (
-            <NewsRow key={`${entry.at}-${index}`} entry={entry} />
-          ))}
-        </ul>
+        <div className="panel px-4">
+          <FeedList entries={data.feed} />
+        </div>
       )}
     </div>
   )

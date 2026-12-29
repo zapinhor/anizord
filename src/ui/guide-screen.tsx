@@ -27,6 +27,8 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   ranking: { paid: RULES.paidFightsPerCycle, wins: RULES.winsPerPilot },
   troca: { side: RULES.maxItemsPerSide, hours: RULES.offerHours },
   leilao: { fee: RULES.auctionFeePercent },
+  perfil: { showcase: RULES.showcaseSize },
+  comite: { votes: RULES.maxVotes },
 }
 
 const ORDER = GUIDE.flatMap(({ cards }) => cards.map(({ id }) => id))

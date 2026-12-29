@@ -1,0 +1,45 @@
+/* Enfeites do perfil. Os nomes vêm de src/data/cosmetics.ts. */
+
+@utility cover-workshop {
+  background: repeating-linear-gradient(90deg, #0d091666 0 3px, transparent 3px 96px), repeating-linear-gradient(0deg, #0d091666 0 3px, transparent 3px 96px), radial-gradient(circle at 50% 50%, #877887 0 3px, transparent 4px) 0 0 / 96px 96px, #443750;
+}
+@utility cover-stardust {
+  background: radial-gradient(circle, #fff 0 1.5px, transparent 2px) 0 0 / 61px 53px, radial-gradient(circle, #53ffdf 0 2px, transparent 2.5px) 20px 30px / 97px 89px, radial-gradient(circle, #ff93d2 0 1.5px, transparent 2px) 45px 12px / 73px 113px, linear-gradient(120deg, #1b1f63, #5b32ae 45%, #b3248c 75%, #1b1f63);
+}
+@utility cover-impact {
+  background: radial-gradient(circle at 50% 110%, #ffc01c 0 18%, transparent 18.5%), repeating-conic-gradient(from 0deg at 50% 110%, #ff5924 0 5deg, #d23421 5deg 10deg);
+}
+@utility cover-lava {
+  background: radial-gradient(ellipse at 20% 120%, #ffc01c 0 22%, #ff6a1a 22.5% 38%, transparent 38.5%), radial-gradient(ellipse at 75% 130%, #ffc01c 0 26%, #ff6a1a 26.5% 46%, transparent 46.5%), radial-gradient(circle, #ff6a1a 0 2px, transparent 2.5px) 0 0 / 47px 59px, #3a1b22;
+}
+
+@utility frame-hazard {
+  border-color: transparent;
+  background: linear-gradient(var(--color-panel), var(--color-panel)) padding-box, repeating-linear-gradient(45deg, #ffc01c 0 12px, #181324 12px 24px) border-box;
+}
+@utility frame-neon {
+  border-color: #53ffdf;
+  box-shadow: 0 0 0 3px #0d0916, 0 0 0 6px #f03fae, 0 0 22px #f03fae;
+}
+@utility frame-gold {
+  border-color: transparent;
+  background: linear-gradient(var(--color-panel), var(--color-panel)) padding-box, linear-gradient(135deg, #ffe672, #db8a12 30%, #ffe672 50%, #8c4a17 75%, #ffc01c) border-box;
+}
+
+@utility name-mint {
+  color: #53ffdf;
+}
+@utility name-ember {
+  color: transparent;
+  background: linear-gradient(180deg, #ffe672 20%, #ff5924 85%) text;
+}
+@utility name-holo {
+  color: transparent;
+  background: linear-gradient(100deg, #53ffdf, #ff93d2, #ffc01c, #5bb8ff, #53ffdf) 0 0 / 300% 100% text;
+  animation: holo 6s linear infinite;
+}
+@keyframes holo {
+  to {
+    background-position: -300% 0;
+  }
+}

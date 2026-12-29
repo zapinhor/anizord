@@ -18,6 +18,12 @@ import { JOBS } from '@/data/jobs'
 import * as guide from '@/i18n/guide'
 import * as ranking from '@/i18n/ranking'
 import { ERRORS, NAV, UI } from '@/i18n/ui'
+import * as places from '@/i18n/places'
+import * as social from '@/i18n/social'
+import { COSMETICS } from '@/data/cosmetics'
+import { MEDAL_GROUPS } from '@/data/medals'
+import { POSTS } from '@/data/posts'
+import { STICKERS } from '@/data/stickers'
 
 /** Junta todo objeto { pt, en } que existir dentro dos dados. */
 function collect(value: unknown): GameText[] {
@@ -29,7 +35,7 @@ function collect(value: unknown): GameText[] {
 const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
 
 describe('textos em português e inglês', () => {
-  const texts = collect([UI, NAV, ERRORS, { ...account }, { ...collection }, { ...market }, { ...workshop }, { ...battle }, { ...ranking }, { ...systems }, { ...guide }, JOBS, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
+  const texts = collect([UI, NAV, ERRORS, { ...account }, { ...collection }, { ...market }, { ...workshop }, { ...battle }, { ...ranking }, { ...systems }, { ...guide }, { ...places }, { ...social }, COSMETICS, MEDAL_GROUPS, POSTS, STICKERS, JOBS, SETS, STAT_LABELS, OPPONENTS, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
 
   it('todo texto tem as duas versões preenchidas', () => {
     expect(texts.length).toBeGreaterThan(200)

@@ -7,6 +7,7 @@ export type GuideId =
   | 'par' | 'mistura' | 'coringa' | 'especial' | 'album' | 'bicos'
   | 'luta' | 'campanha' | 'ranking' | 'desafio'
   | 'troca' | 'leilao' | 'trava' | 'desejo'
+  | 'posto' | 'sucata' | 'perfil' | 'amigos' | 'comite'
 
 export interface GuideCard {
   readonly id: GuideId
@@ -47,6 +48,8 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
       { id: 'especial', title: { pt: 'Cartas especiais', en: 'Special cards' }, text: { pt: 'Cada especial tem seu coringa, raríssimo, que só funde com um nível: Aurora III, Blindada IV, Magma e Eclipse V. Ela não tem nível e tem renda própria.', en: 'Each special has its own very rare joker that only fuses with one level: Aurora III, Ironclad IV, Magma and Eclipse V. It has no level and earns its own income.' } },
       { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Anime completo: +{universe}. Cresce com o nível.', en: 'Full set: +{set} coins per cycle. Full anime: +{universe}. Grows with level.' } },
       { id: 'bicos', title: { pt: 'Bicos', en: 'Odd jobs' }, text: { pt: 'Piloto parado pode trabalhar por alguns ciclos e trazer moedas, peça ou outro piloto.', en: 'Idle pilots can work for a few cycles and bring coins, a part or another pilot.' } },
+      { id: 'posto', title: { pt: 'Postos', en: 'Outposts' }, text: { pt: 'Quatro pilotos num posto juntam pontos por ciclo. Barra cheia vira caixa, universo ou coringa.', en: 'Four pilots at an outpost earn points each cycle. A full bar becomes a box, a universe or a joker.' } },
+      { id: 'sucata', title: { pt: 'Sucataria', en: 'Scrapyard' }, text: { pt: 'Quatro ofertas por ciclo, só para você. Quando o ciclo vira, a carga troca.', en: 'Four offers per cycle, just for you. When the cycle turns, the load changes.' } },
     ],
   },
   {
@@ -62,9 +65,12 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     title: { pt: 'Comunidade', en: 'Community' },
     cards: [
       { id: 'troca', title: { pt: 'Trocas', en: 'Trades' }, text: { pt: 'Até {side} itens de cada lado. Dá para aceitar, recusar ou responder. Vence em {hours} horas.', en: 'Up to {side} items on each side. Accept, decline or counter. Expires in {hours} hours.' } },
-      { id: 'leilao', title: { pt: 'Leilões', en: 'Auctions' }, text: { pt: 'As moedas saem no lance e voltam se alguém cobrir. A casa fica com {fee}% da venda.', en: 'Coins leave with your bid and return if you are outbid. The house keeps {fee}% of the sale.' } },
+      { id: 'leilao', title: { pt: 'Leilões', en: 'Auctions' }, text: { pt: 'As moedas saem no lance e voltam se alguém cobrir. O automático cobre por você até o teto. A casa fica com {fee}% da venda.', en: 'Coins leave with your bid and return if you are outbid. Automatic bids go up to your limit. The house keeps {fee}% of the sale.' } },
       { id: 'trava', title: { pt: 'Trava', en: 'Lock' }, text: { pt: 'Ninguém pode pedir um item travado, e ele não some em fusão.', en: 'No one can ask for a locked item, and it cannot be lost in a fusion.' } },
       { id: 'desejo', title: { pt: 'Lista de desejos', en: 'Wishlist' }, text: { pt: 'Marque o que procura. Quem tem consegue achar você, e você vê quem tem.', en: 'Mark what you are after. Owners can find you, and you can see who has it.' } },
+      { id: 'perfil', title: { pt: 'Perfil e medalhas', en: 'Profile and medals' }, text: { pt: 'Mostre {showcase} cartas na vitrine, junte medalhas e compre enfeites. Eles não mudam a luta.', en: 'Show {showcase} cards, collect medals and buy decorations. They do not change fights.' } },
+      { id: 'amigos', title: { pt: 'Amigos', en: 'Friends' }, text: { pt: 'Peça amizade pelo nome e converse por texto ou figurinha. Dá para bloquear quem incomoda.', en: 'Add friends by name and chat with text or stickers. You can block anyone who bothers you.' } },
+      { id: 'comite', title: { pt: 'Comitê', en: 'Committee' }, text: { pt: 'Use {votes} votos para ajudar a escolher os próximos personagens.', en: 'Use {votes} votes to help pick the next characters.' } },
     ],
   },
 ]
@@ -90,7 +96,7 @@ export const ABOUT = {
   art: { pt: 'Robôs, cenários e ícones são originais, desenhados por código para este jogo.', en: 'Mechas, scenery and icons are original, drawn by code for this game.' },
   accountTitle: { pt: 'Sua conta', en: 'Your account' },
   account: {
-    pt: 'Com conta, o banco guarda seu e-mail, o nome de piloto, a coleção e as lutas. Os outros jogadores veem o nome, os troféus, o robô, os desejos e os itens que dá para trocar; o e-mail, não. Sem conta, tudo fica só neste navegador.',
-    en: 'With an account, the database stores your email, pilot name, collection and fights. Other players see your name, trophies, mecha, wishes and tradable items, but not your email. Without an account, everything stays in this browser only.',
+    pt: 'Com conta, o banco guarda seu e-mail, o nome de piloto, a coleção e as lutas. Os outros jogadores veem o nome, os troféus, o robô, os desejos, o perfil, o que você abre nos pacotes e os itens que dá para trocar; o e-mail, não. As conversas aparecem só para os dois amigos e ficam no banco, até as 200 últimas. Sem conta, tudo fica só neste navegador.',
+    en: 'With an account, the database stores your email, pilot name, collection and fights. Other players see your name, trophies, mecha, wishes, profile, what you open from packs and tradable items, but not your email. Chats are shown only to the two friends and are stored in the database, up to the last 200. Without an account, everything stays in this browser only.',
   },
 } as const satisfies Record<string, GameText>

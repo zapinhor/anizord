@@ -10,7 +10,9 @@ import { wholeSet, type SetBySlot } from '@/render/svg'
 import { CoinIcon } from './bits'
 import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
+import { MERCHANT_SETS } from './merchant'
 import { PartArt, RobotArt } from './robot-art'
+import { StickerArt } from './sticker'
 
 const INK = '#181324'
 const MIXED: SetBySlot = { cabeca: 'curinga', tronco: 'perfurador', bracoDireito: 'farol', bracoEsquerdo: 'guardiao', pernas: 'relampago' }
@@ -200,6 +202,49 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       <Face who="killua" />
       <Sketch>
         <path d="M60 6l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#FFC01C" />
+      </Sketch>
+    </Row>
+  ),
+  posto: () => (
+    <Row>
+      <Face who="naruto" />
+      <Sketch>
+        <path d="M14 34h92v14H14z" fill="#fff" />
+        <path d="M14 34h62v14H14z" fill="#FF93D2" />
+        <path d="M24 18v.5M48 12v.5M72 18v.5" stroke="#F03FAE" strokeWidth="9" />
+      </Sketch>
+    </Row>
+  ),
+  sucata: () => (
+    <Row>
+      <RobotArt sets={MERCHANT_SETS} label="" className="w-28" />
+      <CoinIcon className="size-12 shrink-0" />
+    </Row>
+  ),
+  perfil: () => (
+    <Row>
+      <Face who="allMight" />
+      <Sketch>
+        <path d="M44 6h14l6 20H50zM78 6H64l-6 20h14z" fill="#FF5924" />
+        <circle cx="61" cy="50" r="23" fill="#FFC01C" />
+        <path d="M61 38l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" strokeWidth="3" />
+      </Sketch>
+    </Row>
+  ),
+  amigos: () => (
+    <Row>
+      <StickerArt id="boa" className="w-28" />
+      <StickerArt id="fechado" className="w-28" />
+    </Row>
+  ),
+  comite: () => (
+    <Row>
+      <Face who="luffy" />
+      <Sketch>
+        <path d="M22 40h76v34H22z" fill="#53FFDF" />
+        <path d="M46 40h28" strokeWidth="8" />
+        <path d="M48 6h24v30H48z" fill="#fff" />
+        <path d="M54 20l5 5 9-11" strokeWidth="5" />
       </Sketch>
     </Row>
   ),

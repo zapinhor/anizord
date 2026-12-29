@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { EDITION_IDS, EDITIONS, type EditionId } from '@/data/editions'
 import { SET_IDS } from '@/data/sets'
+import { STICKER_IDS } from '@/data/stickers'
 import { SLOT_IDS } from '@/data/slots'
 import { PILOTS } from '@/data/pilots'
 import type { ItemKind } from '@/net/types'
@@ -49,7 +50,34 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
     const { rows } = await db.pg.query<{ id: string }>('select id from game.offer where receiver = $1', [taker.id])
     await db.rpc(taker.id, 'answer_offer', { p_offer: rows[0]?.id, p_accept: true })
   }
+  // E um pacote aberto, para o mural do início.
+  if (giver) {
+    await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2)`, [giver.id])
+    await db.rpc(giver.id, 'open_packs', { p_packs: [{ kind: 'piloto', pack: 'geral' }, { kind: 'piloto', pack: 'geral' }] })
+  }
   return neighbours
+}
+
+/** Amizade com conversa, pedido de amizade, leilão com lances e um lance coberto. */
+async function mingle(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
+  const [friend, stranger, bidder] = neighbours
+  if (!friend || !stranger || !bidder) return
+  await db.rpc(friend.id, 'ask_friend', { p_name: name })
+  await db.rpc(player, 'answer_friend', { p_name: NAMES[0], p_accept: true })
+  await db.rpc(stranger.id, 'ask_friend', { p_name: name })
+  await db.rpc(friend.id, 'send_message', { p_name: name, p_body: 'Oi! Vi que você tem um Perfurador repetido. Troca comigo?', p_sticker: null })
+  await db.rpc(friend.id, 'send_message', { p_name: name, p_body: '', p_sticker: STICKER_IDS[0] })
+  const own = await give(db, player, 'piloto', String(PILOTS[30]?.id), 2)
+  const { rows } = await db.pg.query<{ id: string }>(`select id from game.auction where seller = $1 and item ->> 'kind' = 'piloto'`, [stranger.id])
+  await db.rpc(player, 'create_auction', { p_item: own, p_price: 100, p_hours: 4 })
+  const { rows: mine } = await db.pg.query<{ id: string }>('select id from game.auction where item_id = $1', [own])
+  await db.pg.query('update game.player set coins = $2 where id = any($1)', [[friend.id, bidder.id], COINS])
+  await db.rpc(friend.id, 'place_bid', { p_auction: mine[0]?.id, p_amount: 100 })
+  await db.rpc(bidder.id, 'set_auto_bid', { p_auction: mine[0]?.id, p_max: 400 })
+  if (rows[0]) {
+    await db.rpc(player, 'place_bid', { p_auction: rows[0].id, p_amount: 250 })
+    await db.rpc(bidder.id, 'place_bid', { p_auction: rows[0].id, p_amount: 320 })
+  }
 }
 
 /** Quem chega ganha moedas, itens repetidos, uma brilhante, coringas de todo tipo, cartas de cada nível, especiais prontas e uma proposta de troca. */
@@ -75,4 +103,5 @@ export async function greet(db: LocalDb, neighbours: readonly Neighbour[], playe
   }
   const sender = neighbours[0]
   if (sender?.items[0]) await db.rpc(sender.id, 'create_offer', { p_player: name, p_give: [sender.items[0]], p_want: [gift] })
+  await mingle(db, neighbours, player, name)
 }

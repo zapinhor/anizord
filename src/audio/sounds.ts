@@ -41,6 +41,15 @@ export const coins: Sound = (kit) => {
   ;[A5, D6, F6].forEach((freq, index) => kit.tone({ at: 0.2 + index * 0.07, freq, length: 0.32, gain: 0.07 }))
 }
 
+/** Compra: cinco tiques de catraca e a gaveta do caixa em três notas. */
+export const purchase: Sound = (kit) => {
+  for (let index = 0; index < 5; index += 1) {
+    kit.hiss({ at: index * 0.06, length: 0.018, gain: 0.06, filter: 'bandpass', freq: 2600 + index * 380, q: 3 })
+    kit.tone({ at: index * 0.06, freq: 900 + index * 90, to: 500, length: 0.02, gain: 0.04 })
+  }
+  ;[D5, A5, D6].forEach((freq, index) => kit.tone({ at: 0.34 + index * 0.08, freq, length: 0.36, gain: 0.08 }))
+}
+
 /** Caixa caindo na mesa. */
 export const drop: Sound = (kit) => {
   kit.hiss({ length: 0.3, gain: 0.07, filter: 'bandpass', freq: 2400, to: 500, attack: 0.14 })

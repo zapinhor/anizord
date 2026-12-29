@@ -35,6 +35,18 @@ export function Coins({ amount, className = '' }: { amount: number; className?: 
   )
 }
 
+/** Bolinha com quantos esperam. O texto é para leitor de tela. */
+export function Badge({ count, text, className = '' }: { count: number; text: GameText; className?: string }) {
+  const { t } = useLang()
+  if (count === 0) return null
+  return (
+    <span className={`min-w-6 rounded-full border-2 border-night bg-[#FF3B4E] px-1.5 text-center text-sm leading-snug font-bold text-white tabular-nums ${className}`}>
+      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
+      <span className="sr-only">{t(text, { count })}</span>
+    </span>
+  )
+}
+
 export function ErrorNote({ error }: { error: GameText | null }) {
   const { t } = useLang()
   return (
@@ -55,8 +67,16 @@ export function Steps({ done, total, className = 'bg-gold' }: { done: number; to
   )
 }
 
+interface DialogProps {
+  readonly title: string
+  /** Gaveta: entra pela direita e ocupa a altura toda. */
+  readonly drawer?: boolean
+  readonly onClose: () => void
+  readonly children: ReactNode
+}
+
 /** Janela sobre a página. Fecha no botão, no Esc e no clique fora. */
-export function Dialog({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+export function Dialog({ title, drawer = false, onClose, children }: DialogProps) {
   const { t } = useLang()
   const ref = useRef<HTMLDialogElement>(null)
   useEffect(() => {
@@ -75,16 +95,16 @@ export function Dialog({ title, onClose, children }: { title: string; onClose: (
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose()
       }}
-      className="m-auto max-h-[92dvh] w-[min(56rem,calc(100vw-1.5rem))] rounded-2xl border-3 border-night bg-panel p-0 text-white backdrop:bg-night/80"
+      className={`border-night bg-panel p-0 text-white backdrop:bg-night/80 ${drawer ? 'dialog-drawer m-0 ml-auto h-dvh max-h-dvh w-[min(22rem,90vw)] border-l-3' : 'dialog-pop m-auto max-h-[92dvh] w-[min(56rem,calc(100vw-1.5rem))] rounded-2xl border-3'}`}
     >
-      <div className="flex max-h-[calc(92dvh-6px)] flex-col">
+      <div className={`flex flex-col ${drawer ? 'h-full' : 'max-h-[calc(92dvh-6px)]'}`}>
         <div className="flex items-center justify-between gap-3 border-b-3 border-night p-3 pl-4">
           <h2 className="font-display text-2xl leading-tight">{title}</h2>
           <Button tone="plain" onClick={onClose}>
             {t(UI.close)}
           </Button>
         </div>
-        <div className="overflow-y-auto overscroll-contain p-4">{children}</div>
+        <div className="relative overflow-y-auto overscroll-contain p-4">{children}</div>
       </div>
     </dialog>
   )

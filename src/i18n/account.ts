@@ -34,6 +34,10 @@ export const ACCOUNT = {
 } as const satisfies Record<string, GameText>
 
 export const HOME = {
+  feed: { pt: 'Aberturas e novidades', en: 'Openings and news' },
+  feedMore: { pt: 'Ver tudo', en: 'See all' },
+  ending: { pt: 'Leilões acabando', en: 'Auctions ending' },
+  numbers: { pt: 'Seus números', en: 'Your numbers' },
   pitch: { pt: 'Cinco pilotos. Um robô. Nenhum manual.', en: 'Five pilots. One mecha. No manual.' },
   pitchText: {
     pt: 'Abra pacotes, junte peças, monte seu mecha e veja ele lutar sozinho.',

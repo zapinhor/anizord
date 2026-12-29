@@ -1,14 +1,17 @@
 'use client'
 
+import Link from 'next/link'
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { wholeSet } from '@/render/svg'
 import { ACCOUNT } from '@/i18n/account'
+import { NOTICES } from '@/i18n/social'
 import { UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import type { GameState } from '@/net/types'
 import { boot, playAsGuest, startGame, useSession } from '@/state/session'
-import { Coins, ErrorNote } from './bits'
+import { Badge, Coins, ErrorNote } from './bits'
 import { Button, LinkButton } from './button'
+import { NavIcon } from './icons'
 import { TextField } from './text-field'
 import { RobotArt } from './robot-art'
 import { errorText, useAction } from './use-action'
@@ -97,10 +100,14 @@ export function Screen({ title, account = false, children }: { title: string; ac
       <header className="mb-4 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h1 className="font-display text-3xl leading-tight sm:text-4xl">{title}</h1>
         {phase === 'conta' && game && (
-          <p className="flex items-center gap-3 text-lg font-semibold">
+          <div className="flex items-center gap-3 text-lg font-semibold">
             <span className="tabular-nums">{t(UI.trophies, { count: game.player.trophies })}</span>
             <Coins amount={game.player.coins} />
-          </p>
+            <Link href="/avisos/" aria-label={t(NOTICES.title)} className="relative flex size-11 items-center justify-center rounded-xl bg-night text-cream hover:text-gold">
+              <NavIcon id="sino" />
+              <Badge count={game.notices} text={NOTICES.waiting} className="absolute -top-1.5 -right-1.5" />
+            </Link>
+          </div>
         )}
         {phase === 'convidado' && <span className="rounded-full bg-panel px-3 py-1 font-bold text-soft">{t(ACCOUNT.guestBadge)}</span>}
       </header>

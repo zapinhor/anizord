@@ -47,6 +47,19 @@ export const RULES = {
   maxWishes: 20,
   offerHours: 48,
   maxGigs: 2,
+  /** Sucataria: preço por raridade, da peça de nível 1, do coringa e quantas vezes a brilhante custa mais. */
+  bazaarComum: 260,
+  bazaarRaro: 620,
+  bazaarEpico: 1900,
+  bazaarLendario: 6500,
+  bazaarPart: 150,
+  bazaarJoker: 3500,
+  bazaarShiny: 4,
+  /** Cartas na vitrine do perfil. */
+  showcaseSize: 6,
+  maxFriends: 100,
+  /** Votos de cada jogador no comitê. */
+  maxVotes: 3,
   campaignBaseCoins: 80,
   campaignStepCoins: 20,
 } as const

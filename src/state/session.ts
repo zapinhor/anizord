@@ -38,9 +38,20 @@ function subscribe(listener: () => void): () => void {
   return () => listeners.delete(listener)
 }
 
+/** Volta para a aba depois de um tempo: os números podem ter mudado. No meio de uma luta, não mexe. */
+const STALE_MS = 60_000
+let shownAt = 0
+let fighting = false
+
+function wake(): void {
+  if (document.visibilityState !== 'visible' || session.phase !== 'conta' || fighting || Date.now() - shownAt < STALE_MS) return
+  void refresh().catch(() => undefined)
+}
+
 export const codeOf = (error: unknown): string => (error instanceof GameError ? error.code : 'inesperado')
 
 function show(game: GameState): void {
+  shownAt = Date.now()
   update({ phase: 'conta', game, clockShift: game.now - Date.now() / 1000, error: null })
 }
 
@@ -129,16 +140,22 @@ export const saveRobot = (name: string, slots: SlotItems) =>
   act(async () => (isGuest() ? guestSaveRobot(name, slots) : rpc('save_robot', { p_name: name, p_slots: slots })))
 
 /** Não atualiza a tela: os troféus da derrota já saíram no banco, e mostrar isso agora daria um susto. */
-export const startFight = (stage: number | null): Promise<FightStart> =>
-  act(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })), false)
+export const startFight = async (stage: number | null): Promise<FightStart> => {
+  const fight = await act(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })), false)
+  fighting = true
+  return fight
+}
 
-export const finishFight = (id: string, won: boolean): Promise<FightReward> =>
-  act(async () => (isGuest() ? guestFinishFight(id, won) : rpc('finish_fight', { p_fight: id, p_won: won })))
+export const finishFight = (id: string, won: boolean): Promise<FightReward> => {
+  fighting = false
+  return act(async () => (isGuest() ? guestFinishFight(id, won) : rpc('finish_fight', { p_fight: id, p_won: won })))
+}
 
 export function useSession(): Session {
   useEffect(() => {
     if (booted) return
     booted = true
+    document.addEventListener('visibilitychange', wake)
     void boot()
   }, [])
   return useSyncExternalStore(subscribe, () => session, () => START)

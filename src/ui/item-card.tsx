@@ -1,13 +1,15 @@
 'use client'
 
 import { COLLECTION } from '@/i18n/collection'
+import { POST } from '@/i18n/places'
 import { CARD, GIGS } from '@/i18n/systems'
 import { useLang } from '@/i18n/use-lang'
 import type { Item } from '@/net/types'
 import { knownOf } from '@/state/items'
 import { CardShell, type Faced } from './card-shell'
+import { TILT } from './tilt'
 
-const BUSY = { robo: COLLECTION.inRobot, leilao: COLLECTION.inAuction, bico: GIGS.busy } as const
+const BUSY = { robo: COLLECTION.inRobot, leilao: COLLECTION.inAuction, bico: GIGS.busy, posto: POST.busy } as const
 
 interface ItemFaceProps {
   readonly item: Faced & Partial<Pick<Item, 'busy' | 'locked'>>
@@ -50,11 +52,13 @@ export function ItemCard({ onClick, selected, disabled, ...face }: ItemCardProps
       onClick={onClick}
       disabled={disabled}
       aria-pressed={selected}
-      className={`block w-full cursor-pointer rounded-xl transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:translate-y-0 ${
+      {...TILT}
+      className={`tilt relative block w-full cursor-pointer rounded-xl disabled:cursor-not-allowed disabled:opacity-35 ${
         selected ? 'outline-4 outline-offset-6 outline-energy' : ''
       }`}
     >
       <ItemFace {...face} />
+      <span aria-hidden="true" className="tilt-shine pointer-events-none absolute inset-x-[6%] inset-y-[4%] rounded-lg" />
     </button>
   )
 }

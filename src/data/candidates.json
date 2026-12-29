@@ -1,0 +1,320 @@
+[
+  {
+    "id": 307,
+    "name": "Guy Might",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b307-xieUEdhdTVwQ.png",
+    "animeId": 20
+  },
+  {
+    "id": 2767,
+    "name": "Tsunade Senju",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2767-r61Cj9v8I0wl.png",
+    "animeId": 20
+  },
+  {
+    "id": 1694,
+    "name": "Neji Hyuuga",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1694-TL4obouDwJ7k.jpg",
+    "animeId": 20
+  },
+  {
+    "id": 2455,
+    "name": "Orochimaru",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n2455-V9tLMS3TIgJW.png",
+    "animeId": 20
+  },
+  {
+    "id": 2754,
+    "name": "Doflamingo Donquixote",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2754-B4gGSlNYgsyh.jpg",
+    "animeId": 21
+  },
+  {
+    "id": 2751,
+    "name": "Newgate Edward",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2751-NnzW0N2vCTjX.jpg",
+    "animeId": 21
+  },
+  {
+    "id": 64,
+    "name": "Franky",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n64-ChX6ZzHHjXqA.png",
+    "animeId": 21
+  },
+  {
+    "id": 18938,
+    "name": "Jinbe",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b18938-yZANEfjsVhW4.png",
+    "animeId": 21
+  },
+  {
+    "id": 1088,
+    "name": "Jirou Sakuranosuke Shunsui Kyouraku",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1088-6oO10CmxZ1lP.jpg",
+    "animeId": 269
+  },
+  {
+    "id": 1087,
+    "name": "Gin Ichimaru",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1087-wMTny26FezYB.png",
+    "animeId": 269
+  },
+  {
+    "id": 906,
+    "name": "Renji Abarai",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b906-ImRjx5HFM8X6.png",
+    "animeId": 269
+  },
+  {
+    "id": 905,
+    "name": "Soi Fon",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b905-zKwCoIRiYJSr.png",
+    "animeId": 269
+  },
+  {
+    "id": 137777,
+    "name": "Obanai Iguro",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137777-kGViiNyx0wa7.jpg",
+    "animeId": 101922
+  },
+  {
+    "id": 137774,
+    "name": "Sanemi Shinazugawa",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137774-O1iYrnGLB71l.png",
+    "animeId": 101922
+  },
+  {
+    "id": 137809,
+    "name": "Sabito",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137809-6Tkle99lCBl8.png",
+    "animeId": 101922
+  },
+  {
+    "id": 137776,
+    "name": "Genya Shinazugawa",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137776-E0QuFD7y19OQ.jpg",
+    "animeId": 101922
+  },
+  {
+    "id": 20594,
+    "name": "Kite",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b20594-QQJBR3LYobbv.jpg",
+    "animeId": 11061
+  },
+  {
+    "id": 13898,
+    "name": "Biscuit Krueger",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13898-nHq3fRmp9uPD.png",
+    "animeId": 11061
+  },
+  {
+    "id": 52425,
+    "name": "Alluka Zoldyck",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b52425-0doIaKgpDbds.jpg",
+    "animeId": 11061
+  },
+  {
+    "id": 14313,
+    "name": "Komugi",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14313-J4CtnaAZidUe.jpg",
+    "animeId": 11061
+  },
+  {
+    "id": 8087,
+    "name": "Jonathan Joestar",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b8087-GTrObHQvujB5.png",
+    "animeId": 14719
+  },
+  {
+    "id": 21959,
+    "name": "Caesar Zeppeli",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b21959-Cm9Rlh0EFAQw.png",
+    "animeId": 14719
+  },
+  {
+    "id": 21938,
+    "name": "Robert E. O. Speedwagon",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n21938-7iTMOJ4i6ET8.png",
+    "animeId": 14719
+  },
+  {
+    "id": 21960,
+    "name": "Lisa Lisa",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b21960-3stfLc0uwgoT.png",
+    "animeId": 14719
+  },
+  {
+    "id": 133702,
+    "name": "Mahito",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133702-Y7JRG5vAvjIL.png",
+    "animeId": 113415
+  },
+  {
+    "id": 156848,
+    "name": "Kasumi Miwa",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b156848-Rf0tuoQCNyZV.png",
+    "animeId": 113415
+  },
+  {
+    "id": 137974,
+    "name": "Panda",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137974-9qnK3DPrvLKh.jpg",
+    "animeId": 113415
+  },
+  {
+    "id": 158154,
+    "name": "Shouko Ieiri",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b158154-UCqbiULli62P.png",
+    "animeId": 113415
+  },
+  {
+    "id": 6167,
+    "name": "Muten Roushi",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6167-aMPt1bHf5YbV.jpg",
+    "animeId": 813
+  },
+  {
+    "id": 2147,
+    "name": "Jinzouningen 17-gou",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2147-AQ0iJ9QEmwPf.png",
+    "animeId": 813
+  },
+  {
+    "id": 2111,
+    "name": "Videl",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2111-9XqkV0tpjRPB.png",
+    "animeId": 813
+  },
+  {
+    "id": 2551,
+    "name": "Goten Son",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/2551.jpg",
+    "animeId": 813
+  },
+  {
+    "id": 86027,
+    "name": "Banken Man",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b86027-g3kRrv9jewmz.png",
+    "animeId": 21087
+  },
+  {
+    "id": 86029,
+    "name": "Puri-Puri Prisoner",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n86029-iomUtQtGfJOU.png",
+    "animeId": 21087
+  },
+  {
+    "id": 132939,
+    "name": "Suiryu",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b132939-DLMpET3S5YG6.png",
+    "animeId": 21087
+  },
+  {
+    "id": 137661,
+    "name": "Isamu",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137661-G30CrZkCLAWx.png",
+    "animeId": 21087
+  },
+  {
+    "id": 89241,
+    "name": "Momo Yaoyorozu",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89241-Q8KzAfX4Qe2y.png",
+    "animeId": 21459
+  },
+  {
+    "id": 89247,
+    "name": "Mina Ashido",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89247-hu5MCqfoN82E.png",
+    "animeId": 21459
+  },
+  {
+    "id": 89222,
+    "name": "Tenya Iida",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89222-TL8MQM3wJgEB.png",
+    "animeId": 21459
+  },
+  {
+    "id": 127427,
+    "name": "Nemuri Kayama",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b127427-urv42J2E7TZ2.png",
+    "animeId": 21459
+  },
+  {
+    "id": 5408,
+    "name": "Artemis",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b5408-eh4f6CArQ8G8.png",
+    "animeId": 530
+  },
+  {
+    "id": 8514,
+    "name": "Zoisite",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b8514-KhY9Lu4Frcol.jpg",
+    "animeId": 530
+  },
+  {
+    "id": 17010,
+    "name": "Queen Serenity",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b17010-nh0sC5kc9xvP.jpg",
+    "animeId": 530
+  },
+  {
+    "id": 8513,
+    "name": "Nephrite",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b8513-MiIUQHWs74y6.jpg",
+    "animeId": 530
+  },
+  {
+    "id": 14740,
+    "name": "Cheese",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14740.jpg",
+    "animeId": 1816
+  },
+  {
+    "id": 14754,
+    "name": "Maria Robotnik",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14754.jpg",
+    "animeId": 1816
+  },
+  {
+    "id": 14760,
+    "name": "Big the Cat",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14760.jpg",
+    "animeId": 1816
+  },
+  {
+    "id": 14762,
+    "name": "Charmy Bee",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14762.jpg",
+    "animeId": 1816
+  },
+  {
+    "id": 7728,
+    "name": "Moduce",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/7728.jpg",
+    "animeId": 1726
+  },
+  {
+    "id": 7730,
+    "name": "Brad",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/7730.jpg",
+    "animeId": 1726
+  },
+  {
+    "id": 15147,
+    "name": "Elena Huston",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/15147.jpg",
+    "animeId": 1726
+  },
+  {
+    "id": 34256,
+    "name": "Angelina",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/34256.jpg",
+    "animeId": 1726
+  },
+  {
+    "id": 18031,
+    "name": "Taki Kazuya",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/18031.jpg",
+    "animeId": 34751
+  }
+]

@@ -1,9 +1,12 @@
 import { forgetToken, getToken } from './auth'
 import { DATA_URL, field, GameError, request } from './request'
+import { tracked } from '@/state/loading'
 import type { Rpc } from './types'
 
 /** Chama uma função do banco. Ele confere tudo de novo: aqui só vai o pedido. */
-export async function rpc<T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> {
+export const rpc = <T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> => tracked(call(name, args))
+
+async function call<T extends keyof Rpc>(name: T, args: Rpc[T][0]): Promise<Rpc[T][1]> {
   if (!DATA_URL) throw new GameError('contas-desligadas')
   for (let attempt = 0; ; attempt += 1) {
     const { status, body } = await request(`${DATA_URL}/rpc/${name}`, {

@@ -1,9 +1,11 @@
 import { isEdition } from '@/data/editions'
 import { isLevel } from '@/data/levels'
+import type { PackRef } from '@/data/packs'
 import type { GameText } from '@/data/text'
 import { NEWS, RANKING } from '@/i18n/ranking'
-import type { FeedEntry } from '@/net/types'
+import type { Card, FeedEntry } from '@/net/types'
 import { knownOf, nameOf } from './items'
+import { packLabel, packRefOf } from './stock'
 
 export interface NewsLine {
   readonly text: GameText
@@ -12,9 +14,42 @@ export interface NewsLine {
   readonly item: GameText | null
 }
 
+const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
+
+/** Carta escrita pelo banco. Null se esta versão do jogo não a conhece. */
+export function cardOf(value: unknown): Card | null {
+  if (!isRecord(value)) return null
+  const kind = value.kind === 'peca' || value.kind === 'coringa' ? value.kind : 'piloto'
+  const card: Card = { kind, ref: String(value.ref), level: isLevel(value.level) ? value.level : 1, special: value.special === true, edition: isEdition(value.edition) ? value.edition : null }
+  return knownOf(card) ? card : null
+}
+
+/** O que foi aberto e as melhores cartas que saíram, de uma notícia do tipo pacote. */
+export function openedIn({ kind, data }: FeedEntry): { packs: PackRef[]; cards: Card[] } {
+  if (kind !== 'pacote') return { packs: [], cards: [] }
+  const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : [])
+  return { packs: list(data.packs).flatMap((pack) => packRefOf(pack) ?? []), cards: list(data.items).flatMap((item) => cardOf(item) ?? []) }
+}
+
+/** "2× Multiverso, Magia" */
+function packNames(packs: readonly PackRef[]): GameText {
+  const counts = new Map<string, { label: GameText; count: number }>()
+  for (const pack of packs) {
+    const label = packLabel(pack)
+    counts.set(label.pt, { label, count: (counts.get(label.pt)?.count ?? 0) + 1 })
+  }
+  const join = (lang: keyof GameText) => [...counts.values()].map(({ label, count }) => (count > 1 ? `${count}× ${label[lang]}` : label[lang])).join(', ')
+  return { pt: join('pt'), en: join('en') }
+}
+
 /** Frase de uma notícia. Null se ela for de um tipo ou item que esta versão não conhece. */
-export function newsLine({ kind, player, data }: FeedEntry): NewsLine | null {
+export function newsLine(entry: FeedEntry): NewsLine | null {
+  const { kind, player, data } = entry
   if (kind === 'troca') return typeof data.with === 'string' ? { text: NEWS.troca, values: { player, other: data.with }, item: null } : null
+  if (kind === 'pacote') {
+    const { packs, cards } = openedIn(entry)
+    return packs.length > 0 && cards.length > 0 ? { text: NEWS.pacote, values: { player }, item: packNames(packs) } : null
+  }
   const item = { kind: data.kind === 'peca' ? 'peca' : 'piloto', ref: String(data.ref) } as const
   if (!(kind in NEWS) || !knownOf(item) || (kind === 'especial' && !isEdition(data.edition))) return null
   const values = {

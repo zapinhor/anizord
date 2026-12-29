@@ -11,7 +11,7 @@ export interface ItemRow {
   locked: boolean
   special: boolean
   edition: 'aurora' | 'blindada' | 'magma' | 'eclipse' | null
-  busy: 'leilao' | 'robo' | 'bico' | null
+  busy: 'leilao' | 'robo' | 'bico' | 'posto' | null
 }
 
 export interface State {
@@ -23,6 +23,9 @@ export interface State {
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
   campaign: number[]
   offersWaiting: number
+  notices: number
+  social: number
+  posts: { post: string; points: number; rate: number; crew: Record<string, string> }[]
   wishes: { kind: string; ref: string }[]
   gigs: { id: string; job: string; level: number; endsAt: number }[]
 }

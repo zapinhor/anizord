@@ -48,6 +48,8 @@ export function incomeOf(item: Pick<Item, 'kind' | 'ref' | 'level' | 'special' |
   return item.special ? coins * RULES.specialIncome : coins
 }
 
+export const incomeSum = (items: readonly Item[]) => items.reduce((sum, item) => sum + incomeOf(item), 0)
+
 /** Itens iguais no mesmo nível, com as brilhantes e as especiais à parte, mostrados em um cartão só. */
 export interface Stack {
   readonly key: string

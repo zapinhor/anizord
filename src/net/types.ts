@@ -1,5 +1,7 @@
 import type { EditionId } from '@/data/editions'
 import type { PackRef } from '@/data/packs'
+import type { CosmeticKind, Look } from '@/data/cosmetics'
+import type { MedalStat } from '@/data/medals'
 import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
 
@@ -21,8 +23,11 @@ export interface Item {
   readonly bound: boolean
   /** Travado: ninguém pode pedir em troca, e não entra em fusão. */
   readonly locked: boolean
-  readonly busy: 'leilao' | 'robo' | 'bico' | null
+  readonly busy: 'leilao' | 'robo' | 'bico' | 'posto' | null
 }
+
+/** O que se mostra de uma carta que não é sua. */
+export type Card = Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition'>
 
 /** Carta sem dono definido: o que se deseja ou procura. */
 export interface CardRef {
@@ -70,8 +75,22 @@ export interface GameState {
   readonly robot: { readonly name: string; readonly slots: Partial<SlotItems> }
   readonly campaign: readonly number[]
   readonly offersWaiting: number
+  /** Avisos não lidos. */
+  readonly notices: number
+  /** Mensagens não lidas e pedidos de amizade. */
+  readonly social: number
   readonly wishes: readonly CardRef[]
   readonly gigs: readonly Gig[]
+  readonly posts: readonly PostState[]
+}
+
+export interface PostState {
+  readonly post: string
+  readonly points: number
+  /** Pontos por ciclo com quem está lá agora. */
+  readonly rate: number
+  /** Lugar (de 1 a 4) e o id da carta. */
+  readonly crew: Readonly<Record<string, string>>
 }
 
 /** Universo ou caixa comprado e ainda fechado. */
@@ -92,6 +111,28 @@ export interface Auction {
   readonly price: number | null
   readonly startPrice: number
   readonly endsAt: number
+  readonly createdAt: number
+  /** Você já deu lance aqui, mesmo que tenha sido coberto. */
+  readonly joined: boolean
+  /** Teto do seu lance automático. */
+  readonly auto: number | null
+  readonly bidCount: number
+  /** Os três últimos, do mais novo para o mais antigo. */
+  readonly bids: readonly { readonly name: string; readonly amount: number; readonly auto: boolean; readonly at: number }[]
+}
+
+export interface Bidding {
+  readonly leading: boolean
+  readonly price: number
+}
+
+export interface Ledger {
+  readonly bought: number
+  readonly spent: number
+  readonly sold: number
+  readonly earned: number
+  readonly fees: number
+  readonly entries: readonly { readonly id: string; readonly item: Card; readonly sold: boolean; readonly other: string; readonly price: number; readonly fee: number; readonly at: number }[]
 }
 
 export interface Market {
@@ -108,6 +149,8 @@ export interface Offer {
   readonly status: 'aberta' | 'aceita' | 'recusada' | 'cancelada' | 'vencida' | 'respondida'
   /** Resposta a uma proposta anterior. */
   readonly counter: boolean
+  readonly sticker: string | null
+  readonly reply: string | null
   readonly valid: boolean
   readonly createdAt: number
   readonly expiresAt: number
@@ -138,11 +181,12 @@ export interface RankedPlayer {
   readonly wins: number
   readonly losses: number
   readonly mine: boolean
+  readonly look: Look
   readonly robot: RobotSnapshot | null
 }
 
 export interface FeedEntry {
-  readonly kind: 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca'
+  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca'
   readonly player: string
   readonly data: Readonly<Record<string, unknown>>
   readonly at: number
@@ -150,6 +194,8 @@ export interface FeedEntry {
 
 export interface Ranking {
   readonly players: readonly RankedPlayer[]
+  /** Você e os dois de cada lado. */
+  readonly near: readonly RankedPlayer[]
   readonly position: number
   readonly feed: readonly FeedEntry[]
 }
@@ -160,6 +206,73 @@ export interface OtherPlayer {
   readonly robot: RobotSnapshot | null
   readonly items: readonly Item[]
   readonly wishes: readonly CardRef[]
+}
+
+export interface Notice {
+  readonly id: number
+  readonly kind: string
+  readonly data: Readonly<Record<string, unknown>>
+  readonly read: boolean
+  readonly at: number
+}
+
+export interface Bazaar {
+  readonly cycle: number
+  readonly endsAt: number
+  readonly offers: readonly { readonly slot: number; readonly price: number; readonly item: Card; readonly sold: boolean }[]
+}
+
+export type BlockId = 'vitrine' | 'robo' | 'medalhas' | 'numeros'
+
+export interface Profile {
+  readonly name: string
+  readonly mine: boolean
+  readonly bio: string
+  readonly look: Look
+  readonly blocks: readonly BlockId[]
+  readonly since: number
+  readonly seenAt: number
+  readonly trophies: number
+  readonly wins: number
+  readonly losses: number
+  readonly position: number
+  readonly income: number
+  readonly packs: number
+  readonly robot: RobotSnapshot | null
+  readonly showcase: readonly Item[]
+  readonly stats: Readonly<Record<MedalStat, number>>
+  readonly medals: readonly { readonly id: string; readonly at: number }[]
+  readonly cosmetics: readonly string[]
+}
+
+export interface Friend {
+  readonly name: string
+  readonly look: Look
+  readonly trophies: number
+  readonly seenAt: number
+  readonly unread: number
+  readonly last: Omit<Message, 'id'> | null
+}
+
+export interface Friends {
+  readonly friends: readonly Friend[]
+  readonly incoming: readonly string[]
+  readonly outgoing: readonly string[]
+  readonly blocked: readonly string[]
+}
+
+export interface Message {
+  readonly id: number
+  readonly mine: boolean
+  readonly body: string
+  readonly sticker: string | null
+  readonly at: number
+}
+
+export interface CandidateVotes {
+  readonly id: number
+  readonly votes: number
+  readonly mine: boolean
 }
 
 /** Funções do banco que o navegador pode chamar: argumentos e resposta. */
@@ -180,16 +293,38 @@ export interface Rpc {
   cancel_gig: [{ p_gig: string }, null]
   save_robot: [{ p_name: string; p_slots: SlotItems }, RobotSnapshot]
   create_auction: [{ p_item: string; p_price: number; p_hours: number }, null]
-  place_bid: [{ p_auction: string; p_amount: number }, null]
+  place_bid: [{ p_auction: string; p_amount: number }, Bidding]
+  set_auto_bid: [{ p_auction: string; p_max: number | null }, Bidding]
+  get_ledger: [Record<string, never>, Ledger]
   cancel_auction: [{ p_auction: string }, null]
   get_market: [Record<string, never>, Market]
-  create_offer: [{ p_player: string; p_give: readonly string[]; p_want: readonly string[] }, null]
-  answer_offer: [{ p_offer: string; p_accept: boolean }, null]
+  create_offer: [{ p_player: string; p_give: readonly string[]; p_want: readonly string[]; p_sticker: string | null }, null]
+  answer_offer: [{ p_offer: string; p_accept: boolean; p_sticker: string | null }, null]
   cancel_offer: [{ p_offer: string }, null]
-  counter_offer: [{ p_offer: string; p_give: readonly string[]; p_want: readonly string[] }, null]
+  counter_offer: [{ p_offer: string; p_give: readonly string[]; p_want: readonly string[]; p_sticker: string | null }, null]
   get_offers: [Record<string, never>, readonly Offer[]]
   start_fight: [{ p_stage: number | null }, FightStart]
   finish_fight: [{ p_fight: string; p_won: boolean }, FightReward]
   get_ranking: [Record<string, never>, Ranking]
   view_player: [{ p_name: string }, OtherPlayer]
+  get_notices: [Record<string, never>, readonly Notice[]]
+  read_notices: [{ p_until: number }, null]
+  get_feed: [Record<string, never>, readonly FeedEntry[]]
+  set_post: [{ p_post: string; p_slot: number; p_item: string | null }, null]
+  claim_post: [{ p_post: string }, { readonly count: number }]
+  get_bazaar: [Record<string, never>, Bazaar]
+  buy_bazaar: [{ p_cycle: number; p_slot: number }, Drawn]
+  get_profile: [{ p_name: string | null }, Profile]
+  save_profile: [{ p_bio: string; p_showcase: readonly string[]; p_blocks: readonly BlockId[] }, null]
+  buy_cosmetic: [{ p_id: string }, null]
+  set_look: [{ p_kind: CosmeticKind; p_id: string | null }, null]
+  ask_friend: [{ p_name: string }, null]
+  answer_friend: [{ p_name: string; p_accept: boolean }, null]
+  drop_friend: [{ p_name: string }, null]
+  block_player: [{ p_name: string; p_on: boolean }, null]
+  get_friends: [Record<string, never>, Friends]
+  get_chat: [{ p_name: string }, readonly Message[]]
+  send_message: [{ p_name: string; p_body: string; p_sticker: string | null }, null]
+  get_committee: [Record<string, never>, readonly CandidateVotes[]]
+  cast_vote: [{ p_candidate: number; p_on: boolean }, null]
 }

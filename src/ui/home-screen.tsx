@@ -7,7 +7,9 @@ import { coins } from '@/audio/sounds'
 import { GAME_NAME } from '@/config'
 import { RULES } from '@/data/economy'
 import { OPPONENTS } from '@/data/opponents'
+import { POST_BY_ID } from '@/data/posts'
 import { ACCOUNT, HOME } from '@/i18n/account'
+import { POST } from '@/i18n/places'
 import { BOX, GIGS } from '@/i18n/systems'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
@@ -19,6 +21,7 @@ import { buildOf } from '@/state/robot-items'
 import { act, playAsGuest, refresh, useSession } from '@/state/session'
 import { ErrorNote, Panel, Steps } from './bits'
 import { Button, LinkButton } from './button'
+import { HomeCommunity } from './home-community'
 import { openingOf, type Opening } from './opening'
 import { OpeningScene } from './opening-scene'
 import { cycleBoxLook } from './pack-art'
@@ -97,10 +100,11 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const sets = build ? setsOf(build.parts) : null
   const now = useServerNow()
   const jobsDone = game.gigs.filter(({ endsAt }) => endsAt <= now).length
+  const prizes = game.posts.reduce((sum, { post, points }) => sum + Math.floor(points / (POST_BY_ID.get(post)?.goal ?? Infinity)), 0)
   const next = OPPONENTS.find(({ stage }) => !game.campaign.includes(stage))
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
-      <section className="halftone flex flex-col items-center gap-4 rounded-2xl border-3 border-night p-4 pb-6 text-ink">
+      <section className="halftone flex flex-col items-center justify-center gap-4 rounded-2xl border-3 border-night p-4 pb-6 text-ink">
         <h2 className="font-display text-3xl leading-tight">{game.robot.name}</h2>
         {sets && <RobotArt sets={sets} label={game.robot.name} className="w-full max-w-lg" />}
         <div className="flex w-full flex-wrap justify-center gap-3">
@@ -118,6 +122,11 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
         {jobsDone > 0 && (
           <Link href="/bicos/" className="panel flex min-h-12 items-center p-4 text-lg font-bold text-energy">
             {t(GIGS.waiting, { count: jobsDone })}
+          </Link>
+        )}
+        {prizes > 0 && (
+          <Link href="/postos/" className="panel flex min-h-12 items-center p-4 text-lg font-bold text-energy">
+            {t(POST.waiting, { count: prizes })}
           </Link>
         )}
         <Panel title={t(HOME.nextOpponent)} className="flex flex-col gap-2">
@@ -181,7 +190,12 @@ export function HomeScreen() {
   }
   return (
     <Screen title={game?.player.name ? game.player.name : t(NAV.home)}>
-      {(playing) => <Dashboard {...playing} />}
+      {(playing) => (
+        <>
+          <Dashboard {...playing} />
+          {!playing.guest && <HomeCommunity game={playing.game} />}
+        </>
+      )}
     </Screen>
   )
 }

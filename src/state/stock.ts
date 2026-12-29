@@ -1,5 +1,6 @@
 import { RULES } from '@/data/economy'
 import { PART_PACKS, PILOT_PACKS, type PackRef } from '@/data/packs'
+import type { GameText } from '@/data/text'
 import type { Stock } from '@/net/types'
 
 export const packKey = ({ kind, pack }: PackRef) => `${kind}:${pack}`
@@ -35,3 +36,13 @@ export function autoQueue(packs: readonly Stock[], limit: number = RULES.packsPe
 export function trimQueue(packs: readonly Stock[], queue: readonly PackRef[]): PackRef[] {
   return queue.filter((ref, index) => leftOf(packs, queue.slice(0, index), ref) > 0)
 }
+
+/** Pacote escrito pelo banco. Null se esta versão do site não o conhece. */
+export function packRefOf(value: unknown): PackRef | null {
+  if (typeof value !== 'object' || value === null || !('kind' in value) || !('pack' in value)) return null
+  const ref = { kind: value.kind, pack: value.pack } as PackRef
+  return ORDER.includes(packKey(ref)) ? ref : null
+}
+
+export const packLabel = ({ kind, pack }: PackRef): GameText =>
+  (kind === 'piloto' ? PILOT_PACKS : PART_PACKS).find(({ id }) => id === pack)?.label ?? { pt: 'Pacote', en: 'Pack' }

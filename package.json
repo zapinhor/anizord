@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "pilots": "tsx scripts/fetch-pilots.ts",
+    "candidates": "tsx scripts/fetch-candidates.ts",
     "db:catalog": "tsx scripts/build-catalog.ts",
     "db:audit": "tsx scripts/audit-fights.ts",
     "balance": "tsx scripts/balance.ts",

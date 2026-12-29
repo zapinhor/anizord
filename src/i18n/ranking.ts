@@ -8,6 +8,9 @@ export const RANKING = {
   record: { pt: '{wins} vitórias, {losses} derrotas', en: '{wins} wins, {losses} losses' },
   you: { pt: 'Você', en: 'You' },
   trade: { pt: 'Propor troca', en: 'Offer trade' },
+  near: { pt: 'Perto de você', en: 'Near you' },
+  top: { pt: 'Os 50 primeiros', en: 'Top 50' },
+  overtake: { pt: 'Faltam {count} troféus para passar {name}.', en: '{count} trophies to pass {name}.' },
   empty: { pt: 'Nada por aqui ainda.', en: 'Nothing here yet.' },
   now: { pt: 'agora', en: 'now' },
   minutes: { pt: 'há {count} min', en: '{count} min ago' },
@@ -17,6 +20,7 @@ export const RANKING = {
 
 /** Frases do mural. Cada tipo é gravado pelo banco em game.feed. */
 export const NEWS = {
+  pacote: { pt: '{player} abriu {item}', en: '{player} opened {item}' },
   lendario: { pt: '{player} tirou {item}, lendário', en: '{player} drew {item}, a legendary' },
   fusao: { pt: '{player} fundiu {item} até o nível {level}', en: '{player} fused {item} up to level {level}' },
   especial: { pt: '{player} fez a especial {item}', en: '{player} made the {item} special' },

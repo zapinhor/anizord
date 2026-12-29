@@ -8,12 +8,14 @@ import type { GameText } from '@/data/text'
 import { ACCOUNT } from '@/i18n/account'
 import { LanguageSwitch } from '@/i18n/language-switch'
 import { FUSION, SHOP as SHOP_TEXT } from '@/i18n/collection'
+import { NOTICES } from '@/i18n/social'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { fusionCount } from '@/state/fusion'
+import { useLoading } from '@/state/loading'
 import { logout, useSession } from '@/state/session'
 import { stockTotal } from '@/state/stock'
-import { Dialog } from './bits'
+import { Badge, Dialog } from './bits'
 import { NavIcon, type IconId } from './icons'
 import { SoundSwitch, useClickSound } from './sound-switch'
 
@@ -31,14 +33,16 @@ const FIGHT: Entry = { href: '/lutar/', label: NAV.fight, icon: 'punho' }
 const GROUPS: readonly { readonly label: GameText; readonly entries: readonly Entry[] }[] = [
   {
     label: NAV.collectionGroup,
-    entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
+    entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/sucataria/', label: NAV.bazaar, icon: 'sucata' }, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
   },
-  { label: NAV.playGroup, entries: [FIGHT, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
+  { label: NAV.playGroup, entries: [FIGHT, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/postos/', label: NAV.posts, icon: 'posto' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
   {
     label: NAV.communityGroup,
     entries: [
       { href: '/trocas/', label: NAV.trades, icon: 'troca' },
       { href: '/leiloes/', label: NAV.auctions, icon: 'martelo' },
+      { href: '/amigos/', label: NAV.friends, icon: 'amigos' },
+      { href: '/comite/', label: NAV.committee, icon: 'voto' },
     ],
   },
   { label: NAV.otherGroup, entries: [{ href: '/como-jogar/', label: NAV.guide, icon: 'ajuda' }, { href: '/sobre/', label: NAV.about, icon: 'info' }] },
@@ -47,29 +51,18 @@ const BOTTOM = [HOME, WORKSHOP, FIGHT, SHOP]
 
 const same = (pathname: string, href: string) => pathname.replace(/\/$/, '') === href.replace(/\/$/, '')
 
-/** Avisos do menu: pacotes fechados e fusões prontas. Sem conta não há nenhum dos dois. */
+/** Avisos do menu: pacotes fechados, fusões prontas e conversas. Sem conta não há nenhum. */
 function useWaiting() {
   const { phase, game } = useSession()
   const items = phase === 'conta' ? game?.items : undefined
   const fusions = useMemo(() => (items ? fusionCount(items) : 0), [items])
-  return { fusions, packs: phase === 'conta' && game ? stockTotal(game.packs) : 0 }
-}
-
-function Badge({ count, text, className = '' }: { count: number; text: GameText; className?: string }) {
-  const { t } = useLang()
-  if (count === 0) return null
-  return (
-    <span className={`min-w-6 rounded-full border-2 border-night bg-[#FF3B4E] px-1.5 text-center text-sm leading-snug font-bold text-white tabular-nums ${className}`}>
-      <span aria-hidden="true">{count > 99 ? '99+' : count}</span>
-      <span className="sr-only">{t(text, { count })}</span>
-    </span>
-  )
+  return { fusions, packs: phase === 'conta' && game ? stockTotal(game.packs) : 0, social: phase === 'conta' ? (game?.social ?? 0) : 0 }
 }
 
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const { fusions, packs } = useWaiting()
+  const { fusions, packs, social } = useWaiting()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -88,6 +81,7 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
                 {t(entry.label)}
                 {entry.href === '/fundir/' && <Badge count={fusions} text={FUSION.waiting} className="ml-auto" />}
                 {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="ml-auto" />}
+                {entry.href === '/amigos/' && <Badge count={social} text={NOTICES.socialWaiting} className="ml-auto" />}
               </Link>
             </li>
           )
@@ -103,8 +97,14 @@ function AccountBox({ onNavigate }: { onNavigate?: () => void }) {
   const inside = phase === 'conta' || phase === 'sem-nome'
   return (
     <div className="flex flex-col gap-2 border-t-2 border-panel pt-3">
-      {(phase === 'conta' || phase === 'convidado') && (
-        <p className="truncate px-3 font-bold">{phase === 'conta' ? game?.player.name : t(ACCOUNT.guestBadge)}</p>
+      {phase === 'conta' && (
+        <Link href="/perfil/" onClick={onNavigate} className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-lg font-bold text-cream hover:bg-panel">
+          <NavIcon id="pessoa" />
+          <span className="line-clamp-1">{game?.player.name}</span>
+        </Link>
+      )}
+      {phase === 'convidado' && (
+        <p className="truncate px-3 font-bold">{t(ACCOUNT.guestBadge)}</p>
       )}
       {inside ? (
         <button
@@ -133,15 +133,17 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
-  const { fusions, packs } = useWaiting()
+  const { fusions, packs, social } = useWaiting()
+  const loading = useLoading()
   useClickSound()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+      {loading && <span aria-hidden="true" className="loading-bar fixed inset-x-0 top-0 z-50 h-1 bg-energy" />}
       <a href="#conteudo" className="absolute -top-20 left-2 z-50 rounded-lg bg-gold px-4 py-3 font-bold text-ink focus:top-2">
         {t(UI.skipToContent)}
       </a>
       <div className="hidden bg-night lg:block">
-        <nav aria-label={t(UI.mainMenu)} className="sticky top-0 flex h-dvh flex-col gap-4 overflow-y-auto p-3">
+        <nav aria-label={t(UI.mainMenu)} className="sticky top-0 flex h-dvh flex-col gap-3 [&_a]:min-h-9 [&_button]:min-h-9 overflow-y-auto p-3 [scrollbar-color:var(--color-line)_transparent] [scrollbar-width:thin]">
           <Link href="/" className="px-3 pt-2 font-display text-3xl">
             {GAME_NAME}
           </Link>
@@ -181,11 +183,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         >
           <NavIcon id="menu" />
           {t(UI.menu)}
-          <Badge count={fusions} text={FUSION.waiting} className="absolute top-1 left-1/2 ml-1.5" />
+          <Badge count={fusions + social} text={NOTICES.menuWaiting} className="absolute top-1 left-1/2 ml-1.5" />
         </button>
       </nav>
       {open && (
-        <Dialog title={GAME_NAME} onClose={close}>
+        <Dialog title={GAME_NAME} drawer onClose={close}>
           <div className="flex flex-col gap-4">
             <MenuGroups onNavigate={close} />
             <AccountBox onNavigate={close} />

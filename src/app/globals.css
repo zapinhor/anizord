@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import './opening.css';
 @import './editions.css';
+@import './looks.css';
 
 /* Celular deitado: sobra largura e falta altura. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 500px));
@@ -64,6 +65,101 @@ body {
   }
 }
 
+/* Lugar guardado: a luz passa enquanto os dados não chegam. */
+@utility skeleton {
+  background: linear-gradient(100deg, transparent 30%, #5b4b6b 50%, transparent 70%) 0 0 / 220% 100% var(--color-panel);
+  animation: skeleton 1.3s linear infinite;
+}
+@keyframes skeleton {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+/* Ponto rosa que sai da carta do posto e cai na barra. */
+@utility post-spark {
+  animation: post-spark 2.4s ease-in infinite both;
+}
+@keyframes post-spark {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -60px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(calc(-50% + var(--drift)), -24px);
+  }
+  80% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--drift)), 34px) scale(0.7);
+  }
+}
+
+@utility merchant-hop {
+  animation: merchant-hop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes merchant-hop {
+  from {
+    transform: translateY(18%) rotate(-4deg);
+  }
+}
+
+/* Carta que inclina com o cursor. Os ângulos vêm de src/ui/tilt.ts. */
+@utility tilt {
+  transform: perspective(700px) translateY(var(--lift, 0)) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.18s ease-out;
+}
+@utility tilt-shine {
+  background: radial-gradient(circle at var(--shine-x, 50%) var(--shine-y, 50%), #ffffff59, transparent 45%);
+  opacity: var(--shine, 0);
+  transition: opacity 0.18s;
+}
+
+@utility loading-bar {
+  transform-origin: left;
+  animation: loading-bar 6s cubic-bezier(0.1, 0.7, 0.2, 1) both;
+}
+@keyframes loading-bar {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
+@utility dialog-pop {
+  animation: dialog-pop 0.12s ease-out both;
+}
+@utility dialog-drawer {
+  animation: dialog-drawer 0.3s cubic-bezier(0.1, 0.8, 0.2, 1) both;
+}
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+@keyframes dialog-drawer {
+  from {
+    transform: translateX(100%);
+  }
+}
+dialog::backdrop {
+  animation: dialog-shade 0.3s ease-out both;
+}
+@keyframes dialog-shade {
+  from {
+    opacity: 0;
+  }
+}
+
 @utility panel {
   background: var(--color-panel);
   border: 3px solid var(--color-night);
@@ -77,6 +173,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .tilt {
+    transform: none;
+  }
   *,
   ::before,
   ::after {

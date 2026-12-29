@@ -2,17 +2,19 @@
 
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { RULES } from '@/data/economy'
+import type { StickerId } from '@/data/stickers'
 import { TRADES } from '@/i18n/market'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { CardRef, Item, Offer, OtherPlayer } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
-import { isFree, stacksOf } from '@/state/items'
+import { incomeSum, isFree, stacksOf } from '@/state/items'
 import { act, useSession } from '@/state/session'
 import { ErrorNote, Panel } from './bits'
 import { Button } from './button'
 import { CardFilterBar } from './card-filters'
 import { ItemCard } from './item-card'
+import { StickerPicker } from './sticker'
 import { TextField } from './text-field'
 import { useAction } from './use-action'
 
@@ -36,6 +38,7 @@ function PickList({ title, items, wishes, wishLabel, picked, onChange }: PickLis
   }, [items, filters, wishes, picked, t])
   return (
     <Panel title={`${title} (${picked.length}/${RULES.maxItemsPerSide})`} className="flex flex-col gap-3">
+      {picked.length > 0 && <p className="font-bold text-gold">{t(TRADES.perCycle, { count: incomeSum(items.filter(({ id }) => picked.includes(id))) })}</p>}
       {items.length === 0 ? (
         <p className="text-soft">{t(TRADES.nothing)}</p>
       ) : (
@@ -82,6 +85,7 @@ export function TradeForm({ items, partner, counter, onSent }: TradeFormProps) {
   const [other, setOther] = useState<OtherPlayer | null>(null)
   const [give, setGive] = useState<readonly string[]>([])
   const [want, setWant] = useState<readonly string[]>([])
+  const [sticker, setSticker] = useState<StickerId | null>(null)
 
   const mine = items.filter((item) => isFree(item) && !item.bound)
 
@@ -109,7 +113,7 @@ export function TradeForm({ items, partner, counter, onSent }: TradeFormProps) {
   }
   const send = (to: string) =>
     void run(async () => {
-      await act(() => (counter ? rpc('counter_offer', { p_offer: counter.id, p_give: give, p_want: want }) : rpc('create_offer', { p_player: to, p_give: give, p_want: want })))
+      await act(() => (counter ? rpc('counter_offer', { p_offer: counter.id, p_give: give, p_want: want, p_sticker: sticker }) : rpc('create_offer', { p_player: to, p_give: give, p_want: want, p_sticker: sticker })))
       onSent(to)
     })
 
@@ -135,6 +139,10 @@ export function TradeForm({ items, partner, counter, onSent }: TradeFormProps) {
           <div className="grid gap-4 lg:grid-cols-2">
             <PickList title={`${t(TRADES.give)}: ${t(TRADES.myItems).toLowerCase()}`} items={mine} wishes={other.wishes} wishLabel={t(TRADES.theyWant)} picked={give} onChange={setGive} />
             <PickList title={`${t(TRADES.get)}: ${t(TRADES.theirItems, { name: other.name })}`} items={other.items} wishes={game?.wishes ?? []} wishLabel={t(TRADES.youWant)} picked={want} onChange={setWant} />
+          </div>
+          <div>
+            <p className="font-semibold">{t(TRADES.sticker)}</p>
+            <StickerPicker value={sticker} onPick={setSticker} />
           </div>
           <Button tone="energy" disabled={busy || give.length === 0 || want.length === 0} onClick={() => send(other.name)} className="self-start">
             {t(counter ? TRADES.sendCounter : TRADES.send)}
