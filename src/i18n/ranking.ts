@@ -1,0 +1,24 @@
+import type { GameText } from '@/data/text'
+
+export const RANKING = {
+  players: { pt: 'Troféus', en: 'Trophies' },
+  news: { pt: 'Novidades', en: 'News' },
+  yourPlace: { pt: 'Você está em {position}º lugar, com {count} troféus.', en: 'You are number {position}, with {count} trophies.' },
+  howTo: { pt: 'Só as lutas de ranking mexem nos troféus.', en: 'Only ranked fights change your trophies.' },
+  record: { pt: '{wins} vitórias, {losses} derrotas', en: '{wins} wins, {losses} losses' },
+  you: { pt: 'Você', en: 'You' },
+  trade: { pt: 'Propor troca', en: 'Offer trade' },
+  empty: { pt: 'Nada por aqui ainda.', en: 'Nothing here yet.' },
+  now: { pt: 'agora', en: 'now' },
+  minutes: { pt: 'há {count} min', en: '{count} min ago' },
+  hours: { pt: 'há {count} h', en: '{count} h ago' },
+  days: { pt: 'há {count} d', en: '{count} d ago' },
+} as const satisfies Record<string, GameText>
+
+/** Frases do mural. Cada tipo é gravado pelo banco em game.feed. */
+export const NEWS = {
+  lendario: { pt: '{player} tirou {item}, lendário', en: '{player} drew {item}, a legendary' },
+  fusao: { pt: '{player} fundiu {item} até o nível {level}', en: '{player} fused {item} up to level {level}' },
+  leilao: { pt: '{player} levou {item} no leilão por {price} moedas', en: '{player} won {item} at auction for {price} coins' },
+  troca: { pt: '{player} trocou itens com {other}', en: '{player} traded items with {other}' },
+} as const satisfies Record<string, GameText>
