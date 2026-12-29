@@ -1,4 +1,4 @@
-/* Cena de abertura: pacotes, caixas e fusão. Os tempos vêm de src/ui/opening-timeline.ts, em --length. */
+/* Cena de abertura: pacotes, caixas, fusão e troca. Os tempos vêm de src/ui/opening-timeline.ts, em --length. */
 
 @keyframes pack-drop {
   from {
@@ -113,6 +113,58 @@
   }
 }
 
+/* --side: -1 é a mão do jogador, 1 a do outro. --hx e --hy dizem onde elas ficam: em pé, uma sobre a outra; deitado, lado a lado. */
+@keyframes hand-in {
+  from {
+    transform: translate(calc(var(--side) * var(--hx) * 4), calc(var(--side) * var(--hy) * 4)) rotate(calc(var(--side) * 20deg));
+  }
+  70% {
+    transform: translate(calc(var(--side) * var(--hx) * 0.88), calc(var(--side) * var(--hy) * 0.88)) rotate(calc(var(--side) * -2deg));
+  }
+  to {
+    transform: translate(calc(var(--side) * var(--hx)), calc(var(--side) * var(--hy)));
+  }
+}
+
+/* Uma volta e meia: cada mão termina do lado oposto antes de bater no centro. */
+@keyframes hand-orbit {
+  from {
+    transform: rotate(0deg) translate(calc(var(--side) * var(--hx)), calc(var(--side) * var(--hy))) rotate(0deg) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7);
+  }
+  82% {
+    transform: rotate(400deg) translate(calc(var(--side) * var(--hx) * 0.8), calc(var(--side) * var(--hy) * 0.8)) rotate(-400deg) scale(0.9);
+    filter: brightness(1.3);
+  }
+  to {
+    transform: rotate(540deg) translate(0px, 0px) rotate(-540deg) scale(0.6);
+    filter: brightness(5) contrast(0.5);
+  }
+}
+
+@keyframes hand-leave {
+  from {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  to {
+    transform: translate(calc(var(--side) * var(--hx) * -5), calc(var(--side) * var(--hy) * -5)) rotate(200deg);
+  }
+}
+
+@keyframes hand-arrive {
+  from {
+    transform: scale(0.5);
+  }
+  45% {
+    transform: scale(1.35) rotate(5deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(6%) scale(0.6);
+    opacity: 0;
+  }
+}
+
 @keyframes card-deal {
   from {
     transform: translateY(18vh) rotate(var(--turn, 0deg)) scale(0.2);
@@ -171,6 +223,18 @@
 @utility scene-merge-charge {
   animation: merge-charge var(--length) ease-in-out both;
 }
+@utility scene-hand-in {
+  animation: hand-in 0.55s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@utility scene-hand-orbit {
+  animation: hand-orbit var(--length) linear both;
+}
+@utility scene-hand-leave {
+  animation: hand-leave var(--length) cubic-bezier(0.3, 0, 0.8, 0.5) both;
+}
+@utility scene-hand-arrive {
+  animation: hand-arrive var(--length) ease-out both;
+}
 @utility scene-deal {
   animation: card-deal 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
 }
@@ -195,4 +259,17 @@
 @utility scene-word {
   -webkit-text-stroke: 10px var(--color-ink);
   paint-order: stroke fill;
+}
+
+/* Mesa da troca. As mãos usam o tamanho dela, e não o da janela. */
+@utility scene-table {
+  container-type: size;
+}
+@utility scene-hand {
+  --hx: 0cqw;
+  --hy: -25cqh;
+  @media (orientation: landscape) {
+    --hx: 25cqw;
+    --hy: 0cqh;
+  }
 }

@@ -2,8 +2,8 @@ import type { Item } from '@/net/types'
 
 export interface Opening {
   readonly items: readonly Item[]
-  /** Itens que a pessoa ainda não tinha em nenhum nível. */
-  readonly fresh: ReadonlySet<string>
+  /** Itens que a pessoa ainda não tinha em nenhum nível. Ausente quando não dá mais para saber. */
+  readonly fresh?: ReadonlySet<string>
 }
 
 /** Junta o que saiu com a informação de novo ou repetido, olhando a coleção de antes. */

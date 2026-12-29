@@ -80,6 +80,35 @@ export const merge: Sound = (kit) => {
   sparkle(kit, 10, 0.15, 0.6)
 }
 
+/** Duas mãos de cartas chegando, uma de cada lado. */
+export const hands: Sound = (kit) => {
+  for (const at of [0, 0.12]) kit.hiss({ at, length: 0.34, gain: 0.08, filter: 'bandpass', freq: 700, to: 2800, attack: 0.16 })
+  thump(kit, 0.3, 0.2)
+  thump(kit, 0.42, 0.24)
+}
+
+/** Cartas girando: o motor da carga com sopros cada vez mais juntos. */
+export const orbit =
+  (seconds: number): Sound =>
+  (kit) => {
+    kit.engine(seconds, 0.08)
+    let gap = seconds * 0.24
+    for (let at = 0; at < seconds - 0.05; at += gap, gap *= 0.8) {
+      const length = Math.min(Math.max(gap, 0.06), seconds - at)
+      kit.hiss({ at, length, gain: 0.05 + (at / seconds) * 0.05, filter: 'bandpass', freq: 600 + (at / seconds) * 1400, to: 3000, attack: length / 2 })
+      if (gap < 0.06) gap = 0.075
+    }
+  }
+
+/** Aperto de mão de robô: dois metais, um de cada jogador, e o acorde de negócio fechado. */
+export const swap: Sound = (kit) => {
+  hit(kit)
+  metal(kit, 0, 0.12)
+  metal(kit, 0.13, 0.12)
+  ;[A5, D6, F6, A6].forEach((freq, index) => kit.tone({ at: 0.24 + index * 0.06, freq, length: 0.5, gain: 0.06 }))
+  sparkle(kit, 8, 0.25, 0.5)
+}
+
 export const deal =
   (count: number): Sound =>
   (kit) => {

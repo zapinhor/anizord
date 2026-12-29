@@ -24,7 +24,13 @@ describe('ordem da abertura', () => {
     const beats = beatsOf('pacote', ['comum', 'lendario'])
     expect(beats.map(({ kind }) => kind)).toEqual(['cair', 'carregar', 'segurar', 'romper', 'sair', 'virar', 'virar', 'fim'])
     expect(beats.every(({ at }, index) => index === 0 || at > (beats[index - 1]?.at ?? 0))).toBe(true)
-    expect(beats[3]?.at).toBe(LENGTH.cair + LENGTH.carregar.pacote + LENGTH.segurar)
+    expect(beats[3]?.at).toBe(LENGTH.cair.pacote + LENGTH.carregar.pacote + LENGTH.segurar)
+  })
+
+  it('na troca, mostra os dois lados por mais tempo antes de girar', () => {
+    const [enter, spin] = beatsOf('troca', ['comum'])
+    expect([enter?.kind, spin?.kind, spin?.at]).toEqual(['cair', 'carregar', LENGTH.cair.troca])
+    expect(LENGTH.cair.troca).toBeGreaterThan(LENGTH.cair.pacote * 3)
   })
 
   it('segura a tela por mais tempo na carta mais rara', () => {
@@ -37,7 +43,7 @@ describe('ordem da abertura', () => {
 describe('novo ou repetido', () => {
   it('conta como novo só o primeiro de cada, e nunca o que já existia', () => {
     const { fresh } = openingOf([item('1', '17'), item('2', '17'), item('3', '40')], [item('0', '40')])
-    expect([...fresh]).toEqual(['1'])
+    expect([...(fresh ?? [])]).toEqual(['1'])
   })
 })
 

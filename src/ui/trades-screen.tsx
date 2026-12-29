@@ -8,11 +8,14 @@ import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { Item, Offer } from '@/net/types'
+import { nameOf } from '@/state/items'
 import { act } from '@/state/session'
 import { ErrorNote } from './bits'
 import { Button } from './button'
 import { ConfirmButton } from './confirm-button'
 import { ItemFace } from './item-card'
+import { openingOf, type Opening } from './opening'
+import { OpeningScene } from './opening-scene'
 import { Screen } from './screen'
 import { Tabs } from './tabs'
 import { duration, useServerNow } from './time'
@@ -45,9 +48,10 @@ interface OfferCardProps {
   readonly onAnswer: (accept: boolean) => void
   readonly onCounter: () => void
   readonly onCancel: () => void
+  readonly onWatch: () => void
 }
 
-function OfferCard({ offer, busy, onAnswer, onCounter, onCancel }: OfferCardProps) {
+function OfferCard({ offer, busy, onAnswer, onCounter, onCancel, onWatch }: OfferCardProps) {
   const { t } = useLang()
   const left = offer.expiresAt - useServerNow()
   const open = offer.status === 'aberta'
@@ -85,7 +89,33 @@ function OfferCard({ offer, busy, onAnswer, onCounter, onCancel }: OfferCardProp
           )}
         </div>
       )}
+      {offer.status === 'aceita' && (
+        <Button tone="cream" onClick={onWatch} className="self-start">
+          {t(TRADES.watch)}
+        </Button>
+      )}
     </li>
+  )
+}
+
+interface TradeSceneProps {
+  readonly offer: Offer
+  readonly opening: Opening
+  readonly onClose: () => void
+}
+
+/** A troca já feita, em cena: as cartas dos dois se cruzam e as recebidas ficam na mesa. */
+function TradeScene({ offer: { give, get, other }, opening, onClose }: TradeSceneProps) {
+  const { t } = useLang()
+  const swap = { give, get, giveLabel: t(TRADES.give), getLabel: t(TRADES.theyGive, { name: other }) }
+  return (
+    <OpeningScene
+      title={t(TRADES.with, { name: other })}
+      note={t(TRADES.gave, { name: other, items: give.map((item) => t(nameOf(item))).join(', ') })}
+      wrapped={{ swap }}
+      opening={opening}
+      onClose={onClose}
+    />
   )
 }
 
@@ -97,19 +127,31 @@ function Trades({ items }: { items: readonly Item[] }) {
   const [view, setView] = useState<View>(partner ? 'nova' : 'recebidas')
   const [counter, setCounter] = useState<Offer | null>(null)
   const [note, setNote] = useState<string | null>(null)
+  const [scene, setScene] = useState<{ offer: Offer; opening: Opening } | null>(null)
   const { data, error: loadError, reload } = useRemote(loadOffers)
   const { run, busy, error } = useAction()
 
-  const change = (action: () => Promise<unknown>, done?: string) =>
+  const change = (action: () => Promise<unknown>, done?: () => void) =>
     void run(async () => {
       setNote(null)
       try {
         await act(action)
-        if (done) setNote(done)
+        done?.()
       } finally {
         await reload()
       }
     })
+  const answer = (offer: Offer, accept: boolean) => {
+    const before = items
+    change(
+      () => rpc('answer_offer', { p_offer: offer.id, p_accept: accept }),
+      () => {
+        if (!accept) return
+        setNote(t(TRADES.done))
+        setScene({ offer, opening: openingOf(offer.get, before) })
+      },
+    )
+  }
   const offers = data?.filter(({ mine }) => mine === (view === 'enviadas')) ?? []
 
   return (
@@ -158,17 +200,19 @@ function Trades({ items }: { items: readonly Item[] }) {
               key={offer.id}
               offer={offer}
               busy={busy}
-              onAnswer={(accept) => change(() => rpc('answer_offer', { p_offer: offer.id, p_accept: accept }), accept ? t(TRADES.done) : undefined)}
+              onAnswer={(accept) => answer(offer, accept)}
               onCounter={() => {
                 setCounter(offer)
                 setView('nova')
                 setNote(null)
               }}
               onCancel={() => change(() => rpc('cancel_offer', { p_offer: offer.id }))}
+              onWatch={() => setScene({ offer, opening: { items: offer.get } })}
             />
           ))}
         </ul>
       )}
+      {scene && <TradeScene offer={scene.offer} opening={scene.opening} onClose={() => setScene(null)} />}
     </div>
   )
 }

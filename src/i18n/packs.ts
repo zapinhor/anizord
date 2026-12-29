@@ -7,6 +7,7 @@ export const PACKS = {
   rip: { pt: 'RASG!', en: 'RIP!' },
   clang: { pt: 'CLANG!', en: 'CLANG!' },
   fused: { pt: 'KRAK!', en: 'KRAK!' },
+  swapped: { pt: 'TROCA!', en: 'TRADE!' },
   epico: { pt: 'Épico!', en: 'Epic!' },
   lendario: { pt: 'Lendário!', en: 'Legendary!' },
   especial: { pt: 'Especial!', en: 'Special!' },

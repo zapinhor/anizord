@@ -1,6 +1,9 @@
 @import 'tailwindcss';
 @import './opening.css';
 
+/* Celular deitado: sobra largura e falta altura. */
+@custom-variant short (@media (orientation: landscape) and (max-height: 500px));
+
 @theme {
   --color-ink: #181324;
   --color-night: #0d0916;

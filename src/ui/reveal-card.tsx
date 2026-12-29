@@ -93,7 +93,7 @@ export function CardFront({ item, fresh }: CardFrontProps) {
         )}
         {item.special && <span className={`absolute left-0 rounded-r-lg border-y-3 border-r-3 border-ink bg-energy px-1.5 text-sm leading-snug font-bold text-ink ${pilot ? 'top-5' : 'top-2'}`}>{t(PACKS.special)}</span>}
         <span className="absolute inset-x-0 bottom-0 flex flex-col gap-0.5 border-t-3 border-ink bg-ink px-1.5 py-1 text-white">
-          <span className="line-clamp-2 text-sm leading-[1.05] font-bold sm:text-lg sm:leading-tight">{title}</span>
+          <span className="line-clamp-2 text-sm leading-[1.05] font-bold sm:text-lg sm:leading-tight short:text-sm short:leading-[1.05]">{title}</span>
           <span className="hidden truncate text-sm leading-tight text-soft @[7rem]:block">{detail}</span>
           {item.level > 1 && <LevelPips level={item.level} />}
         </span>

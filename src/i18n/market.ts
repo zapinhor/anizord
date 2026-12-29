@@ -38,6 +38,10 @@ export const TRADES = {
   nothing: { pt: 'Nada para trocar agora.', en: 'Nothing to trade right now.' },
   send: { pt: 'Mandar proposta', en: 'Send offer' },
   sentNote: { pt: 'Proposta enviada para {name}.', en: 'Offer sent to {name}.' },
+  theyGive: { pt: '{name} dá', en: '{name} gives' },
+  with: { pt: 'Troca com {name}', en: 'Trade with {name}' },
+  gave: { pt: 'Foi para {name}: {items}', en: 'Went to {name}: {items}' },
+  watch: { pt: 'Ver a troca', en: 'Watch the trade' },
   done: { pt: 'Troca feita. Os itens já estão na sua coleção.', en: 'Trade done. The items are in your collection.' },
 } as const satisfies Record<string, GameText>
 

@@ -1,7 +1,7 @@
 import { RARITY_IDS, type RarityId } from '@/data/rarities'
 
-/** De onde os itens saem: pacote de pilotos, caixa de peças ou itens que se fundem. */
-export type OpeningKind = 'pacote' | 'caixa' | 'fusao'
+/** De onde os itens saem: pacote de pilotos, caixa de peças, itens que se fundem ou troca com outro jogador. */
+export type OpeningKind = 'pacote' | 'caixa' | 'fusao' | 'troca'
 
 export type Beat =
   | { readonly at: number; readonly kind: 'cair' | 'carregar' | 'segurar' | 'romper' | 'sair' | 'fim' }
@@ -9,8 +9,9 @@ export type Beat =
 
 /** Milissegundos de cada momento. */
 export const LENGTH = {
-  cair: 480,
-  carregar: { pacote: 1050, caixa: 1050, fusao: 1500 },
+  /** Na troca, dá tempo de ler as cartas dos dois lados. */
+  cair: { pacote: 480, caixa: 480, fusao: 480, troca: 1700 },
+  carregar: { pacote: 1050, caixa: 1050, fusao: 1500, troca: 1500 },
   /** Silêncio curto antes do estouro. É ele que dá o peso. */
   segurar: 70,
   romper: 420,
@@ -35,7 +36,7 @@ export function beatsOf(kind: OpeningKind, rarities: readonly RarityId[]): Beat[
     beats.push({ at, kind: name })
     at += length
   }
-  push('cair', LENGTH.cair)
+  push('cair', LENGTH.cair[kind])
   push('carregar', LENGTH.carregar[kind])
   push('segurar', LENGTH.segurar)
   push('romper', LENGTH.romper)

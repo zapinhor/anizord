@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from 'react'
 import { play } from '@/audio/engine'
-import { charge, clang, deal, drop, FLIP, merge, tear } from '@/audio/sounds'
+import { charge, clang, deal, drop, FLIP, hands, merge, orbit, swap, tear } from '@/audio/sounds'
 import { RARITY_IDS, type RarityId } from '@/data/rarities'
 import { useReducedMotion } from '@/state/preferences'
 import { beatsOf, LENGTH, type Beat, type OpeningKind } from './opening-timeline'
@@ -10,7 +10,8 @@ import { useParticles } from './use-particles'
 
 const CREAM = '#FFF0D2'
 const GATHER_EVERY = 70
-const HIT = { pacote: tear, caixa: clang, fusao: merge } as const
+const HIT = { pacote: tear, caixa: clang, fusao: merge, troca: swap } as const
+const ENTER = { pacote: drop, caixa: drop, fusao: deal(2), troca: hands } as const
 
 export interface OpeningCard {
   readonly rarity: RarityId
@@ -56,7 +57,7 @@ export function useOpening(kind: OpeningKind, color: string, cards: readonly Ope
 
     const gather = () => {
       const length = LENGTH.carregar[from]
-      hush = play(charge(length / 1000))
+      hush = play((from === 'troca' ? orbit : charge)(length / 1000))
       const began = performance.now()
       let lit = false
       gathering = window.setInterval(() => {
@@ -100,7 +101,7 @@ export function useOpening(kind: OpeningKind, color: string, cards: readonly Ope
     }
 
     const enter = (beat: Beat) => {
-      if (beat.kind === 'cair') play(from === 'fusao' ? deal(2) : drop)
+      if (beat.kind === 'cair') play(ENTER[from])
       else if (beat.kind === 'carregar') gather()
       else if (beat.kind === 'segurar') {
         window.clearInterval(gathering)
