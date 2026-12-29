@@ -1,0 +1,31 @@
+import { FUSION_PARTS } from '@/data/moves'
+import type { Crew } from './robot'
+
+/** Consoantes + vogais, com "n" ou "r" final quando não puxa a próxima vogal. */
+const SYLLABLE = /[^aeiouy]*[aeiou]+(?:[nr](?![aeiouy]))?|[^aeiou]+y|[^aeiou]+$/gi
+
+export function syllablesOf(word: string): string[] {
+  return word.toLowerCase().match(SYLLABLE) ?? []
+}
+
+function syllablesOfPilot(fullName: string): string[] {
+  const firstName = fullName.split(' ')[0] ?? fullName
+  const syllables = syllablesOf(firstName)
+  return syllables.length > 0 ? syllables : [firstName.toLowerCase()]
+}
+
+/** Nome automático: começo da cabeça, meio do braço direito e fim das pernas. */
+export function autoName(crew: Crew): string {
+  const head = syllablesOfPilot(crew.cabeca.name)
+  const arm = syllablesOfPilot(crew.bracoDireito.name)
+  const legs = syllablesOfPilot(crew.pernas.name)
+  const pieces = [head[0], arm[Math.floor(arm.length / 2)], legs[legs.length - 1]]
+  const name = pieces.filter((piece, index) => piece !== pieces[index - 1]).join('')
+  return name.charAt(0).toUpperCase() + name.slice(1)
+}
+
+/** Nome do Golpe Fusão: a arma dá o substantivo, e a cabeça dá o adjetivo. */
+export function fusionName(crew: Crew): string {
+  const { noun } = FUSION_PARTS[crew.bracoDireito.classId]
+  return `${noun} ${FUSION_PARTS[crew.cabeca.classId].adjective}`
+}

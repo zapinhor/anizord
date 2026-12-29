@@ -1,0 +1,374 @@
+{
+  "data": {
+    "Page": {
+      "media": [
+        {
+          "id": 20,
+          "title": {
+            "romaji": "NARUTO",
+            "english": "Naruto"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 14,
+                  "name": {
+                    "full": "Itachi Uchiha"
+                  },
+                  "favourites": 19403,
+                  "siteUrl": "https://anilist.co/character/14"
+                }
+              },
+              {
+                "node": {
+                  "id": 85,
+                  "name": {
+                    "full": "Kakashi Hatake"
+                  },
+                  "favourites": 18827,
+                  "siteUrl": "https://anilist.co/character/85"
+                }
+              },
+              {
+                "node": {
+                  "id": 17,
+                  "name": {
+                    "full": "Naruto Uzumaki"
+                  },
+                  "favourites": 16540,
+                  "siteUrl": "https://anilist.co/character/17"
+                }
+              },
+              {
+                "node": {
+                  "id": 13,
+                  "name": {
+                    "full": "Sasuke Uchiha"
+                  },
+                  "favourites": 12061,
+                  "siteUrl": "https://anilist.co/character/13"
+                }
+              },
+              {
+                "node": {
+                  "id": 2007,
+                  "name": {
+                    "full": "Shikamaru Nara"
+                  },
+                  "favourites": 7770,
+                  "siteUrl": "https://anilist.co/character/2007"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 21,
+          "title": {
+            "romaji": "ONE PIECE",
+            "english": "ONE PIECE"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 40,
+                  "name": {
+                    "full": "Luffy Monkey"
+                  },
+                  "favourites": 29079,
+                  "siteUrl": "https://anilist.co/character/40"
+                }
+              },
+              {
+                "node": {
+                  "id": 62,
+                  "name": {
+                    "full": "Zoro Roronoa"
+                  },
+                  "favourites": 22881,
+                  "siteUrl": "https://anilist.co/character/62"
+                }
+              },
+              {
+                "node": {
+                  "id": 61,
+                  "name": {
+                    "full": "Robin Nico"
+                  },
+                  "favourites": 12461,
+                  "siteUrl": "https://anilist.co/character/61"
+                }
+              },
+              {
+                "node": {
+                  "id": 305,
+                  "name": {
+                    "full": "Sanji"
+                  },
+                  "favourites": 12369,
+                  "siteUrl": "https://anilist.co/character/305"
+                }
+              },
+              {
+                "node": {
+                  "id": 13767,
+                  "name": {
+                    "full": "Law Trafalgar"
+                  },
+                  "favourites": 8625,
+                  "siteUrl": "https://anilist.co/character/13767"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 813,
+          "title": {
+            "romaji": "Dragon Ball Z",
+            "english": "Dragon Ball Z"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 246,
+                  "name": {
+                    "full": "Gokuu Son"
+                  },
+                  "favourites": 8981,
+                  "siteUrl": "https://anilist.co/character/246"
+                }
+              },
+              {
+                "node": {
+                  "id": 913,
+                  "name": {
+                    "full": "Vegeta"
+                  },
+                  "favourites": 6768,
+                  "siteUrl": "https://anilist.co/character/913"
+                }
+              },
+              {
+                "node": {
+                  "id": 2707,
+                  "name": {
+                    "full": "Trunks"
+                  },
+                  "favourites": 3619,
+                  "siteUrl": "https://anilist.co/character/2707"
+                }
+              },
+              {
+                "node": {
+                  "id": 2093,
+                  "name": {
+                    "full": "Gohan Son"
+                  },
+                  "favourites": 3597,
+                  "siteUrl": "https://anilist.co/character/2093"
+                }
+              },
+              {
+                "node": {
+                  "id": 914,
+                  "name": {
+                    "full": "Piccolo"
+                  },
+                  "favourites": 3362,
+                  "siteUrl": "https://anilist.co/character/914"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 16498,
+          "title": {
+            "romaji": "Shingeki no Kyojin",
+            "english": "Attack on Titan"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 45627,
+                  "name": {
+                    "full": "Levi"
+                  },
+                  "favourites": 35831,
+                  "siteUrl": "https://anilist.co/character/45627"
+                }
+              },
+              {
+                "node": {
+                  "id": 40882,
+                  "name": {
+                    "full": "Eren Yeager"
+                  },
+                  "favourites": 29556,
+                  "siteUrl": "https://anilist.co/character/40882"
+                }
+              },
+              {
+                "node": {
+                  "id": 40881,
+                  "name": {
+                    "full": "Mikasa Ackerman"
+                  },
+                  "favourites": 24120,
+                  "siteUrl": "https://anilist.co/character/40881"
+                }
+              },
+              {
+                "node": {
+                  "id": 46494,
+                  "name": {
+                    "full": "Armin Arlert"
+                  },
+                  "favourites": 13335,
+                  "siteUrl": "https://anilist.co/character/46494"
+                }
+              },
+              {
+                "node": {
+                  "id": 71121,
+                  "name": {
+                    "full": "Hange Zoe"
+                  },
+                  "favourites": 13215,
+                  "siteUrl": "https://anilist.co/character/71121"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 101922,
+          "title": {
+            "romaji": "Kimetsu no Yaiba",
+            "english": "Demon Slayer: Kimetsu no Yaiba"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 126071,
+                  "name": {
+                    "full": "Tanjirou Kamado"
+                  },
+                  "favourites": 16612,
+                  "siteUrl": "https://anilist.co/character/126071"
+                }
+              },
+              {
+                "node": {
+                  "id": 127518,
+                  "name": {
+                    "full": "Nezuko Kamado"
+                  },
+                  "favourites": 13619,
+                  "siteUrl": "https://anilist.co/character/127518"
+                }
+              },
+              {
+                "node": {
+                  "id": 129130,
+                  "name": {
+                    "full": "Inosuke Hashibira"
+                  },
+                  "favourites": 13433,
+                  "siteUrl": "https://anilist.co/character/129130"
+                }
+              },
+              {
+                "node": {
+                  "id": 129131,
+                  "name": {
+                    "full": "Zenitsu Agatsuma"
+                  },
+                  "favourites": 12514,
+                  "siteUrl": "https://anilist.co/character/129131"
+                }
+              },
+              {
+                "node": {
+                  "id": 130050,
+                  "name": {
+                    "full": "Giyuu Tomioka"
+                  },
+                  "favourites": 11567,
+                  "siteUrl": "https://anilist.co/character/130050"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "id": 113415,
+          "title": {
+            "romaji": "Jujutsu Kaisen",
+            "english": "JUJUTSU KAISEN"
+          },
+          "characters": {
+            "edges": [
+              {
+                "node": {
+                  "id": 127691,
+                  "name": {
+                    "full": "Satoru Gojou"
+                  },
+                  "favourites": 36417,
+                  "siteUrl": "https://anilist.co/character/127691"
+                }
+              },
+              {
+                "node": {
+                  "id": 127212,
+                  "name": {
+                    "full": "Yuuji Itadori"
+                  },
+                  "favourites": 19412,
+                  "siteUrl": "https://anilist.co/character/127212"
+                }
+              },
+              {
+                "node": {
+                  "id": 126635,
+                  "name": {
+                    "full": "Megumi Fushiguro"
+                  },
+                  "favourites": 16169,
+                  "siteUrl": "https://anilist.co/character/126635"
+                }
+              },
+              {
+                "node": {
+                  "id": 133704,
+                  "name": {
+                    "full": "Kento Nanami"
+                  },
+                  "favourites": 12917,
+                  "siteUrl": "https://anilist.co/character/133704"
+                }
+              },
+              {
+                "node": {
+                  "id": 133700,
+                  "name": {
+                    "full": "Nobara Kugisaki"
+                  },
+                  "favourites": 12421,
+                  "siteUrl": "https://anilist.co/character/133700"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

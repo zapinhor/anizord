@@ -1,0 +1,67 @@
+import { HEAD, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
+import type { ClassId } from '@/data/classes'
+import { LEFT_ARM, RIGHT_ARM, SPECIAL, type AttackMove, type LeftArm, type SpecialMove } from '@/data/moves'
+import { SLOT_IDS, type SlotId } from '@/data/slots'
+import { fusionName } from './naming'
+import type { Crew } from './robot'
+import { activeRivalries, animeSync, hasTotalChaos, type ActiveRivalry } from './synergy'
+
+/** Números de combate já calculados a partir das peças. Não mudam na luta. */
+export interface CombatProfile {
+  readonly maxHp: number
+  readonly quality: Readonly<Record<SlotId, number>>
+  /** Multiplica todo dano do robô. */
+  readonly damage: number
+  readonly accuracy: number
+  readonly dodge: number
+  readonly speed: number
+  readonly distance: number
+  readonly reduction: number
+  /** Multiplica a velocidade das recargas. */
+  readonly haste: number
+  readonly fusionRate: number
+  readonly regen: number
+  readonly thorns: number
+  readonly chaosPerk: boolean
+  readonly right: AttackMove
+  readonly left: LeftArm
+  readonly special: SpecialMove
+  readonly specialRecharge: number
+  readonly fusionClasses: readonly ClassId[]
+  readonly fusionName: string
+  readonly rivalries: readonly ActiveRivalry[]
+}
+
+export function buildProfile(crew: Crew): CombatProfile {
+  const quality = Object.fromEntries(
+    SLOT_IDS.map((slot) => [slot, QUALITY[crew[slot].rarity]]),
+  ) as Record<SlotId, number>
+  const head = HEAD[crew.cabeca.classId]
+  const torso = TORSO[crew.tronco.classId]
+  const legs = LEGS[crew.pernas.classId]
+  const sync = 1 + (animeSync(crew)?.bonus ?? 0)
+  const chaos = hasTotalChaos(crew)
+
+  return {
+    maxHp: Math.round(torso.hp * quality.tronco * sync),
+    quality,
+    damage: sync * (1 + (torso.damage ?? 0)) * (chaos ? 1 + SYNC.totalChaos.damage : 1),
+    accuracy: head.accuracy * (1 + (quality.cabeca - 1) / 2) + (torso.accuracy ?? 0),
+    dodge: legs.dodge * quality.pernas,
+    speed: legs.speed * quality.pernas,
+    distance: legs.distance,
+    reduction: torso.reduction ?? 0,
+    haste: 1 + (torso.haste ?? 0),
+    fusionRate: 1 + (torso.fusionRate ?? 0) + (chaos ? SYNC.totalChaos.fusionRate : 0),
+    regen: torso.regen ?? 0,
+    thorns: torso.thorns ?? 0,
+    chaosPerk: torso.chaos ?? false,
+    right: RIGHT_ARM[crew.bracoDireito.classId],
+    left: LEFT_ARM[crew.bracoEsquerdo.classId],
+    special: SPECIAL[crew.cabeca.classId],
+    specialRecharge: head.recharge / quality.cabeca,
+    fusionClasses: SLOT_IDS.map((slot) => crew[slot].classId),
+    fusionName: fusionName(crew),
+    rivalries: activeRivalries(crew),
+  }
+}

@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #14172a;
+  --color-mat: #146b58;
+  --color-mat-deep: #0c4438;
+  --color-mat-soft: #d3e6dd;
+  --color-paper: #f1f5ee;
+  --color-signal: #ffc629;
+  --font-display: var(--font-dela), 'Arial Black', sans-serif;
+  --font-sans: var(--font-barlow), 'Arial Narrow', sans-serif;
+}
+
+body {
+  background: var(--color-mat);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 2px;
+}
