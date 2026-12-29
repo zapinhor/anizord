@@ -7,12 +7,13 @@ import { FUSION } from '@/i18n/collection'
 import { UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import type { Item } from '@/net/types'
-import { recipeOf, resultOf } from '@/state/fusion'
+import { foilChance, recipeOf, resultOf } from '@/state/fusion'
 import { knownOf, nameOf } from '@/state/items'
 import { Button } from './button'
 import { ItemCard, ItemFace } from './item-card'
 
 const SPOT = 'w-full max-w-28 min-w-0 flex-1 short:max-w-18'
+const ODDS = 'flex flex-col gap-1 text-center text-xs leading-tight font-bold sm:text-sm'
 const EMPTY = 'flex aspect-[2/3] w-full items-center justify-center rounded-xl border-3 border-dashed border-line p-1 text-center leading-tight font-semibold text-soft'
 
 /** Coringas do mesmo tipo dividem um lugar só. */
@@ -31,6 +32,8 @@ function Hint({ chosen }: { chosen: readonly Item[] }) {
   const card = chosen.find(({ kind }) => kind !== 'coringa')
   const jokers = chosen.filter(({ kind }) => kind === 'coringa')
   const mold = jokers[0] && knownOf(jokers[0])
+  const chance = foilChance(chosen)
+  if (chance > 0 && chance < 100) return t(FUSION.foilNote, { count: chance })
   if (recipeOf(chosen)) return chosen.some(({ bound }) => bound) ? t(FUSION.boundNote) : t(FUSION.gone)
   if (!card && mold?.kind === 'coringa' && mold.edition) return t(FUSION.hintMold, { level: ROMAN[EDITIONS[mold.edition].level - 1] ?? '' })
   if (card && jokers.length > 0) return t(FUSION.hintJokers, { count: card.level, missing: card.level - jokers.length })
@@ -53,6 +56,8 @@ export function FusionTable({ chosen, busy, total, onTake, onClear, onFuse, onFu
   const { t } = useLang()
   const recipe = recipeOf(chosen)
   const result = resultOf(chosen)
+  const chance = foilChance(chosen)
+  const rolls = result !== null && chance > 0 && chance < 100
   const spots = spotsOf(chosen)
   const [first, second] = chosen.filter(({ kind }) => kind !== 'coringa')
   const count = first && second && first.ref !== second.ref ? 3 : 2
@@ -85,8 +90,19 @@ export function FusionTable({ chosen, busy, total, onTake, onClear, onFuse, onFu
         <span aria-hidden="true" className="font-display text-2xl text-gold sm:text-4xl">
           →
         </span>
-        <div className={SPOT}>
-          {result ? (
+        {rolls && (
+          <div className={`${SPOT} ${ODDS}`}>
+            <ItemFace item={{ ...result, special: true }} />
+            <span className="text-gold">{t(FUSION.foilOdd, { count: chance })}</span>
+          </div>
+        )}
+        <div className={rolls ? `${SPOT} ${ODDS}` : SPOT}>
+          {rolls ? (
+            <>
+              <ItemFace item={{ ...result, special: false }} />
+              <span className="text-soft">{t(FUSION.plainOdd, { count: 100 - chance })}</span>
+            </>
+          ) : result ? (
             <ItemFace item={result} />
           ) : recipe === 'mistura' && first ? (
             <span className="halftone flex aspect-[2/3] w-full flex-col items-center justify-center rounded-xl border-3 border-night p-1 text-center text-sm leading-tight font-bold text-ink">

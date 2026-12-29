@@ -12,20 +12,22 @@ export interface ItemRow {
   special: boolean
   edition: 'aurora' | 'blindada' | 'magma' | 'eclipse' | null
   busy: 'leilao' | 'robo' | 'bico' | 'posto' | null
+  restUntil: number | null
 }
 
 export interface State {
   nextCycleAt: number
   now: number
-  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number }
+  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number; pity: number }
   items: ItemRow[]
-  packs: { kind: 'piloto' | 'peca'; pack: string; count: number }[]
+  packs: { kind: 'piloto' | 'peca' | 'ciclo'; pack: string; count: number }[]
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string }> }
   campaign: number[]
   offersWaiting: number
   notices: number
   social: number
-  posts: { post: string; points: number; rate: number; crew: Record<string, string> }[]
+  committee: number
+  posts: { post: string; level: number; points: number; goal: number; rate: number; crew: Record<string, string> }[]
   wishes: { kind: string; ref: string }[]
   gigs: { id: string; job: string; level: number; endsAt: number }[]
 }

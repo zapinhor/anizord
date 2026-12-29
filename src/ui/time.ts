@@ -35,3 +35,9 @@ export function duration(seconds: number): string {
   const minutes = Math.floor(left / 60) % 60
   return hours > 0 ? `${hours}h ${pad(minutes)}min` : `${minutes}min ${pad(left % 60)}s`
 }
+
+/** Com dias quando passa de 48 horas: "11 d 4 h". Serve aos dois idiomas. */
+export function longDuration(seconds: number): string {
+  const hours = Math.floor(Math.max(0, seconds) / 3600)
+  return hours >= 48 ? `${Math.floor(hours / 24)} d ${hours % 24} h` : duration(seconds)
+}

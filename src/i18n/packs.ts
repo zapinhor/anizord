@@ -13,7 +13,7 @@ export const PACKS = {
   brilhante: { pt: 'Brilhante!', en: 'Foil!' },
   coringa: { pt: 'Coringa!', en: 'Joker!' },
   special: { pt: 'Brilhante', en: 'Foil' },
-  specialNote: { pt: 'Carta brilhante: arte laminada e {count} vezes a renda. Na fusão, o resultado também sai brilhante.', en: 'Foil card: shiny art and {count} times the income. When fused, the result is foil too.' },
+  specialNote: { pt: 'Carta brilhante: arte laminada e {count} vezes a renda. Fundida com outra brilhante, continua brilhante; com uma comum, vai a sorteio.', en: 'Foil card: shiny art and {count} times the income. Fused with another foil it stays foil; with a regular card it is a roll.' },
   joker: { pt: 'Coringa', en: 'Joker' },
   jokerText: { pt: 'Vale como cópia de qualquer carta comum na fusão.', en: 'Counts as a copy of any regular card when fusing.' },
   jokerShort: { pt: 'Vale uma cópia', en: 'Counts as a copy' },

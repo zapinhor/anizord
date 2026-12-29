@@ -52,10 +52,21 @@ describe('cartas extras', () => {
 })
 
 describe('fusão com brilhante e coringa', () => {
-  it('uma brilhante entre as cartas deixa o resultado brilhante', async () => {
+  it(`brilhante com comum passa o brilho em ${RULES.shinyFusePercent}% das vezes, e duas brilhantes sempre`, async () => {
     const caio = await game.player('EspCaio')
-    const pair = [await caio.give('piloto', NARUTO), await caio.give('piloto', NARUTO, 1, false, true)] as const
-    expect(await fuse(caio, ...pair)).toMatchObject({ ref: NARUTO, level: 2, special: true })
+    const shine = async (count: number, ...cards: readonly (readonly [string, boolean])[]) => {
+      let shiny = 0
+      for (let turn = 0; turn < count; turn += 1) {
+        const ids = await Promise.all(cards.map(([ref, special]) => caio.give('piloto', ref, 1, false, special)))
+        if ((await fuse(caio, ...ids))?.special) shiny += 1
+      }
+      return (shiny * 100) / count
+    }
+    expect(await shine(8, [NARUTO, true], [NARUTO, true])).toBe(100)
+    expect(Math.abs((await shine(240, [NARUTO, false], [NARUTO, true])) - RULES.shinyFusePercent)).toBeLessThan(12)
+    expect(Math.abs((await shine(240, [NARUTO, true], ['40', false], ['27', false])) - 100 / 3)).toBeLessThan(13)
+    const [joker = ''] = await jokers(caio, 1)
+    expect(await fuse(caio, await caio.give('piloto', NARUTO, 1, false, true), joker)).toMatchObject({ level: 2, special: true })
     const plain = [await caio.give('piloto', NARUTO), await caio.give('piloto', NARUTO)] as const
     expect(await fuse(caio, ...plain)).toMatchObject({ level: 2, special: false })
   })

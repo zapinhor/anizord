@@ -17,7 +17,7 @@ import { useServerNow } from './time'
 import { useRemote } from './use-remote'
 
 const loadNotices = () => rpc('get_notices', {})
-const TOPICS = ['all', 'leiloes', 'trocas', 'amigos', 'medalhas'] as const
+const TOPICS = ['all', 'leiloes', 'trocas', 'amigos', 'medalhas', 'comite'] as const
 
 function Notices() {
   const { t } = useLang()

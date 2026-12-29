@@ -16,6 +16,13 @@ describe('mural de novidades', () => {
     expect(newsLine(entry('troca', { with: 'Beto' }))?.values).toEqual({ player: 'Ana', other: 'Beto' })
   })
 
+  it('conta o coringa da roleta e a aprovação do comitê', () => {
+    expect(newsLine(entry('roleta', { kind: 'coringa', ref: 'magma' }))?.item?.pt).toContain('Magma')
+    expect(newsLine(entry('comite', { candidate: 1, name: 'Neji Hyuuga' }))).toMatchObject({ values: { player: 'Ana' }, item: { pt: 'Neji Hyuuga', en: 'Neji Hyuuga' } })
+    expect(newsLine(entry('roleta', {}))).toBeNull()
+    expect(newsLine(entry('comite', {}))).toBeNull()
+  })
+
   it('ignora notícia que não conhece', () => {
     expect(newsLine(entry('novidade', { ref: '1' }))).toBeNull()
     expect(newsLine(entry('fusao', { kind: 'peca', ref: 'nada:cabeca' }))).toBeNull()

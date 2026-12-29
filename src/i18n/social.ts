@@ -11,6 +11,7 @@ export const NOTICES = {
   trocas: { pt: 'Trocas', en: 'Trades' },
   amigos: { pt: 'Amigos', en: 'Friends' },
   medalhas: { pt: 'Medalhas', en: 'Medals' },
+  comite: { pt: 'Comitê', en: 'Committee' },
   unread: { pt: 'Só os novos', en: 'New only' },
   fresh: { pt: 'Novo', en: 'New' },
   empty: { pt: 'Nenhum aviso aqui.', en: 'No notices here.' },
@@ -30,6 +31,8 @@ export const NOTICE_LINES = {
   recusada: { pt: '{name} recusou sua troca', en: '{name} declined your trade' },
   amizade: { pt: '{name} quer ser seu amigo', en: '{name} wants to be your friend' },
   'amizade-aceita': { pt: '{name} agora é seu amigo', en: '{name} is now your friend' },
+  'sugestao-aprovada': { pt: 'Sua sugestão passou: {item} está na fila da próxima atualização', en: 'Your suggestion passed: {item} is in the queue for the next update' },
+  'sugestao-recusada': { pt: 'Sua sugestão não passou: {item}', en: 'Your suggestion did not pass: {item}' },
   medalha: { pt: 'Medalhas novas: {item}', en: 'New medals: {item}' },
 } as const satisfies Record<string, GameText>
 
@@ -103,18 +106,4 @@ export const FRIENDS = {
   blocked: { pt: 'Bloqueados', en: 'Blocked' },
   unblock: { pt: 'Desbloquear', en: 'Unblock' },
   blockNote: { pt: 'Quem você bloqueia não consegue pedir amizade nem conversar com você.', en: 'People you block cannot add you or chat with you.' },
-} as const satisfies Record<string, GameText>
-
-export const COMMITTEE = {
-  title: { pt: 'Comitê', en: 'Committee' },
-  intro: {
-    pt: 'Vote em quem você quer ver pilotando. Os votos ajudam a escolher os próximos personagens, mas não garantem a entrada.',
-    en: 'Vote for who you want to see piloting. Votes help pick the next characters, but do not guarantee a spot.',
-  },
-  left: { pt: 'Votos que sobram: {count}', en: 'Votes left: {count}' },
-  vote: { pt: 'Votar', en: 'Vote' },
-  unvote: { pt: 'Tirar voto', en: 'Remove vote' },
-  votes: { pt: 'Votos: {count}', en: 'Votes: {count}' },
-  anime: { pt: 'Anime', en: 'Anime' },
-  allAnimes: { pt: 'Todos os animes', en: 'All animes' },
 } as const satisfies Record<string, GameText>

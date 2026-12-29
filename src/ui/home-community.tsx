@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { PILOTS } from '@/data/pilots'
 import { PART_REFS } from '@/data/sets'
 import type { GameText } from '@/data/text'
+import { UPDATES } from '@/data/updates'
 import { HOME } from '@/i18n/account'
 import { AUCTIONS } from '@/i18n/market'
 import { PROFILE } from '@/i18n/social'
@@ -11,6 +12,7 @@ import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { Auction, GameState } from '@/net/types'
 import { nameOf } from '@/state/items'
+import { stockTotal } from '@/state/stock'
 import { Coins, Panel } from './bits'
 import { FeedList } from './feed-list'
 import { ItemFace } from './item-card'
@@ -25,21 +27,38 @@ function Numbers({ game }: { game: GameState }) {
   const { t, lang } = useLang()
   const cards = new Set(game.items.filter(({ kind }) => kind !== 'coringa').map(({ kind, ref }) => `${kind}:${ref}`)).size
   const format = (value: number) => value.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en')
-  const numbers: readonly { text: GameText; value: string }[] = [
+  const [latest] = UPDATES
+  const numbers: readonly { text: GameText; value: string; href?: string }[] = [
+    { text: HOME.packs, value: format(stockTotal(game.packs)), href: '/loja/' },
     { text: PROFILE.income, value: format(game.player.income) },
     { text: PROFILE.cards, value: `${cards}/${PILOTS.length + PART_REFS.length}` },
     { text: PROFILE.trophies, value: format(game.player.trophies) },
-    { text: PROFILE.wins, value: format(game.player.wins) },
   ]
   return (
-    <dl aria-label={t(HOME.numbers)} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {numbers.map(({ text, value }) => (
-        <div key={text.pt} className="panel flex flex-col-reverse p-3">
-          <dt className="text-soft">{t(text)}</dt>
-          <dd className="font-display text-3xl leading-tight tabular-nums">{value}</dd>
-        </div>
-      ))}
-    </dl>
+    <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_21rem]">
+      <dl aria-label={t(HOME.numbers)} className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {numbers.map(({ text, value, href }) => (
+          <div key={text.pt} className="panel relative flex flex-col-reverse justify-end p-3">
+            <dt className="text-soft">
+              {href ? (
+                <Link href={href} className="font-bold text-gold underline underline-offset-4 after:absolute after:inset-0">
+                  {t(text)}
+                </Link>
+              ) : (
+                t(text)
+              )}
+            </dt>
+            <dd className="font-display text-3xl leading-tight tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {latest && (
+        <Link href="/atualizacoes/" className="panel flex flex-col justify-center p-3 hover:text-gold">
+          <span className="text-soft">{t(HOME.notes)}</span>
+          <strong className="line-clamp-2 text-lg leading-tight">{t(latest.title)}</strong>
+        </Link>
+      )}
+    </div>
   )
 }
 

@@ -13,13 +13,13 @@ const A6 = 1760
 const D7 = 2349.32
 
 /** Faíscas agudas em momentos e alturas ao acaso. */
-function sparkle(kit: Kit, count: number, from: number, spread: number): void {
+export function sparkle(kit: Kit, count: number, from: number, spread: number): void {
   for (let index = 0; index < count; index += 1) {
     kit.tone({ at: from + Math.random() * spread, freq: 3000 + Math.random() * 4200, length: 0.09, gain: 0.018, type: 'sine', attack: 0.002 })
   }
 }
 
-function thump(kit: Kit, at: number, gain: number): void {
+export function thump(kit: Kit, at: number, gain: number): void {
   kit.tone({ at, freq: 165, to: 41, length: 0.42, gain, type: 'sine', attack: 0.003 })
   kit.hiss({ at, length: 0.16, gain: gain * 0.45, filter: 'lowpass', freq: 1500, to: 180 })
 }

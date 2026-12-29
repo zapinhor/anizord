@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { GAME_TEXT } from './text'
+import { RULES } from '@/data/economy'
 import type { Item } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks } from '@/state/filters'
-import { copiesOf, fits, fusionCount, place, planOf, recipeOf, resultOf } from '@/state/fusion'
+import { copiesOf, fits, foilChance, fusionCount, place, planOf, recipeOf, resultOf } from '@/state/fusion'
 import { stacksOf } from '@/state/items'
 
 let next = 0
@@ -43,6 +44,18 @@ describe('mesa de fusão', () => {
     expect(resultOf([card('17'), card('40'), card('27')])).toBeNull()
   })
 
+  it('a chance de sair brilhante depende de quantas brilhantes entram', () => {
+    const foil = (ref: string, level = 1) => card(ref, level, { special: true })
+    expect(foilChance([card('17'), card('17')])).toBe(0)
+    expect(foilChance([foil('17'), card('17')])).toBe(RULES.shinyFusePercent)
+    expect(foilChance([foil('17'), foil('17')])).toBe(100)
+    expect(foilChance([foil('17'), card('40'), card('27')])).toBe(33)
+    expect(foilChance([foil('17'), foil('40'), card('27')])).toBe(67)
+    expect(foilChance([foil('17', 2), joker(), joker()])).toBe(100)
+    expect(foilChance([foil('17', 3), joker('aurora')])).toBe(0)
+    expect(foilChance([foil('17')])).toBe(0)
+  })
+
   it('completa os coringas que a carta pede, sem passar do que existe', () => {
     const jokers = [joker(), joker(), joker()]
     const [first] = jokers
@@ -57,20 +70,21 @@ describe('mesa de fusão', () => {
 describe('quantas fusões dá para fazer', () => {
   it('conta a cascata e ignora travadas, em uso, especiais e coringas', () => {
     expect(fusionCount(Array.from({ length: 9 }, () => card('17')))).toBe(4 + 2 + 1)
-    expect(fusionCount([card('17'), card('17', 1, { special: true })])).toBe(1)
+    expect(fusionCount([card('17'), card('17', 1, { special: true })])).toBe(0)
+    expect(fusionCount([card('17', 1, { special: true }), card('17', 1, { special: true })])).toBe(1)
     expect(fusionCount([card('17'), card('17', 1, { locked: true }), card('40'), card('40', 1, { busy: 'robo' })])).toBe(0)
     expect(fusionCount([card('17', 5), card('17', 5), joker(), joker(), card('27', 3, { edition: 'aurora' }), card('27', 3, { edition: 'aurora' })])).toBe(0)
   })
 
   it('mostra só as cartas que somem e o que nasce delas', () => {
-    const foil = card('17', 1, { special: true })
-    const [plan, ...rest] = planOf([card('17'), card('17'), card('17'), card('17'), foil, card('17', 2), card('40')])
+    const foils = [card('17', 1, { special: true }), card('17', 1, { special: true })]
+    const [plan, ...rest] = planOf([card('17'), card('17'), card('17'), card('17'), ...foils, card('17', 2), card('40')])
     expect(rest).toEqual([])
-    // Das 5 de nível 1 sobra uma comum; as 2 de nível 2 que nascem fundem com a que já existia, e sobra uma.
-    expect(plan?.used).toHaveLength(5)
-    expect(plan?.used).toContain(foil)
-    expect(plan?.made.map(({ level, special }) => [level, special]).sort()).toEqual([[2, false], [3, true]])
-    expect(plan?.fusions).toBe(3)
+    // As 4 comuns viram 2 de nível 2, que com a que já existia dão uma de nível 3 e sobra uma. As brilhantes só se juntam entre si.
+    expect(plan?.used).toHaveLength(7)
+    expect(plan?.used).toEqual(expect.arrayContaining(foils))
+    expect(plan?.made.map(({ level, special }) => `${level}${special ? ' brilhante' : ''}`).sort()).toEqual(['2', '2 brilhante', '3'])
+    expect(plan?.fusions).toBe(4)
   })
 })
 

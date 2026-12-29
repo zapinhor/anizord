@@ -5,11 +5,11 @@ import { openDb } from './helpers'
 
 const PLAYER_FUNCTIONS = [
   'answer_friend', 'answer_offer', 'ask_friend', 'block_player', 'buy_bazaar', 'buy_cosmetic', 'buy_packs', 'cancel_auction', 'cancel_gig',
-  'cancel_offer', 'cast_vote', 'claim_cycle', 'claim_post', 'counter_offer', 'create_auction', 'create_offer', 'drop_friend', 'finish_fight',
-  'finish_gig', 'fuse', 'fuse_all', 'get_bazaar', 'get_card', 'get_chat', 'get_committee', 'get_feed', 'get_friends', 'get_ledger',
-  'get_market', 'get_notices', 'get_offers', 'get_profile', 'get_ranking', 'get_state', 'open_cycle_box', 'open_packs', 'place_bid',
-  'read_notices', 'save_profile', 'save_robot', 'send_message', 'set_auto_bid', 'set_lock', 'set_look', 'set_post', 'set_wish',
-  'start_fight', 'start_game', 'start_gig', 'view_player',
+  'cancel_offer', 'claim_cycle', 'claim_post', 'counter_offer', 'create_auction', 'create_offer', 'drop_friend', 'finish_fight',
+  'finish_gig', 'fuse', 'fuse_all', 'get_bazaar', 'get_card', 'get_chat', 'get_feed', 'get_friends', 'get_ledger',
+  'get_market', 'get_notices', 'get_offers', 'get_profile', 'get_proposals', 'get_ranking', 'get_state', 'open_packs', 'place_bid',
+  'react_proposal', 'read_notices', 'save_profile', 'save_robot', 'send_message', 'set_auto_bid', 'set_lock', 'set_look', 'set_post', 'set_wish',
+  'spin_wheel', 'start_fight', 'start_game', 'start_gig', 'suggest_candidate', 'view_player', 'vote_proposal',
 ]
 
 let game: Awaited<ReturnType<typeof openDb>>

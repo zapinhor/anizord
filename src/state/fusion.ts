@@ -1,3 +1,4 @@
+import { RULES } from '@/data/economy'
 import { EDITIONS, type EditionId } from '@/data/editions'
 import { MAX_LEVEL } from '@/data/levels'
 import type { Item } from '@/net/types'
@@ -8,7 +9,7 @@ export const canFuse = (item: Item) => isFree(item) && !item.locked && !item.edi
 
 const pairKey = ({ kind, ref, level }: Item) => `${kind}:${ref}:${level}`
 
-/** Cópias que fazem par, juntas. A brilhante vem primeiro, para entrar na fusão e o resultado também ser. */
+/** Cópias que fazem par, juntas. A brilhante vem primeiro. */
 export function copiesOf(items: readonly Item[]): Stack[] {
   const groups = new Map<string, Item[]>()
   for (const item of items) {
@@ -33,7 +34,10 @@ export interface FusionPlan {
   readonly fusions: number
 }
 
-/** O que o "Fundir todas" faz com cada carta, contando os pares que nascem das próprias fusões. Mesma conta de fuse_all. */
+/**
+ * O que o "Fundir todas" faz com cada carta, contando os pares que nascem das próprias fusões. Mesma conta de fuse_all:
+ * brilhante só com brilhante e comum só com comum, para nenhum brilho ir a sorteio sem a pessoa pedir.
+ */
 export function planOf(items: readonly Item[]): FusionPlan[] {
   const cards = new Map<string, Item[]>()
   for (const item of items) {
@@ -46,25 +50,28 @@ export function planOf(items: readonly Item[]): FusionPlan[] {
   return [...cards].flatMap(([key, same]) => {
     const used: Item[] = []
     const made: Item[] = []
-    let risen: Item[] = []
     let fusions = 0
-    for (let level = 1; level < MAX_LEVEL; level += 1) {
-      const own = same.filter((item) => item.level === level)
-      const pool = [...own, ...risen].sort((a, b) => Number(b.special ?? false) - Number(a.special ?? false))
-      const pairs = Math.floor(pool.length / 2)
-      const gone = pool.slice(0, pairs * 2)
-      used.push(...gone.filter((item) => own.includes(item)))
-      made.push(...risen.filter((item) => !gone.includes(item)))
-      // Brilhantes na frente: cada uma faz par com uma comum enquanto houver, e o par sai brilhante.
-      risen = gone.slice(0, pairs).map((item, index) => ({
-        ...item,
-        id: `${key}:${level + 1}:${index}`,
-        level: level + 1,
-        bound: item.bound || (gone[index + pairs]?.bound ?? false),
-      }))
-      fusions += pairs
+    for (const foil of [true, false]) {
+      const line = same.filter(({ special }) => Boolean(special) === foil)
+      let risen: Item[] = []
+      for (let level = 1; level < MAX_LEVEL; level += 1) {
+        const own = line.filter((item) => item.level === level)
+        const pool = [...own, ...risen]
+        const pairs = Math.floor(pool.length / 2)
+        const gone = pool.slice(0, pairs * 2)
+        used.push(...gone.filter((item) => own.includes(item)))
+        made.push(...risen.filter((item) => !gone.includes(item)))
+        risen = gone.slice(0, pairs).map((item, index) => ({
+          ...item,
+          id: `${key}:${String(foil)}:${level + 1}:${index}`,
+          level: level + 1,
+          bound: item.bound || (gone[index + pairs]?.bound ?? false),
+        }))
+        fusions += pairs
+      }
+      made.push(...risen)
     }
-    return fusions > 0 ? [{ key, used, made: [...made, ...risen], fusions }] : []
+    return fusions > 0 ? [{ key, used, made, fusions }] : []
   })
 }
 
@@ -119,7 +126,17 @@ export function recipeOf(chosen: readonly Item[]): Recipe | null {
   return cards.length === 3 ? 'mistura' : null
 }
 
-/** A carta que vai sair. Null na mistura, que é sorteio, e enquanto a mesa não está pronta. */
+/** Chance, em %, de o resultado sair brilhante. Mesma conta de fuse: o coringa não muda o brilho da carta. */
+export function foilChance(chosen: readonly Item[]): number {
+  const recipe = recipeOf(chosen)
+  if (!recipe || recipe === 'especial') return 0
+  const { cards } = tableOf(chosen)
+  const foils = cards.filter(({ special }) => special).length
+  if (foils === 0 || foils === cards.length) return foils === 0 ? 0 : 100
+  return recipe === 'par' ? RULES.shinyFusePercent : Math.round((foils * 100) / cards.length)
+}
+
+/** A carta que vai sair, com o brilho mais provável. Null na mistura, que é sorteio, e enquanto a mesa não está pronta. */
 export function resultOf(chosen: readonly Item[]): Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition'> | null {
   const recipe = recipeOf(chosen)
   const { cards, molds } = tableOf(chosen)
@@ -127,7 +144,7 @@ export function resultOf(chosen: readonly Item[]): Pick<Item, 'kind' | 'ref' | '
   if (!first || !recipe || recipe === 'mistura') return null
   const { kind, ref, level } = first
   if (recipe === 'especial') return { kind, ref, level, special: false, edition: molds[0] ?? null }
-  return { kind, ref, level: level + 1, special: cards.some(({ special }) => special), edition: null }
+  return { kind, ref, level: level + 1, special: foilChance(chosen) >= 50, edition: null }
 }
 
 /** Põe um item na mesa. Com carta e coringa comum juntos, completa os coringas que faltam, se houver. */

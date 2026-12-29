@@ -50,6 +50,11 @@ export function newsLine(entry: FeedEntry): NewsLine | null {
     const { packs, cards } = openedIn(entry)
     return packs.length > 0 && cards.length > 0 ? { text: NEWS.pacote, values: { player }, item: packNames(packs) } : null
   }
+  if (kind === 'comite') return typeof data.name === 'string' ? { text: NEWS.comite, values: { player }, item: { pt: data.name, en: data.name } } : null
+  if (kind === 'roleta') {
+    const card = cardOf(data)
+    return card ? { text: NEWS.roleta, values: { player }, item: nameOf(card) } : null
+  }
   const item = { kind: data.kind === 'peca' ? 'peca' : 'piloto', ref: String(data.ref) } as const
   if (!(kind in NEWS) || !knownOf(item) || (kind === 'especial' && !isEdition(data.edition))) return null
   const values = {

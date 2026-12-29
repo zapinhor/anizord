@@ -58,8 +58,22 @@ export const RULES = {
   /** Cartas na vitrine do perfil. */
   showcaseSize: 6,
   maxFriends: 100,
-  /** Votos de cada jogador no comitê. */
-  maxVotes: 3,
+  /** Pacotes sem coringa de especial até um vir garantido. */
+  pityPacks: 300,
+  /** Uma volta da roleta. Só moedas do jogo. */
+  wheelPrice: 700,
+  /** Chance de a fusão de uma brilhante com uma comum sair brilhante, em %. */
+  shinyFusePercent: 75,
+  /** Descanso de quem estava num posto que pagou. */
+  postRestHours: 12,
+  /** Comitê: pontos de voto que decidem na hora, prazo, tamanho da mesa e limites por dia. */
+  proposalVotes: 10,
+  proposalHours: 48,
+  proposalReturnDays: 7,
+  committeeSeats: 5,
+  suggestionsPerDay: 3,
+  paidVotesPerDay: 10,
+  voteCoins: 25,
   campaignBaseCoins: 80,
   campaignStepCoins: 20,
 } as const

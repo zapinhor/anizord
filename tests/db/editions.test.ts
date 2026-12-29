@@ -120,10 +120,12 @@ describe('fundir todas', () => {
     await expect(iris.call('fuse_all', {})).rejects.toThrow('nada-a-fundir')
   })
 
-  it('não gasta duas brilhantes no mesmo par enquanto há comum', async () => {
+  it('junta brilhante só com brilhante e deixa de fora o que o jogador pediu', async () => {
     const joao = await game.player('EdiJoao')
     for (const shiny of [true, true, false, false]) await joao.give('peca', 'espectro:tronco', 4, false, shiny)
-    const { items } = await joao.call<{ items: ItemRow[] }>('fuse_all', {})
-    expect(items.filter(({ ref, level }) => ref === 'espectro:tronco' && level === 5).map(({ special }) => special)).toEqual([true, true])
+    for (let copy = 0; copy < 2; copy += 1) await joao.give('piloto', '27', 4)
+    const { items } = await joao.call<{ items: ItemRow[] }>('fuse_all', { p_skip: ['piloto:27'] })
+    expect(items.filter(({ ref, level }) => ref === 'espectro:tronco' && level === 5).map(({ special }) => special).sort()).toEqual([false, true])
+    expect((await joao.state()).items.filter(({ ref, level }) => ref === '27' && level === 4)).toHaveLength(2)
   })
 })

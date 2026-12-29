@@ -6,7 +6,7 @@ import type { Card, Notice } from '@/net/types'
 import { nameOf } from './items'
 import { cardOf } from './news'
 
-export type NoticeTopic = 'leiloes' | 'trocas' | 'amigos' | 'medalhas'
+export type NoticeTopic = 'leiloes' | 'trocas' | 'amigos' | 'medalhas' | 'comite'
 
 export interface NoticeLine {
   readonly topic: NoticeTopic
@@ -31,8 +31,10 @@ const TOPICS: Readonly<Record<keyof typeof NOTICE_LINES, NoticeTopic>> = {
   amizade: 'amigos',
   'amizade-aceita': 'amigos',
   medalha: 'medalhas',
+  'sugestao-aprovada': 'comite',
+  'sugestao-recusada': 'comite',
 }
-const HREF: Readonly<Record<NoticeTopic, string>> = { leiloes: '/leiloes/', trocas: '/trocas/', amigos: '/amigos/', medalhas: '/perfil/' }
+const HREF: Readonly<Record<NoticeTopic, string>> = { leiloes: '/leiloes/', trocas: '/trocas/', amigos: '/amigos/', medalhas: '/perfil/', comite: '/comite/' }
 
 const isKind = (kind: string): kind is keyof typeof NOTICE_LINES => Object.hasOwn(NOTICE_LINES, kind)
 
@@ -50,8 +52,9 @@ export function noticeLine({ kind, data }: Notice): NoticeLine | null {
   if (!isKind(kind)) return null
   const topic = TOPICS[kind]
   const card = topic === 'leiloes' ? cardOf(data) : null
-  const item = card ? nameOf(card) : topic === 'medalhas' ? medalNames(data.medals) : null
+  const name = typeof data.name === 'string' ? data.name : '?'
+  const item = card ? nameOf(card) : topic === 'medalhas' ? medalNames(data.medals) : topic === 'comite' ? { pt: name, en: name } : null
   if ((topic === 'leiloes' || topic === 'medalhas') && !item) return null
-  const values = { name: typeof data.name === 'string' ? data.name : '?', price: typeof data.price === 'number' ? data.price : 0 }
+  const values = { name, price: typeof data.price === 'number' ? data.price : 0 }
   return { topic, text: NOTICE_LINES[kind], values, item, card, href: HREF[topic] }
 }

@@ -2,7 +2,7 @@
 
 import { useState, type ReactNode } from 'react'
 import { RULES } from '@/data/economy'
-import { PART_PACKS, PILOT_PACKS, partWeights, pilotsOfPack, type PackRef, type PartPack, type PilotPack } from '@/data/packs'
+import { CYCLE_PACK, PART_PACKS, PILOT_PACKS, partWeights, pilotsOfPack, type PackRef, type PartPack, type PilotPack } from '@/data/packs'
 import { COLLECTION, SHOP } from '@/i18n/collection'
 import { useLang } from '@/i18n/use-lang'
 import type { GameState, Item } from '@/net/types'
@@ -10,7 +10,7 @@ import { packKey, stockOf } from '@/state/stock'
 import { CoinIcon } from './bits'
 import { Button } from './button'
 import { PartOdds, PilotOdds } from './odds-dialog'
-import { PackArt, partPackLook, universeLook, type PackLook } from './pack-art'
+import { cycleBoxLook, PackArt, partPackLook, universeLook, type PackLook } from './pack-art'
 
 /** Um universo ou caixa à venda, já com tudo que a vitrine mostra. */
 export interface Offer {
@@ -42,7 +42,7 @@ const boxOffer = (pack: PartPack): Offer => ({
 })
 
 export const OFFERS = { pilotos: PILOT_PACKS.map(universeOffer), pecas: PART_PACKS.map(boxOffer) } as const
-const LOOKS = new Map([...OFFERS.pilotos, ...OFFERS.pecas].map(({ ref, look }) => [packKey(ref), look]))
+const LOOKS = new Map<string, PackLook>([['ciclo:geral', cycleBoxLook(CYCLE_PACK.label)], ...[...OFFERS.pilotos, ...OFFERS.pecas].map(({ ref, look }) => [packKey(ref), look] as const)])
 
 export function lookOf(ref: PackRef): PackLook {
   const look = LOOKS.get(packKey(ref))

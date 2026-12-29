@@ -7,7 +7,7 @@ export type GuideId =
   | 'par' | 'mistura' | 'coringa' | 'especial' | 'album' | 'bicos'
   | 'luta' | 'campanha' | 'ranking' | 'desafio'
   | 'troca' | 'leilao' | 'trava' | 'desejo'
-  | 'posto' | 'sucata' | 'perfil' | 'amigos' | 'comite'
+  | 'posto' | 'roleta' | 'sucata' | 'perfil' | 'amigos' | 'comite'
 
 export interface GuideCard {
   readonly id: GuideId
@@ -25,8 +25,8 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     title: { pt: 'Primeiro ciclo', en: 'First cycle' },
     cards: [
       { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
-      { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away.' } },
-      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos e peças.', en: 'Each cycle also brings a box with {cards} cards or more, pilots and parts.' } },
+      { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora, e um botão recebe todos.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away, and one button claims them all.' } },
+      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos e peças. Ela vai para "Para abrir", na Loja.', en: 'Each cycle also brings a box with {cards} cards or more, pilots and parts. It goes to "Ready to open" in the Shop.' } },
       { id: 'loja', title: { pt: 'Universos e caixas', en: 'Universes and boxes' }, text: { pt: 'Compre quantos quiser e abra até {open} de uma vez, misturando. Cada um traz {cards} cartas ou mais. As extras são brilhantes, que rendem o dobro, ou coringas, que valem como cópia na fusão.', en: 'Buy as many as you like and open up to {open} at once, mixed. Each gives {cards} cards or more. Extras are foils, which earn double, or jokers, which count as a copy when fusing.' } },
     ],
   },
@@ -42,13 +42,14 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
   {
     title: { pt: 'Crescer', en: 'Growing' },
     cards: [
-      { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. A moldura mostra o nível, de I a V.', en: 'Two equal ones of the same level become one, a level higher. The frame shows the level, from I to V.' } },
+      { id: 'par', title: { pt: 'Dois iguais sobem', en: 'Two of a kind level up' }, text: { pt: 'Dois iguais do mesmo nível viram um só, um nível acima. A moldura mostra o nível, de I a V. Brilhante com comum sai brilhante em {foil}% das vezes; duas brilhantes, sempre.', en: 'Two equal ones of the same level become one, a level higher. The frame shows the level, from I to V. A foil with a regular card stays foil {foil}% of the time; two foils always do.' } },
       { id: 'mistura', title: { pt: 'Três diferentes viram surpresa', en: 'Three different ones, one surprise' }, text: { pt: 'Três do mesmo tipo e nível viram um sorteado, um nível acima.', en: 'Three of the same kind and level become a random one, a level higher.' } },
       { id: 'coringa', title: { pt: 'Coringa vale cópia', en: 'Jokers count as copies' }, text: { pt: 'O coringa comum entra no lugar das cópias que faltam: 1 no nível 1, 2 no nível 2, até o 4.', en: 'A regular joker stands in for missing copies: 1 at level 1, 2 at level 2, up to level 4.' } },
       { id: 'especial', title: { pt: 'Cartas especiais', en: 'Special cards' }, text: { pt: 'Cada especial tem seu coringa, raríssimo, que só funde com um nível: Aurora III, Blindada IV, Magma e Eclipse V. Ela não tem nível e tem renda própria.', en: 'Each special has its own very rare joker that only fuses with one level: Aurora III, Ironclad IV, Magma and Eclipse V. It has no level and earns its own income.' } },
       { id: 'album', title: { pt: 'Completar paga', en: 'Completing pays' }, text: { pt: 'Set completo: +{set} moedas por ciclo. Anime completo: +{universe}. Cresce com o nível.', en: 'Full set: +{set} coins per cycle. Full anime: +{universe}. Grows with level.' } },
       { id: 'bicos', title: { pt: 'Bicos', en: 'Odd jobs' }, text: { pt: 'Piloto parado pode trabalhar por alguns ciclos e trazer moedas, peça ou outro piloto.', en: 'Idle pilots can work for a few cycles and bring coins, a part or another pilot.' } },
-      { id: 'posto', title: { pt: 'Postos', en: 'Outposts' }, text: { pt: 'Quatro pilotos num posto juntam pontos por ciclo. Barra cheia vira caixa, universo ou coringa.', en: 'Four pilots at an outpost earn points each cycle. A full bar becomes a box, a universe or a joker.' } },
+      { id: 'posto', title: { pt: 'Postos', en: 'Outposts' }, text: { pt: 'Quatro pilotos juntam pontos por ciclo até a barra encher. O nível é o da carta mais fraca: quanto maior, mais prêmio. Depois, a equipe descansa {rest} horas.', en: 'Four pilots earn points each cycle until the bar is full. The level is that of the weakest card: the higher, the bigger the prize. Then the crew rests {rest} hours.' } },
+      { id: 'roleta', title: { pt: 'Roleta', en: 'The wheel' }, text: { pt: 'Na Loja, {price} moedas do jogo por volta, com as chances à mostra. E a cada {pity} pacotes sem coringa de especial, um vem garantido.', en: 'In the Shop, {price} game coins per spin, with the odds on display. And after {pity} packs without a special joker, one is guaranteed.' } },
       { id: 'sucata', title: { pt: 'Sucataria', en: 'Scrapyard' }, text: { pt: 'Quatro ofertas por ciclo, só para você. Quando o ciclo vira, a carga troca.', en: 'Four offers per cycle, just for you. When the cycle turns, the load changes.' } },
     ],
   },
@@ -70,7 +71,7 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
       { id: 'desejo', title: { pt: 'Lista de desejos', en: 'Wishlist' }, text: { pt: 'Marque o que procura. Quem tem consegue achar você, e você vê quem tem.', en: 'Mark what you are after. Owners can find you, and you can see who has it.' } },
       { id: 'perfil', title: { pt: 'Perfil e medalhas', en: 'Profile and medals' }, text: { pt: 'Mostre {showcase} cartas na vitrine, junte medalhas e compre enfeites. Eles não mudam a luta.', en: 'Show {showcase} cards, collect medals and buy decorations. They do not change fights.' } },
       { id: 'amigos', title: { pt: 'Amigos', en: 'Friends' }, text: { pt: 'Peça amizade pelo nome e converse por texto ou figurinha. Dá para bloquear quem incomoda.', en: 'Add friends by name and chat with text or stickers. You can block anyone who bothers you.' } },
-      { id: 'comite', title: { pt: 'Comitê', en: 'Committee' }, text: { pt: 'Use {votes} votos para ajudar a escolher os próximos personagens.', en: 'Use {votes} votes to help pick the next characters.' } },
+      { id: 'comite', title: { pt: 'Comitê', en: 'Committee' }, text: { pt: 'Sugira personagens e vote sim, não ou abstenção. {votes} pontos decidem na hora, e cada voto paga {coins} moedas.', en: 'Suggest characters and vote yes, no or abstain. {votes} points settle it at once, and each vote pays {coins} coins.' } },
     ],
   },
 ]

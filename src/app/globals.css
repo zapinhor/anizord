@@ -2,6 +2,7 @@
 @import './opening.css';
 @import './editions.css';
 @import './looks.css';
+@import './reward.css';
 
 /* Celular deitado: sobra largura e falta altura. */
 @custom-variant short (@media (orientation: landscape) and (max-height: 500px));

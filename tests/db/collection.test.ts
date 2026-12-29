@@ -54,13 +54,17 @@ describe('ciclo de 4 horas', () => {
   it('rende a soma da coleção, guarda no máximo 6 ciclos e paga uma vez só', async () => {
     const caio = await game.player('Caio')
     const { income } = (await caio.state()).player
+    // Quem chega já tem uma caixa à espera, sem moedas.
+    expect(await caio.call('claim_cycle')).toEqual({ coins: 0, boxes: 1 })
     await expect(caio.call('claim_cycle')).rejects.toThrow('nada-a-receber')
     await game.advance(4)
     expect((await caio.state()).player.pending).toBe(income)
     await game.advance(4 * 20)
-    expect((await caio.state()).player.pending).toBe(income * (1 + RULES.maxCycles))
-    expect(await caio.call('claim_cycle')).toEqual({ coins: income * 7 })
-    expect((await caio.state()).player).toMatchObject({ coins: RULES.startCoins + income * 7, pending: 0 })
+    expect((await caio.state()).player.pending).toBe(income * RULES.maxCycles)
+    expect(await caio.call('claim_cycle')).toEqual({ coins: income * RULES.maxCycles, boxes: RULES.maxCycles })
+    const after = await caio.state()
+    expect(after.player).toMatchObject({ coins: RULES.startCoins + income * RULES.maxCycles, pending: 0, boxes: 0 })
+    expect(after.packs).toEqual([{ kind: 'ciclo', pack: 'geral', count: 1 + RULES.maxCycles }])
     await expect(caio.call('claim_cycle')).rejects.toThrow('nada-a-receber')
   })
 

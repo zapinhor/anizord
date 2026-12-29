@@ -1,10 +1,11 @@
 import { randomUUID } from 'node:crypto'
+import { CANDIDATES } from '@/data/candidates'
 import { EDITION_IDS, EDITIONS, type EditionId } from '@/data/editions'
 import { SET_IDS } from '@/data/sets'
 import { STICKER_IDS } from '@/data/stickers'
 import { SLOT_IDS } from '@/data/slots'
 import { PILOTS } from '@/data/pilots'
-import type { ItemKind } from '@/net/types'
+import type { ItemKind, VoteChoice } from '@/net/types'
 import type { LocalDb } from './local-db'
 
 /** Jogadores fictícios do servidor local, para testar trocas, leilões e ranking. */
@@ -55,7 +56,27 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
     await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2)`, [giver.id])
     await db.rpc(giver.id, 'open_packs', { p_packs: [{ kind: 'piloto', pack: 'geral' }, { kind: 'piloto', pack: 'geral' }] })
   }
+  await propose(db, neighbours)
   return neighbours
+}
+
+/** Votações do comitê: quatro abertas, uma já aprovada e uma recusada. */
+async function propose(db: LocalDb, neighbours: readonly Neighbour[]): Promise<void> {
+  const [first, second, third] = neighbours
+  if (!first || !second || !third) return
+  const suggest = async (player: string, index: number) => ((await db.rpc(player, 'suggest_candidate', { p_candidate: CANDIDATES[index]?.id })) as { id: number }).id
+  const vote = (player: string, id: number, choice: VoteChoice) => db.rpc(player, 'vote_proposal', { p_proposal: id, p_choice: choice })
+  const [passed, denied] = [await suggest(first.id, 2), await suggest(second.id, 9)]
+  for (const { id } of neighbours) {
+    await vote(id, passed, 'sim')
+    await vote(id, denied, 'nao')
+  }
+  await db.pg.query(`update game.proposal set closes_at = game.clock() where id = any ($1)`, [[passed, denied]])
+  for (const [turn, index] of [0, 14, 23, 31].entries()) {
+    const id = await suggest([first, second, third][turn % 3]?.id ?? first.id, index)
+    await vote(second.id, id, turn % 2 ? 'nao' : 'sim')
+    await db.rpc(third.id, 'react_proposal', { p_proposal: id, p_sticker: STICKER_IDS[turn] })
+  }
 }
 
 /** Amizade com conversa, pedido de amizade, leilão com lances e um lance coberto. */
@@ -82,7 +103,9 @@ async function mingle(db: LocalDb, neighbours: readonly Neighbour[], player: str
 
 /** Quem chega ganha moedas, itens repetidos, uma brilhante, coringas de todo tipo, cartas de cada nível, especiais prontas e uma proposta de troca. */
 export async function greet(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
-  await db.pg.query('update game.player set coins = $2, pending = 53 where id = $1', [player, COINS])
+  await db.pg.query('update game.player set coins = $2, pending = 53, boxes = 4, pity = 212 where id = $1', [player, COINS])
+  // Um posto pronto e outro quase, para ver a barra e a cena do prêmio.
+  await db.pg.query(`insert into game.post_progress (player, post, points, level) values ($1, 'padaria', 192, 3), ($1, 'virada', 60, 1)`, [player])
   // Já com o que abrir: dois universos e uma caixa.
   await db.pg.query(`insert into game.stock (player, kind, pack, count) values ($1, 'piloto', 'geral', 2), ($1, 'piloto', 'magia', 1), ($1, 'peca', 'geral', 2)`, [player])
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)

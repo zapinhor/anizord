@@ -19,6 +19,7 @@ describe('avisos', () => {
     expect(noticeLine(notice('superado', { kind: 'piloto', ref, level: 2, price: 90 }))).toMatchObject({ topic: 'leiloes', href: '/leiloes/', values: { price: 90 }, card: { ref, level: 2 } })
     expect(noticeLine(notice('proposta', { name: 'Ana' }))).toMatchObject({ topic: 'trocas', values: { name: 'Ana' }, card: null })
     expect(noticeLine(notice('medalha', { medals: ['cartas-bronze', 'inventada', 'cartas-prata'] }))?.item?.pt).toBe('Colecionador (Prata)')
+    for (const kind of ['sugestao-aprovada', 'sugestao-recusada']) expect(noticeLine(notice(kind, { name: 'Neji Hyuuga' }))).toMatchObject({ topic: 'comite', href: '/comite/', item: { pt: 'Neji Hyuuga' } })
   })
   it('ignora tipos, cartas e medalhas desconhecidos', () => {
     expect(noticeLine(notice('toString', {}))).toBeNull()

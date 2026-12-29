@@ -2,7 +2,7 @@
 
 import { BATTLE, SHRINK, SYNC } from '@/data/balance'
 import { RULES } from '@/data/economy'
-import { MATCH_BONUS, MAX_LEVEL } from '@/data/levels'
+import { MATCH_BONUS } from '@/data/levels'
 import { OPPONENTS } from '@/data/opponents'
 import { GUIDE, GUIDE_INTRO, type GuideId } from '@/i18n/guide'
 import { NAV } from '@/i18n/ui'
@@ -20,7 +20,6 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   loja: { cards: RULES.cardsPerPack, open: RULES.packsPerOpening },
   poder: { power: percentOf(MATCH_BONUS.power), slot: percentOf(MATCH_BONUS.slot) },
   sincronia: { two: syncOf(2), three: syncOf(3), five: syncOf(5) },
-  par: { max: MAX_LEVEL },
   album: { set: RULES.setBonus, universe: RULES.universeBonus },
   luta: { press: SHRINK.startSeconds, max: BATTLE.maxSeconds },
   campanha: { stages: OPPONENTS.length },
@@ -28,7 +27,10 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   troca: { side: RULES.maxItemsPerSide, hours: RULES.offerHours },
   leilao: { fee: RULES.auctionFeePercent },
   perfil: { showcase: RULES.showcaseSize },
-  comite: { votes: RULES.maxVotes },
+  posto: { rest: RULES.postRestHours },
+  roleta: { price: RULES.wheelPrice, pity: RULES.pityPacks },
+  par: { foil: RULES.shinyFusePercent },
+  comite: { coins: RULES.voteCoins, votes: RULES.proposalVotes },
 }
 
 const ORDER = GUIDE.flatMap(({ cards }) => cards.map(({ id }) => id))

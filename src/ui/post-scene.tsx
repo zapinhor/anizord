@@ -68,7 +68,44 @@ const foundry = (
   </>
 )
 
-const SCENES: Readonly<Record<Post['id'], ReactNode>> = { padaria: bakery, antena: antenna, fundicao: foundry }
+/** Raios de um fogo de artifício, em volta de um ponto. */
+const firework = (x: number, y: number, reach: number, color: string) => (
+  <g key={`${x}-${y}`} stroke={color} strokeWidth="8">
+    {Array.from({ length: 12 }, (_, index) => {
+      const angle = (index * Math.PI) / 6
+      const from = reach * (index % 2 ? 0.35 : 0.45)
+      const to = reach * (index % 2 ? 0.75 : 1)
+      return <path key={index} d={`M${(x + Math.cos(angle) * from).toFixed(1)} ${(y + Math.sin(angle) * from).toFixed(1)}L${(x + Math.cos(angle) * to).toFixed(1)} ${(y + Math.sin(angle) * to).toFixed(1)}`} />
+    })}
+    <circle cx={x} cy={y} r="7" fill="#FFF0D2" stroke="none" />
+  </g>
+)
+
+/** Virada: fogos sobre o mar, guarda-sol e a mesa na areia. */
+const newYear = (
+  <>
+    <path d="M0 0h640v360H0z" fill="#1B1450" />
+    <path d="M0 0h640v70L0 150z" fill="#2E2280" stroke="none" />
+    {firework(150, 88, 70, '#FF93D2')}
+    {firework(330, 66, 58, '#FFC01C')}
+    {firework(500, 104, 78, '#53FFDF')}
+    <path d="M330 130c-6 40 4 70 0 100M150 164c-4 24 2 46 0 66M500 188c4 16-2 30 0 42" stroke="#FFF0D2" strokeWidth="4" strokeDasharray="4 12" />
+    <path d="M0 226h640v70H0z" fill="#2A6FC9" />
+    <path d="M40 246h70M150 262h50M260 244h90M400 264h60M500 246h90" stroke="#5BB8FF" strokeWidth="7" />
+    <path d="M0 284c80-20 150 12 240 0s170-16 400 4v72H0z" fill="#E0C7A5" />
+    <path d="M118 312V206" stroke={INK} strokeWidth="14" />
+    <path d="M118 312V206" stroke="#FFF0D2" strokeWidth="5" />
+    <path d="M36 222a84 58 0 0 1 164 0z" fill="#FF5924" />
+    <path d="M90 222c0-34 12-52 28-56 16 4 28 22 28 56z" fill="#FFF0D2" />
+    <path d="M438 330v-42M568 330v-42" strokeWidth="9" />
+    <path d="M414 276h180v16H414z" fill="#8C4A17" />
+    <path d="M440 276c0-24 50-24 50 0z" fill="#FFE672" />
+    <path d="M524 276v-34l6-12v-14h10v14l6 12v34z" fill="#1FB873" />
+    <path d="M560 276v-22h22v22z" fill="#FF93D2" />
+  </>
+)
+
+const SCENES: Readonly<Record<Post['id'], ReactNode>> = { padaria: bakery, antena: antenna, fundicao: foundry, virada: newYear }
 
 /** Cenário de um posto, no traço do jogo. */
 export function PostScene({ id, className = '' }: { id: Post['id']; className?: string }) {

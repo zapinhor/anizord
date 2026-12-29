@@ -13,6 +13,7 @@ import { PilotPhoto } from './pilot-photo'
 import { MERCHANT_SETS } from './merchant'
 import { PartArt, RobotArt } from './robot-art'
 import { StickerArt } from './sticker'
+import { WheelArt } from './wheel-art'
 
 const INK = '#181324'
 const MIXED: SetBySlot = { cabeca: 'curinga', tronco: 'perfurador', bracoDireito: 'farol', bracoEsquerdo: 'guardiao', pernas: 'relampago' }
@@ -215,6 +216,7 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       </Sketch>
     </Row>
   ),
+  roleta: () => <WheelArt className="mt-28 w-64" />,
   sucata: () => (
     <Row>
       <RobotArt sets={MERCHANT_SETS} label="" className="w-28" />

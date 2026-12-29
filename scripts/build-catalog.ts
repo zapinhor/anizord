@@ -4,6 +4,7 @@ import { ANIMES } from '../src/data/animes'
 import { CANDIDATES } from '../src/data/candidates'
 import { COSMETICS } from '../src/data/cosmetics'
 import { POSTS } from '../src/data/posts'
+import { WHEEL } from '../src/data/wheel'
 import { STICKER_IDS } from '../src/data/stickers'
 import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
 import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, EXTRA_CARDS, EXTRA_COUNT } from '../src/data/economy'
@@ -75,7 +76,13 @@ export function catalogSql(): string {
     upsert('game.edition', ['id', 'level', 'pilot_coins', 'part_coins'], ['id'], EDITION_IDS.map((id) => [id, EDITIONS[id].level, EDITIONS[id].pilotIncome, EDITIONS[id].partIncome])),
     upsert('game.extra_card', ['id', 'weight'], ['id'], EXTRA_CARDS.map(({ id, weight }) => [id, weight])),
     upsert('game.job', ['id', 'coins', 'cycles', 'prize', 'slots'], ['id'], JOBS.map(({ id, coins, cycles, prize, slots }) => [id, coins, cycles, prize ?? null, JSON.stringify(slots)])),
-    upsert('game.post', ['id', 'goal', 'prize_kind', 'prize_ref', 'slots'], ['id'], POSTS.map(({ id, goal, prize, slots }) => [id, goal, prize.kind, prize.ref, JSON.stringify(slots)])),
+    upsert(
+      'game.post',
+      ['id', 'goal', 'prize_kind', 'prize_ref', 'prizes', 'slots', 'ends_at'],
+      ['id'],
+      POSTS.map(({ id, goal, prize, prizes, slots, endsAt }) => [id, goal, prize.kind, prize.pack, JSON.stringify(prizes), JSON.stringify(slots), endsAt ?? null]),
+    ),
+    upsert('game.wheel_prize', ['id', 'weight', 'kind', 'ref', 'amount'], ['id'], WHEEL.map(({ id, weight, prize }) => [id, weight, prize.kind, 'ref' in prize ? `${prize.ref.kind}:${prize.ref.pack}` : null, 'amount' in prize ? prize.amount : 1])),
     upsert('game.sticker', ['id'], ['id'], STICKER_IDS.map((id) => [id])),
     upsert('game.medal', ['id', 'stat', 'goal'], ['id'], MEDALS.map(({ id, stat, goal }) => [id, stat, goal])),
     upsert('game.cosmetic', ['id', 'kind', 'price'], ['id'], COSMETICS.map(({ id, kind, price }) => [id, kind, price])),

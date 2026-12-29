@@ -1,9 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { CANDIDATES } from '@/data/candidates'
 import { COSMETICS } from '@/data/cosmetics'
-import { RULES } from '@/data/economy'
 import { MEDAL_STATS } from '@/data/medals'
-import type { CandidateVotes, Friends, Message, Notice, Profile, Ranking } from '@/net/types'
+import type { Friends, Message, Notice, Profile, Ranking } from '@/net/types'
 import { openDb } from './helpers'
 
 let game: Awaited<ReturnType<typeof openDb>>
@@ -97,22 +95,5 @@ describe('amigos e conversas', () => {
     await expect(eva.call('send_message', { p_name: 'MFabio', p_body: 'mais uma', p_sticker: null })).rejects.toThrow('muitas-tentativas')
     await game.advance(0.05)
     await eva.call('send_message', { p_name: 'MFabio', p_body: 'agora sim', p_sticker: null })
-  })
-})
-
-describe('comitê', () => {
-  it(`cada um tem ${RULES.maxVotes} votos, e pode mudar de ideia`, async () => {
-    const [ana, beto] = [await game.player('VAna'), await game.player('VBeto')]
-    const ids = CANDIDATES.map(({ id }) => id)
-    for (const id of ids.slice(0, RULES.maxVotes)) await ana.call('cast_vote', { p_candidate: id, p_on: true })
-    await expect(ana.call('cast_vote', { p_candidate: ids[5], p_on: true })).rejects.toThrow('limite-de-votos')
-    await ana.call('cast_vote', { p_candidate: ids[0], p_on: false })
-    await ana.call('cast_vote', { p_candidate: ids[5], p_on: true })
-    await beto.call('cast_vote', { p_candidate: ids[5], p_on: true })
-    const votes = await beto.call<CandidateVotes[]>('get_committee')
-    expect(votes).toHaveLength(CANDIDATES.length)
-    expect(votes.find(({ id }) => id === ids[5])).toEqual({ id: ids[5], votes: 2, mine: true })
-    expect(votes.find(({ id }) => id === ids[1])).toEqual({ id: ids[1], votes: 1, mine: false })
-    await expect(ana.call('cast_vote', { p_candidate: 1, p_on: true })).rejects.toThrow('voto-invalido')
   })
 })

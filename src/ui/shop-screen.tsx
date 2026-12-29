@@ -1,11 +1,13 @@
 'use client'
 
+import { useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import { play } from '@/audio/engine'
 import { coins } from '@/audio/sounds'
 import type { PackRef } from '@/data/packs'
 import { SHOP } from '@/i18n/collection'
 import { NAV } from '@/i18n/ui'
+import { WHEEL_TEXT } from '@/i18n/wheel'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { GameState } from '@/net/types'
@@ -16,11 +18,13 @@ import { Button } from './button'
 import { openingOf, type Opening } from './opening'
 import type { ScenePack } from './opening-packs'
 import { OpeningScene } from './opening-scene'
+import { PityBar } from './pity-bar'
 import { Screen } from './screen'
 import { lookOf, OFFERS, Shelf, type Offer } from './shop-offers'
 import { StockPanel } from './shop-stock'
 import { Tabs } from './tabs'
 import { useAction } from './use-action'
+import { WheelPanel } from './wheel-panel'
 
 interface Result {
   readonly packs: readonly ScenePack[]
@@ -31,7 +35,8 @@ interface Result {
 function Shop({ game }: { game: GameState }) {
   const { t } = useLang()
   const { run, busy, error } = useAction()
-  const [view, setView] = useState<keyof typeof OFFERS>('pilotos')
+  const linked = useSearchParams().get('aba') === 'roleta'
+  const [view, setView] = useState<keyof typeof OFFERS | 'roleta'>(linked ? 'roleta' : 'pilotos')
   const [bought, setBought] = useState('')
   const [result, setResult] = useState<Result | null>(null)
 
@@ -71,9 +76,17 @@ function Shop({ game }: { game: GameState }) {
         options={[
           { id: 'pilotos', label: t(SHOP.universes) },
           { id: 'pecas', label: t(SHOP.boxes) },
+          { id: 'roleta', label: t(WHEEL_TEXT.tab) },
         ]}
       />
-      <Shelf key={view} offers={OFFERS[view]} game={game} busy={busy} buy={buy} />
+      {view === 'roleta' ? (
+        <WheelPanel game={game} linked={linked} />
+      ) : (
+        <>
+          <PityBar count={game.player.pity} />
+          <Shelf key={view} offers={OFFERS[view]} game={game} busy={busy} buy={buy} />
+        </>
+      )}
       {result && (
         <OpeningScene
           key={result.round}

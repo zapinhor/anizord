@@ -7,15 +7,15 @@ import { FUSION } from '@/i18n/collection'
 import { EDITION } from '@/i18n/editions'
 import { FILTERS } from '@/i18n/filters'
 import { PACKS } from '@/i18n/packs'
-import { NAV } from '@/i18n/ui'
+import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { GameState, Item } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
-import { canFuse, copiesOf, fits, place, planOf, recipeOf } from '@/state/fusion'
+import { canFuse, copiesOf, fits, foilChance, place, planOf, recipeOf } from '@/state/fusion'
 import { knownOf, stacksOf } from '@/state/items'
 import { act } from '@/state/session'
-import { ErrorNote } from './bits'
+import { Dialog, ErrorNote } from './bits'
 import { Button } from './button'
 import { CardFilterBar } from './card-filters'
 import { FuseAllDialog } from './fuse-all-dialog'
@@ -72,6 +72,7 @@ function Fusion({ game }: { game: GameState }) {
   const [limit, setLimit] = useState(PAGE)
   const [picked, setPicked] = useState<readonly string[]>([])
   const [asking, setAsking] = useState(false)
+  const [rolling, setRolling] = useState(false)
   const [result, setResult] = useState<Result | null>(null)
 
   const free = useMemo(() => items.filter(canFuse), [items])
@@ -98,17 +99,20 @@ function Fusion({ game }: { game: GameState }) {
   const listed = base ? [...open.filter(({ item }) => item.ref === base.ref), ...open.filter(({ item }) => item.ref !== base.ref)] : open
   const ready = recipeOf(chosen) !== null
 
-  const fuse = () =>
+  const chance = foilChance(chosen)
+  const fuse = () => {
+    setRolling(false)
     void run(async () => {
       const made = await act(() => rpc('fuse', { p_items: chosen.map(({ id }) => id) }))
       setPicked([])
       setResult({ title: t(FUSION.result), used: chosen, opening: openingOf(made.items, items) })
     })
-  const fuseAll = () => {
+  }
+  const fuseAll = (skip: readonly string[]) => {
     setAsking(false)
     void run(async () => {
-      const pair = copiesOf(free).find(({ top, items: same }) => top.level < MAX_LEVEL && same.length > 1)?.items.slice(0, 2) ?? []
-      const made = await act(() => rpc('fuse_all', {}))
+      const pair = plans.find(({ key }) => !skip.includes(key))?.used.slice(0, 2) ?? []
+      const made = await act(() => rpc('fuse_all', { p_skip: skip }))
       const best = stacksOf(made.items).flatMap((stack) => stack.items)
       setPicked([])
       setResult({
@@ -129,7 +133,7 @@ function Fusion({ game }: { game: GameState }) {
     <div className="flex flex-col gap-4">
       <p className="text-soft">{t(FUSION.intro)}</p>
       <ErrorNote error={error} />
-      <FusionTable chosen={chosen} busy={busy} total={total} onTake={take} onClear={() => setPicked([])} onFuse={fuse} onFuseAll={() => setAsking(true)} />
+      <FusionTable chosen={chosen} busy={busy} total={total} onTake={take} onClear={() => setPicked([])} onFuse={chance > 0 && chance < 100 ? () => setRolling(true) : fuse} onFuseAll={() => setAsking(true)} />
       <JokerRow jokers={jokers} chosen={chosen} busy={busy} onPick={pick} />
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-2xl">
@@ -153,7 +157,20 @@ function Fusion({ game }: { game: GameState }) {
           </Button>
         )}
       </section>
-      {asking && <FuseAllDialog plans={plans} total={total} onConfirm={fuseAll} onClose={() => setAsking(false)} />}
+      {asking && <FuseAllDialog plans={plans} onConfirm={fuseAll} onClose={() => setAsking(false)} />}
+      {rolling && (
+        <Dialog title={t(FUSION.rollTitle)} onClose={() => setRolling(false)}>
+          <p className="max-w-xl text-lg">{t(FUSION.rollText, { count: chance, rest: 100 - chance })}</p>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button tone="gold" onClick={fuse}>
+              {t(FUSION.roll)}
+            </Button>
+            <Button tone="plain" onClick={() => setRolling(false)}>
+              {t(UI.cancel)}
+            </Button>
+          </div>
+        </Dialog>
+      )}
       {result && <OpeningScene title={result.title} note={result.note} wrapped={{ used: result.used }} opening={result.opening} onClose={() => setResult(null)} />}
     </div>
   )

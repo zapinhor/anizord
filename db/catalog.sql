@@ -41,7 +41,17 @@ insert into game.rule (key, value) values
   ('bazaarShiny', 4),
   ('showcaseSize', 6),
   ('maxFriends', 100),
-  ('maxVotes', 3),
+  ('pityPacks', 300),
+  ('wheelPrice', 700),
+  ('shinyFusePercent', 75),
+  ('postRestHours', 12),
+  ('proposalVotes', 10),
+  ('proposalHours', 48),
+  ('proposalReturnDays', 7),
+  ('committeeSeats', 5),
+  ('suggestionsPerDay', 3),
+  ('paidVotesPerDay', 10),
+  ('voteCoins', 25),
   ('campaignBaseCoins', 80),
   ('campaignStepCoins', 20),
   ('energyBase', 14),
@@ -447,11 +457,23 @@ insert into game.job (id, coins, cycles, prize, slots) values
   ('barraca-de-recrutamento', 0, 6, 'piloto', '["caos",null,null]')
 on conflict (id) do update set coins = excluded.coins, cycles = excluded.cycles, prize = excluded.prize, slots = excluded.slots;
 
-insert into game.post (id, goal, prize_kind, prize_ref, slots) values
-  ('padaria', 120, 'peca', 'geral', '["ataque","resistencia","velocidade","laser"]'),
-  ('antena', 240, 'piloto', 'geral', '["magia","laser","cura","velocidade"]'),
-  ('fundicao', 600, 'coringa', 'coringa', '["maldicao","caos","ataque","resistencia"]')
-on conflict (id) do update set goal = excluded.goal, prize_kind = excluded.prize_kind, prize_ref = excluded.prize_ref, slots = excluded.slots;
+insert into game.post (id, goal, prize_kind, prize_ref, prizes, slots, ends_at) values
+  ('virada', 72, 'brilhante', 'piloto', '[100,125,150,175,200]', '[null,null,null,null]', '2027-01-10T04:00:00Z'),
+  ('padaria', 48, 'peca', 'geral', '[100,150,200,250,300]', '["ataque","resistencia","velocidade","laser"]', null),
+  ('antena', 96, 'piloto', 'geral', '[100,150,200,250,300]', '["magia","laser","cura","velocidade"]', null),
+  ('fundicao', 320, 'coringa', 'coringa', '[100,125,150,175,200]', '["maldicao","caos","ataque","resistencia"]', null)
+on conflict (id) do update set goal = excluded.goal, prize_kind = excluded.prize_kind, prize_ref = excluded.prize_ref, prizes = excluded.prizes, slots = excluded.slots, ends_at = excluded.ends_at;
+
+insert into game.wheel_prize (id, weight, kind, ref, amount) values
+  ('devolve', 320, 'moedas', null, 700),
+  ('coringa', 25, 'coringa', null, 1),
+  ('caixa', 200, 'pacote', 'peca:geral', 1),
+  ('brilhante', 50, 'brilhante', null, 1),
+  ('nada', 150, 'nada', null, 1),
+  ('dobro', 70, 'moedas', null, 1400),
+  ('universo', 180, 'pacote', 'piloto:geral', 1),
+  ('especial', 5, 'especial', null, 1)
+on conflict (id) do update set weight = excluded.weight, kind = excluded.kind, ref = excluded.ref, amount = excluded.amount;
 
 insert into game.sticker (id) values
   ('boa'),

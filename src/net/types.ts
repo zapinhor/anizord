@@ -24,6 +24,8 @@ export interface Item {
   /** Travado: ninguém pode pedir em troca, e não entra em fusão. */
   readonly locked: boolean
   readonly busy: 'leilao' | 'robo' | 'bico' | 'posto' | null
+  /** Voltou de um posto há pouco: até esta hora não vai a outro. */
+  readonly restUntil?: number | null
 }
 
 /** O que se mostra de uma carta que não é sua. */
@@ -59,8 +61,10 @@ export interface PlayerInfo {
   readonly losses: number
   readonly pilotWins: number
   readonly paidFightsLeft: number
-  /** Caixas do ciclo guardadas. */
+  /** Ciclos à espera: cada um rendeu uma caixa. */
   readonly boxes: number
+  /** Pacotes seguidos sem coringa de especial. */
+  readonly pity: number
 }
 
 export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string }>>
@@ -82,11 +86,17 @@ export interface GameState {
   readonly wishes: readonly CardRef[]
   readonly gigs: readonly Gig[]
   readonly posts: readonly PostState[]
+  /** Votações do comitê abertas em que o jogador ainda não votou. */
+  readonly committee: number
 }
 
 export interface PostState {
   readonly post: string
+  /** O da carta mais fraca de lá. Vazio, fica no que estava. */
+  readonly level: number
   readonly points: number
+  /** Pontos da barra cheia neste nível. */
+  readonly goal: number
   /** Pontos por ciclo com quem está lá agora. */
   readonly rate: number
   /** Lugar (de 1 a 4) e o id da carta. */
@@ -186,7 +196,7 @@ export interface RankedPlayer {
 }
 
 export interface FeedEntry {
-  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca'
+  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca' | 'roleta' | 'comite'
   readonly player: string
   readonly data: Readonly<Record<string, unknown>>
   readonly at: number
@@ -269,22 +279,47 @@ export interface Message {
   readonly at: number
 }
 
-export interface CandidateVotes {
+export type VoteChoice = 'sim' | 'nao' | 'abster'
+
+export interface Proposal {
   readonly id: number
-  readonly votes: number
+  /** Personagem de src/data/candidates. */
+  readonly candidate: number
+  readonly status: 'aberta' | 'aprovada' | 'recusada'
+  readonly author: string
   readonly mine: boolean
+  readonly createdAt: number
+  readonly closesAt: number
+  readonly closedAt: number | null
+  /** Votos já com o peso: o de quem está na mesa vale 2. */
+  readonly yes: number
+  readonly no: number
+  readonly abstain: number
+  readonly choice: VoteChoice | null
+  readonly seats: readonly { readonly name: string; readonly look: Look; readonly mine: boolean; readonly voted: boolean }[]
+  readonly reactions: Readonly<Record<string, number>>
+  readonly reaction: string | null
+}
+
+export interface Committee {
+  /** Votos que decidem na hora. */
+  readonly needed: number
+  readonly suggestionsLeft: number
+  readonly paidLeft: number
+  readonly proposals: readonly Proposal[]
 }
 
 /** Funções do banco que o navegador pode chamar: argumentos e resposta. */
 export interface Rpc {
   start_game: [{ p_name: string }, GameState]
   get_state: [Record<string, never>, GameState | null]
-  claim_cycle: [Record<string, never>, { coins: number }]
+  claim_cycle: [Record<string, never>, { readonly coins: number; readonly boxes: number }]
   buy_packs: [{ p_kind: PackRef['kind']; p_pack: PackRef['pack']; p_count: number }, null]
   open_packs: [{ p_packs: readonly PackRef[] }, { readonly packs: readonly OpenedPack[] }]
   fuse: [{ p_items: readonly string[] }, Drawn]
-  fuse_all: [Record<string, never>, Drawn & { readonly count: number }]
-  open_cycle_box: [Record<string, never>, Drawn]
+  /** p_skip: cartas que ficam de fora, como "piloto:17". */
+  fuse_all: [{ p_skip: readonly string[] }, Drawn & { readonly count: number }]
+  spin_wheel: [Record<string, never>, Drawn & { readonly prize: string }]
   set_lock: [{ p_item: string; p_locked: boolean }, null]
   set_wish: [{ p_kind: CardKind; p_ref: string; p_on: boolean }, null]
   get_card: [{ p_kind: CardKind; p_ref: string }, CardInfo]
@@ -311,7 +346,7 @@ export interface Rpc {
   read_notices: [{ p_until: number }, null]
   get_feed: [Record<string, never>, readonly FeedEntry[]]
   set_post: [{ p_post: string; p_slot: number; p_item: string | null }, null]
-  claim_post: [{ p_post: string }, { readonly count: number }]
+  claim_post: [{ p_post: string }, Drawn & { readonly count: number }]
   get_bazaar: [Record<string, never>, Bazaar]
   buy_bazaar: [{ p_cycle: number; p_slot: number }, Drawn]
   get_profile: [{ p_name: string | null }, Profile]
@@ -325,6 +360,8 @@ export interface Rpc {
   get_friends: [Record<string, never>, Friends]
   get_chat: [{ p_name: string }, readonly Message[]]
   send_message: [{ p_name: string; p_body: string; p_sticker: string | null }, null]
-  get_committee: [Record<string, never>, readonly CandidateVotes[]]
-  cast_vote: [{ p_candidate: number; p_on: boolean }, null]
+  get_proposals: [Record<string, never>, Committee]
+  suggest_candidate: [{ p_candidate: number }, { readonly id: number }]
+  vote_proposal: [{ p_proposal: number; p_choice: VoteChoice }, { readonly coins: number; readonly status: Proposal['status'] }]
+  react_proposal: [{ p_proposal: number; p_sticker: string | null }, null]
 }

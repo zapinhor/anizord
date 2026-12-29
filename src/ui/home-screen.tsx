@@ -1,98 +1,28 @@
 'use client'
 
 import Link from 'next/link'
-import { useState } from 'react'
-import { play } from '@/audio/engine'
-import { coins } from '@/audio/sounds'
 import { GAME_NAME } from '@/config'
 import { RULES } from '@/data/economy'
 import { OPPONENTS } from '@/data/opponents'
-import { POST_BY_ID } from '@/data/posts'
 import { ACCOUNT, HOME } from '@/i18n/account'
 import { POST } from '@/i18n/places'
-import { BOX, GIGS } from '@/i18n/systems'
+import { GIGS } from '@/i18n/systems'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
-import { rpc } from '@/net/rpc'
 import type { GameState } from '@/net/types'
 import { setsOf } from '@/render/battle/rig'
 import { wholeSet } from '@/render/svg'
+import { isFull } from '@/state/posts'
 import { buildOf } from '@/state/robot-items'
-import { act, playAsGuest, refresh, useSession } from '@/state/session'
-import { ErrorNote, Panel, Steps } from './bits'
+import { playAsGuest, useSession } from '@/state/session'
+import { Panel, Steps } from './bits'
 import { Button, LinkButton } from './button'
+import { CyclePanel } from './cycle-panel'
 import { HomeCommunity } from './home-community'
-import { openingOf, type Opening } from './opening'
-import { OpeningScene } from './opening-scene'
-import { cycleBoxLook } from './pack-art'
+import { HomeHero } from './home-hero'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
-import { duration, useServerNow } from './time'
-import { useAction } from './use-action'
-
-function CyclePanel({ game }: { game: GameState }) {
-  const { t } = useLang()
-  const now = useServerNow()
-  const { run, busy, error } = useAction()
-  const left = game.nextCycleAt - now
-  const { pending, income } = game.player
-  const claim = () =>
-    void run(async () => {
-      await act(() => rpc('claim_cycle', {}))
-      play(coins)
-    })
-  const stored = income > 0 ? Math.min(RULES.maxCycles, Math.ceil(pending / income)) : 0
-  return (
-    <Panel title={t(HOME.cycle)} className="flex flex-col gap-3">
-      <p className="text-soft">{t(HOME.cycleText, { count: income })}</p>
-      <Steps done={stored} total={RULES.maxCycles} className="bg-energy" />
-      <ErrorNote error={error} />
-      {left > 0 ? (
-        <Button tone="energy" disabled={busy || pending <= 0} onClick={claim}>
-          {t(HOME.collect, { count: pending })}
-        </Button>
-      ) : (
-        <Button tone="energy" disabled={busy} onClick={() => void run(refresh)}>
-          {t(HOME.newCycle)}
-        </Button>
-      )}
-      <p>
-        {t(HOME.nextCycle, { time: duration(left) })}. {t(HOME.cycleLimit, { count: RULES.maxCycles })}
-      </p>
-    </Panel>
-  )
-}
-
-function BoxPanel({ game }: { game: GameState }) {
-  const { t } = useLang()
-  const { run, busy, error } = useAction()
-  const [opening, setOpening] = useState<Opening | null>(null)
-  const { boxes } = game.player
-  const open = () =>
-    void run(async () => {
-      const { items } = await act(() => rpc('open_cycle_box', {}))
-      setOpening(openingOf(items, game.items))
-    })
-  return (
-    <Panel title={t(BOX.title)} className="flex flex-col gap-3">
-      <p className="text-soft">{t(BOX.text, { count: RULES.maxCycles, cards: RULES.cardsPerPack })}</p>
-      <ErrorNote error={error} />
-      <Button tone="gold" disabled={busy || boxes <= 0} onClick={open}>
-        {boxes > 0 ? t(BOX.open, { count: boxes }) : t(BOX.empty)}
-      </Button>
-      {opening && (
-        <OpeningScene key={opening.items[0]?.id} title={t(BOX.title)} wrapped={{ packs: [{ look: cycleBoxLook(BOX.title), items: opening.items }] }} opening={opening} onClose={() => setOpening(null)}>
-          <ErrorNote error={error} />
-          {boxes > 0 && (
-            <Button tone="gold" disabled={busy} onClick={open}>
-              {t(BOX.open, { count: boxes })}
-            </Button>
-          )}
-        </OpeningScene>
-      )}
-    </Panel>
-  )
-}
+import { useServerNow } from './time'
 
 function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const { t } = useLang()
@@ -100,7 +30,7 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
   const sets = build ? setsOf(build.parts) : null
   const now = useServerNow()
   const jobsDone = game.gigs.filter(({ endsAt }) => endsAt <= now).length
-  const prizes = game.posts.reduce((sum, { post, points }) => sum + Math.floor(points / (POST_BY_ID.get(post)?.goal ?? Infinity)), 0)
+  const prizes = game.posts.filter(isFull).length
   const next = OPPONENTS.find(({ stage }) => !game.campaign.includes(stage))
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_21rem]">
@@ -118,7 +48,6 @@ function Dashboard({ game, guest }: { game: GameState; guest: boolean }) {
       </section>
       <div className="flex flex-col gap-4">
         {!guest && <CyclePanel game={game} />}
-        {!guest && <BoxPanel game={game} />}
         {jobsDone > 0 && (
           <Link href="/bicos/" className="panel flex min-h-12 items-center p-4 text-lg font-bold text-energy">
             {t(GIGS.waiting, { count: jobsDone })}
@@ -192,6 +121,7 @@ export function HomeScreen() {
     <Screen title={game?.player.name ? game.player.name : t(NAV.home)}>
       {(playing) => (
         <>
+          {!playing.guest && <HomeHero waiting={playing.game.committee} />}
           <Dashboard {...playing} />
           {!playing.guest && <HomeCommunity game={playing.game} />}
         </>

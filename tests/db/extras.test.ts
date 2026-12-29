@@ -108,12 +108,18 @@ describe('lista de desejos', () => {
 })
 
 describe('caixa do ciclo', () => {
+  const box = { p_packs: [{ kind: 'ciclo', pack: 'geral' }] }
+
   it('começa com uma, ganha uma por ciclo até o limite e traz 3 pilotos e 2 peças ou mais', async () => {
     const ana = await game.player('CxAna')
-    const { items } = await ana.call<{ items: ItemRow[] }>('open_cycle_box')
+    await expect(ana.call('open_packs', box)).rejects.toThrow('sem-pacote')
+    await ana.call('claim_cycle')
+    const { packs } = await ana.call<{ packs: { items: ItemRow[] }[] }>('open_packs', box)
+    const items = packs[0]?.items ?? []
     expect(items.filter((item) => !isExtra(item)).map(({ kind }) => kind)).toEqual(['piloto', 'piloto', 'piloto', 'peca', 'peca'])
     expect(items.every(({ level, bound }) => level === 1 && !bound)).toBe(true)
-    await expect(ana.call('open_cycle_box')).rejects.toThrow('sem-caixa')
+    await expect(ana.call('open_packs', box)).rejects.toThrow('sem-pacote')
+    await expect(ana.call('buy_packs', { p_kind: 'ciclo', p_pack: 'geral', p_count: 1 })).rejects.toThrow('pacote-invalido')
     await game.advance(4)
     expect((await ana.state()).player.boxes).toBe(1)
     await game.advance(4 * 20)
