@@ -12,7 +12,7 @@ import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
 import type { GameState, Item } from '@/net/types'
 import { filterItems, NO_FILTERS, sortStacks, type CardFilters } from '@/state/filters'
-import { canFuse, copiesOf, fits, place, planOf } from '@/state/fusion'
+import { canFuse, copiesOf, fits, place, planOf, recipeOf } from '@/state/fusion'
 import { knownOf, stacksOf } from '@/state/items'
 import { act } from '@/state/session'
 import { ErrorNote } from './bits'
@@ -38,21 +38,23 @@ interface Result {
   readonly opening: Opening
 }
 
-/** Os cinco coringas, inclusive os que faltam, com o nível de carta que cada um aceita. */
+/** Os cinco coringas, inclusive os que faltam, com o nível de carta que cada um aceita. Com algo na mesa, só os que ainda servem. */
 function JokerRow({ jokers, chosen, busy, onPick }: { jokers: readonly Item[]; chosen: readonly Item[]; busy: boolean; onPick: (item: Item) => void }) {
   const { t } = useLang()
   const rest = jokers.filter(({ id }) => chosen.every((used) => used.id !== id))
+  const shown = chosen.length === 0 ? JOKERS : JOKERS.filter((edition) => rest.some((item) => item.ref === (edition ?? 'coringa') && fits(chosen, item)))
+  if (shown.length === 0) return null
   return (
     <section className="flex flex-col gap-1">
       <h2 className="font-display text-2xl">{t(FUSION.jokers)}</h2>
       <ul className="flex gap-4 overflow-x-auto p-2">
-        {JOKERS.map((edition) => {
+        {shown.map((edition) => {
           const ref = edition ?? 'coringa'
           const mine = rest.filter((item) => item.ref === ref)
           const next = mine[0]
           return (
             <li key={ref} className="flex w-24 shrink-0 flex-col gap-2 text-center text-sm leading-tight font-semibold sm:w-28">
-              <ItemCard item={next ?? { kind: 'coringa', ref, level: 1 }} count={mine.length} disabled={busy || !next || !fits(chosen, next)} onClick={() => next && onPick(next)} />
+              <ItemCard item={next ?? { kind: 'coringa', ref, level: 1 }} count={mine.length} disabled={busy || !next} onClick={() => next && onPick(next)} />
               <span>{edition ? t(EDITION.fits, { level: ROMAN[EDITIONS[edition].level - 1] ?? '' }) : t(PACKS.jokerShort)}</span>
             </li>
           )
@@ -90,6 +92,12 @@ function Fusion({ game }: { game: GameState }) {
     return [...groups.filter(({ items: same }) => same.length > 1), ...groups.filter(({ items: same }) => same.length === 1)].flatMap(({ items: same }) => same.map((item) => ({ item, count: same.length })))
   }, [free, filters, wishes, items, t])
 
+  // Com algo na mesa, a lista mostra só o que ainda funde com ele: primeiro as cópias da mesma carta.
+  const base = chosen.find(({ kind }) => kind !== 'coringa')
+  const open = chosen.length === 0 ? copies : copies.filter(({ item }) => !picked.includes(item.id) && fits(chosen, item))
+  const listed = base ? [...open.filter(({ item }) => item.ref === base.ref), ...open.filter(({ item }) => item.ref !== base.ref)] : open
+  const ready = recipeOf(chosen) !== null
+
   const fuse = () =>
     void run(async () => {
       const made = await act(() => rpc('fuse', { p_items: chosen.map(({ id }) => id) }))
@@ -111,7 +119,10 @@ function Fusion({ game }: { game: GameState }) {
       })
     })
   }
-  const pick = (item: Item) => setPicked(place(chosen, item, jokers).map(({ id }) => id))
+  const pick = (item: Item) => {
+    setPicked(place(chosen, item, jokers).map(({ id }) => id))
+    if (chosen.length === 0) window.scrollTo({ top: 0 })
+  }
   const take = (gone: readonly Item[]) => setPicked(picked.filter((id) => gone.every((item) => item.id !== id)))
 
   return (
@@ -122,26 +133,23 @@ function Fusion({ game }: { game: GameState }) {
       <JokerRow jokers={jokers} chosen={chosen} busy={busy} onPick={pick} />
       <section className="flex flex-col gap-3">
         <h2 className="font-display text-2xl">
-          {t(FUSION.cards)} <span className="text-soft tabular-nums">({copies.length})</span>
+          {t(FUSION.cards)} <span className="text-soft tabular-nums">({listed.length})</span>
         </h2>
         <CardFilterBar filters={filters} onChange={setFilters} without={['locked', 'used']} />
-        {copies.length === 0 ? (
-          <p className="py-8 text-center text-lg text-soft">{t(FUSION.empty)}</p>
+        {listed.length === 0 ? (
+          <p className="py-8 text-center text-lg text-soft">{t(ready ? FUSION.ready : chosen.length > 0 ? FUSION.noMatch : FUSION.empty)}</p>
         ) : (
           <ul className="grid grid-cols-3 gap-x-4 gap-y-5 p-2 sm:grid-cols-[repeat(auto-fill,minmax(8.5rem,1fr))]">
-            {copies.slice(0, limit).map(({ item, count }) => {
-              const selected = picked.includes(item.id)
-              return (
-                <li key={item.id}>
-                  <ItemCard item={item} count={count} selected={selected} disabled={busy || (!selected && !fits(chosen, item))} onClick={() => (selected ? take([item]) : pick(item))} />
-                </li>
-              )
-            })}
+            {listed.slice(0, limit).map(({ item, count }) => (
+              <li key={item.id}>
+                <ItemCard item={item} count={count} disabled={busy} onClick={() => pick(item)} />
+              </li>
+            ))}
           </ul>
         )}
-        {copies.length > limit && (
+        {listed.length > limit && (
           <Button tone="plain" onClick={() => setLimit(limit + PAGE)} className="self-center">
-            {t(FILTERS.more, { count: copies.length - limit })}
+            {t(FILTERS.more, { count: listed.length - limit })}
           </Button>
         )}
       </section>

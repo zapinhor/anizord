@@ -70,7 +70,7 @@ export const FUSION = {
   take: { pt: 'Tirar da mesa: {name}', en: 'Take off the table: {name}' },
   fuse: { pt: 'Fundir', en: 'Fuse' },
   clear: { pt: 'Esvaziar a mesa', en: 'Clear the table' },
-  hintPick: { pt: 'Escolha uma carta: as que não fundem com ela ficam apagadas.', en: 'Pick a card: those that do not fuse with it fade out.' },
+  hintPick: { pt: 'Escolha uma carta: a lista mostra só o que funde com ela.', en: 'Pick a card: the list only shows what fuses with it.' },
   hintMissing: { pt: 'Falta outra igual, mais diferentes do mesmo nível ou coringas.', en: 'Add an equal card, more different ones of the same level, or jokers.' },
   hintJokers: { pt: 'Esta carta pede {count} coringas. Faltam {missing}.', en: 'This card needs {count} jokers. {missing} missing.' },
   hintMold: { pt: 'Agora escolha uma carta de nível {level}.', en: 'Now pick a level {level} card.' },
@@ -86,5 +86,7 @@ export const FUSION = {
   waiting: { pt: 'Fusões prontas: {count}', en: 'Fusions ready: {count}' },
   jokers: { pt: 'Coringas', en: 'Jokers' },
   cards: { pt: 'Cartas', en: 'Cards' },
+  noMatch: { pt: 'Nenhuma carta sua funde com o que está na mesa. Toque nela para tirar.', en: 'None of your cards fuse with what is on the table. Tap it to take it off.' },
+  ready: { pt: 'Tudo pronto na mesa. É só fundir.', en: 'The table is set. Just fuse.' },
   empty: { pt: 'Nenhuma carta livre com esses filtros. As que estão no robô, em leilão, em bico ou travadas não aparecem.', en: 'No free cards with these filters. Those on the mecha, in auction, at work or locked do not show up.' },
 } as const satisfies Record<string, GameText>
