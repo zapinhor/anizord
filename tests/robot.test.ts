@@ -124,6 +124,9 @@ describe('nome automático', () => {
   })
 
   it('o Golpe Fusão junta as classes do braço direito e da cabeça', () => {
-    expect(fusionName(crew('levi', 'nanami', 'sasuke', 'law', 'armin'))).toBe('Marretada Turbinada')
+    expect(fusionName(crew('levi', 'nanami', 'sasuke', 'law', 'armin'))).toEqual({
+      pt: 'Marretada Turbinada',
+      en: 'Turbo Hammer',
+    })
   })
 })

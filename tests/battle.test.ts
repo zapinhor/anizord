@@ -154,7 +154,7 @@ describe('sistemas da luta', () => {
     const glitches = eventsOf(manyEvents(rivals, B), 'glitch')
     expect(glitches.length).toBeGreaterThan(20)
     expect(new Set(glitches.map((event) => event.slot))).toEqual(new Set(['cabeca', 'pernas']))
-    expect(glitches.every((event) => event.side === 'a' && event.line.length > 0)).toBe(true)
+    expect(glitches.every((event) => event.side === 'a' && event.line.pt.length > 0 && event.line.en.length > 0)).toBe(true)
     expect(eventsOf(manyEvents(A, B), 'glitch')).toEqual([])
   })
 
@@ -180,7 +180,7 @@ describe('sistemas da luta', () => {
     expect(fromArm(withArm('shikamaru')).some((e) => e.type === 'curse' && e.side === 'b')).toBe(true)
     expect(fromArm(withArm('law')).some((e) => e.type === 'heal' && e.side === 'a')).toBe(true)
     expect(withArm('giyuu').some((e) => e.type === 'status' && e.side === 'b' && e.status === 'enfraquecido')).toBe(true)
-    const chaos = fromArm(withArm('inosuke')).flatMap((e) => (e.type === 'chaos' && e.side === 'a' ? [e.label] : []))
+    const chaos = fromArm(withArm('inosuke')).flatMap((e) => (e.type === 'chaos' && e.side === 'a' ? [e.label.pt] : []))
     expect(new Set(chaos).size).toBe(6)
   })
 

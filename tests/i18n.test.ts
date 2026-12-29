@@ -1,0 +1,48 @@
+import { describe, expect, it } from 'vitest'
+import { CLASSES } from '@/data/classes'
+import * as moves from '@/data/moves'
+import { RARITIES } from '@/data/rarities'
+import { RIVALRIES } from '@/data/rivals'
+import { SLOT_LABELS } from '@/data/slots'
+import type { GameText } from '@/data/text'
+import { detectLang, isLang, translate } from '@/i18n/translate'
+import { UI } from '@/i18n/ui'
+
+/** Junta todo objeto { pt, en } que existir dentro dos dados. */
+function collect(value: unknown): GameText[] {
+  if (typeof value !== 'object' || value === null) return []
+  if ('pt' in value || 'en' in value) return [value as GameText]
+  return Object.values(value).flatMap(collect)
+}
+
+const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort()
+
+describe('textos em português e inglês', () => {
+  const texts = collect([UI, CLASSES, RARITIES, SLOT_LABELS, RIVALRIES, { ...moves }])
+
+  it('todo texto tem as duas versões preenchidas', () => {
+    expect(texts.length).toBeGreaterThan(90)
+    for (const text of texts) {
+      expect(text.pt.trim()).not.toBe('')
+      expect(text.en.trim()).not.toBe('')
+    }
+  })
+
+  it('as duas versões usam as mesmas chaves', () => {
+    for (const text of texts) expect(placeholders(text.en)).toEqual(placeholders(text.pt))
+  })
+
+  it('troca as chaves e formata números no idioma', () => {
+    expect(translate(UI.favourites, 'pt', { count: 12345 })).toBe('12.345 favoritos no AniList')
+    expect(translate(UI.favourites, 'en', { count: 12345 })).toBe('12,345 favorites on AniList')
+    expect(translate(UI.cost, 'en')).toBe('cost {cost}')
+  })
+
+  it('escolhe o idioma pelo navegador', () => {
+    expect(detectLang(['pt-PT', 'en'])).toBe('pt')
+    expect(detectLang(['es-AR'])).toBe('en')
+    expect(detectLang([])).toBe('pt')
+    expect(isLang('en')).toBe(true)
+    expect(isLang('fr')).toBe(false)
+  })
+})

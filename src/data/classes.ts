@@ -1,3 +1,5 @@
+import type { GameText } from './text'
+
 export const CLASS_IDS = [
   'ataque',
   'velocidade',
@@ -12,19 +14,19 @@ export const CLASS_IDS = [
 export type ClassId = (typeof CLASS_IDS)[number]
 
 export interface ClassInfo {
-  readonly label: string
-  readonly description: string
+  readonly label: GameText
+  readonly description: GameText
 }
 
 export const CLASSES: Readonly<Record<ClassId, ClassInfo>> = {
-  ataque: { label: 'Ataque', description: 'Dano alto' },
-  velocidade: { label: 'Velocidade', description: 'Golpes rápidos e esquiva' },
-  laser: { label: 'Laser', description: 'Longo alcance' },
-  magia: { label: 'Magia', description: 'Dano em área' },
-  maldicao: { label: 'Maldição', description: 'Dano contínuo' },
-  cura: { label: 'Cura', description: 'Recupera vida' },
-  resistencia: { label: 'Resistência', description: 'Reduz dano' },
-  caos: { label: 'Caos', description: 'Efeito aleatório' },
+  ataque: { label: { pt: 'Ataque', en: 'Attack' }, description: { pt: 'Dano alto', en: 'High damage' } },
+  velocidade: { label: { pt: 'Velocidade', en: 'Speed' }, description: { pt: 'Golpes rápidos e esquiva', en: 'Fast hits and dodging' } },
+  laser: { label: { pt: 'Laser', en: 'Laser' }, description: { pt: 'Longo alcance', en: 'Long range' } },
+  magia: { label: { pt: 'Magia', en: 'Magic' }, description: { pt: 'Dano em área', en: 'Area damage' } },
+  maldicao: { label: { pt: 'Maldição', en: 'Curse' }, description: { pt: 'Dano contínuo', en: 'Damage over time' } },
+  cura: { label: { pt: 'Cura', en: 'Healing' }, description: { pt: 'Recupera vida', en: 'Recovers health' } },
+  resistencia: { label: { pt: 'Resistência', en: 'Toughness' }, description: { pt: 'Reduz dano', en: 'Reduces damage' } },
+  caos: { label: { pt: 'Caos', en: 'Chaos' }, description: { pt: 'Efeito aleatório', en: 'Random effect' } },
 }
 
 /** Classe de quem ainda não foi classificado na tabela abaixo. */

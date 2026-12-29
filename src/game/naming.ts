@@ -1,4 +1,5 @@
 import { FUSION_PARTS } from '@/data/moves'
+import type { GameText } from '@/data/text'
 import type { Crew } from './robot'
 
 /** Consoantes + vogais, com "n" ou "r" final quando não puxa a próxima vogal. */
@@ -25,7 +26,8 @@ export function autoName(crew: Crew): string {
 }
 
 /** Nome do Golpe Fusão: a arma dá o substantivo, e a cabeça dá o adjetivo. */
-export function fusionName(crew: Crew): string {
+export function fusionName(crew: Crew): GameText {
   const { noun } = FUSION_PARTS[crew.bracoDireito.classId]
-  return `${noun} ${FUSION_PARTS[crew.cabeca.classId].adjective}`
+  const { adjective } = FUSION_PARTS[crew.cabeca.classId]
+  return { pt: `${noun.pt} ${adjective.pt}`, en: `${adjective.en} ${noun.en}` }
 }

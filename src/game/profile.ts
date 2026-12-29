@@ -2,6 +2,7 @@ import { HEAD, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
 import type { ClassId } from '@/data/classes'
 import { LEFT_ARM, RIGHT_ARM, SPECIAL, type AttackMove, type LeftArm, type SpecialMove } from '@/data/moves'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { GameText } from '@/data/text'
 import { fusionName } from './naming'
 import type { Crew } from './robot'
 import { activeRivalries, animeSync, hasTotalChaos, type ActiveRivalry } from './synergy'
@@ -28,7 +29,7 @@ export interface CombatProfile {
   readonly special: SpecialMove
   readonly specialRecharge: number
   readonly fusionClasses: readonly ClassId[]
-  readonly fusionName: string
+  readonly fusionName: GameText
   readonly rivalries: readonly ActiveRivalry[]
 }
 

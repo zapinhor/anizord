@@ -1,6 +1,7 @@
 import { SYNC } from '@/data/balance'
 import { RIVALRIES } from '@/data/rivals'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
+import type { GameText } from '@/data/text'
 import type { Crew } from './robot'
 
 export interface AnimeSync {
@@ -33,7 +34,7 @@ export function hasTotalChaos(crew: Crew): boolean {
 
 export interface ActiveRivalry {
   readonly slots: readonly [SlotId, SlotId]
-  readonly lines: readonly string[]
+  readonly lines: readonly GameText[]
 }
 
 export function activeRivalries(crew: Crew): ActiveRivalry[] {

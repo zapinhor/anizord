@@ -8,6 +8,7 @@ import {
   type SpecialMove,
 } from '@/data/moves'
 import type { SlotId } from '@/data/slots'
+import type { GameText } from '@/data/text'
 import { addCurse, applyTimed, heal, strike, stun } from './effects'
 import type { EvadeReason } from './events'
 import {
@@ -31,7 +32,7 @@ const BASIC_SPECIALS = Object.values(SPECIAL).filter(
   (special): special is Exclude<SpecialMove, { kind: 'caos' }> => special.kind !== 'caos',
 )
 
-function begin(battle: Battle, fighter: Fighter, source: SlotId | 'fusao', label: string, action: PendingAction): void {
+function begin(battle: Battle, fighter: Fighter, source: SlotId | 'fusao', label: GameText, action: PendingAction): void {
   fighter.action = action
   battle.events.push({
     tick: battle.tick,
@@ -53,7 +54,10 @@ function beginSpecial(battle: Battle, fighter: Fighter): void {
   fighter.cooldown.cabeca = specialRecharge
   const chosen = special.kind === 'caos' ? battle.rng.pick(BASIC_SPECIALS) : special
   const name = chosen.kind === 'ataque' ? chosen.move.label : chosen.label
-  const label = special.kind === 'caos' ? `${special.label}: ${name}` : name
+  const label =
+    special.kind === 'caos'
+      ? { pt: `${special.label.pt}: ${name.pt}`, en: `${special.label.en}: ${name.en}` }
+      : name
   if (chosen.kind === 'ataque') {
     beginAttack(battle, fighter, 'cabeca', chosen.move, label)
   } else {
