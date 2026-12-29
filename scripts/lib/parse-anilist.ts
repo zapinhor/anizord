@@ -40,10 +40,9 @@ function parseAnimeName(media: JsonObject, where: string): string {
   throw new Error(`Resposta incompleta: ${where} sem título`)
 }
 
-function parsePilot(edge: unknown, animeId: number, animeName: string): PilotRecord {
+function parsePilot(node: unknown, animeId: number, animeName: string): PilotRecord {
   const where = `personagem de ${animeName}`
-  if (!isObject(edge)) throw new Error(`Resposta incompleta: ${where} inválido`)
-  const node = objectAt(edge, 'node', where)
+  if (!isObject(node)) throw new Error(`Resposta incompleta: ${where} inválido`)
   const { id, favourites, siteUrl } = node
   const name = objectAt(node, 'name', where).full
 
@@ -72,8 +71,10 @@ export function parseAniListResponse(
     throw new Error(`O AniList devolveu erro: ${describeErrors(body.errors)}`)
   }
 
-  const page = objectAt(objectAt(body, 'data', 'resposta'), 'Page', 'data')
+  const data = objectAt(body, 'data', 'resposta')
+  const page = objectAt(data, 'Page', 'data')
   const mediaList = arrayAt(page, 'media', 'Page').filter(isObject)
+  const chosen = arrayAt(objectAt(data, 'chosen', 'data'), 'characters', 'chosen').filter(isObject)
   const pilots = new Map<number, PilotRecord>()
 
   for (const anime of animes) {
@@ -81,12 +82,14 @@ export function parseAniListResponse(
     if (!media) throw new Error(`Resposta incompleta: faltou o anime ${anime.label} (${anime.id})`)
 
     const animeName = parseAnimeName(media, anime.label)
-    const edges = arrayAt(objectAt(media, 'characters', anime.label), 'edges', anime.label)
-    if (edges.length < perAnime) {
-      throw new Error(`Resposta incompleta: ${anime.label} veio com ${edges.length} de ${perAnime} personagens`)
+    const nodes = anime.characters
+      ? chosen.filter(({ id }) => anime.characters?.includes(id as number))
+      : arrayAt(objectAt(media, 'characters', anime.label), 'edges', anime.label).map((edge) => (isObject(edge) ? edge.node : undefined))
+    if (nodes.length < perAnime) {
+      throw new Error(`Resposta incompleta: ${anime.label} veio com ${nodes.length} de ${perAnime} personagens`)
     }
-    for (const edge of edges.slice(0, perAnime)) {
-      const pilot = parsePilot(edge, anime.id, animeName)
+    for (const node of nodes.slice(0, perAnime)) {
+      const pilot = parsePilot(node, anime.id, animeName)
       // Personagem repetido fica só no primeiro anime da lista.
       if (!pilots.has(pilot.id)) pilots.set(pilot.id, pilot)
     }

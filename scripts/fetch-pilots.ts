@@ -1,7 +1,8 @@
 import { existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { CLASSES, DEFAULT_CLASS, classOf, hasClass } from '../src/data/classes'
-import { RARITIES, rarityForRank } from '../src/data/rarities'
+import { CLASSES, DEFAULT_CLASS, hasClass } from '../src/data/classes'
+import { buildPilots } from '../src/data/pilots'
+import { RARITIES } from '../src/data/rarities'
 import { requestAniList } from './lib/request-anilist'
 import { updatePilotsFile } from './lib/update-pilots'
 
@@ -11,16 +12,16 @@ async function main(): Promise<void> {
   const pilots = await updatePilotsFile(PILOTS_FILE, () => requestAniList())
 
   console.table(
-    pilots.map((pilot, index) => {
-      const rarity = RARITIES[rarityForRank(index + 1)]
+    buildPilots(pilots).map((pilot) => {
+      const rarity = RARITIES[pilot.rarity]
       return {
-        posição: index + 1,
+        posição: pilot.rank,
         nome: pilot.name,
         anime: pilot.animeName,
         favoritos: pilot.favourites,
-        raridade: rarity.label,
+        raridade: rarity.label.pt,
         custo: rarity.cost,
-        classe: CLASSES[classOf(pilot.id)].label,
+        classe: CLASSES[pilot.classId].label.pt,
       }
     }),
   )
@@ -28,7 +29,7 @@ async function main(): Promise<void> {
 
   for (const pilot of pilots.filter(({ id }) => !hasClass(id))) {
     console.warn(
-      `AVISO: ${pilot.name} (${pilot.id}) não tem classe e ficou como ${CLASSES[DEFAULT_CLASS].label}. ` +
+      `AVISO: ${pilot.name} (${pilot.id}) não tem classe e ficou como ${CLASSES[DEFAULT_CLASS].label.pt}. ` +
         'Classifique em src/data/classes.ts.',
     )
   }

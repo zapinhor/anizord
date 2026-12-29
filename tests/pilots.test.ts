@@ -6,10 +6,7 @@ import { RARITY_IDS, rarityForRank } from '@/data/rarities'
 
 describe('raridade', () => {
   it.each([
-    [1, 'lendario'], [4, 'lendario'],
-    [5, 'epico'], [11, 'epico'],
-    [12, 'raro'], [20, 'raro'],
-    [21, 'comum'], [30, 'comum'],
+    [1, 'lendario'], [2, 'epico'], [3, 'raro'], [4, 'comum'], [5, 'comum'], [30, 'comum'],
   ] as const)('posição %i é %s', (rank, rarity) => {
     expect(rarityForRank(rank)).toBe(rarity)
   })
@@ -18,9 +15,11 @@ describe('raridade', () => {
     expect(() => rarityForRank(rank)).toThrow(RangeError)
   })
 
-  it('distribui 4, 7, 9 e 10 pilotos, com os custos combinados', () => {
-    const count = RARITY_IDS.map((id) => PILOTS.filter((pilot) => pilot.rarity === id).length)
-    expect(count).toEqual([4, 7, 9, 10])
+  it('dá a cada universo 1 lendário, 1 épico, 1 raro e 2 comuns, com os custos combinados', () => {
+    for (const anime of ANIMES) {
+      const count = RARITY_IDS.map((id) => PILOTS.filter((pilot) => pilot.animeId === anime.id && pilot.rarity === id).length)
+      expect(count).toEqual([1, 1, 1, 2])
+    }
     const costs = RARITY_IDS.map((id) => new Set(PILOTS.filter((p) => p.rarity === id).map((p) => p.cost)))
     expect(costs).toEqual([new Set([6]), new Set([4]), new Set([3]), new Set([2])])
   })
@@ -33,8 +32,8 @@ describe('raridade', () => {
 })
 
 describe('pilots.json', () => {
-  it('tem 30 pilotos únicos, 5 por anime', () => {
-    expect(new Set(PILOTS.map((pilot) => pilot.id)).size).toBe(30)
+  it('tem 70 pilotos únicos, 5 por anime', () => {
+    expect(new Set(PILOTS.map((pilot) => pilot.id)).size).toBe(70)
     for (const anime of ANIMES) {
       expect(PILOTS.filter((pilot) => pilot.animeId === anime.id)).toHaveLength(5)
     }

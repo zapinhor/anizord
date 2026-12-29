@@ -10,9 +10,9 @@ import fixture from './fixtures/anilist-response.json'
 const copy = () => structuredClone(fixture)
 
 describe('leitura da resposta do AniList', () => {
-  it('lê os 30 pilotos, do mais para o menos favoritado', () => {
+  it('lê os 70 pilotos, do mais para o menos favoritado', () => {
     const pilots = parseAniListResponse(fixture)
-    expect(pilots).toHaveLength(30)
+    expect(pilots).toHaveLength(70)
     const favourites = pilots.map((pilot) => pilot.favourites)
     expect(favourites).toEqual([...favourites].sort((a, b) => b - a))
   })
@@ -30,7 +30,7 @@ describe('leitura da resposta do AniList', () => {
     const [first, second] = body.data.Page.media
     second!.characters.edges[0] = structuredClone(first!.characters.edges[0]!)
     const pilots = parseAniListResponse(body)
-    expect(pilots).toHaveLength(29)
+    expect(pilots).toHaveLength(69)
     const repeated = pilots.filter((pilot) => pilot.id === first!.characters.edges[0]!.node.id)
     expect(repeated.map((pilot) => pilot.animeId)).toEqual([first!.id])
   })
@@ -49,6 +49,7 @@ describe('leitura da resposta do AniList', () => {
   it.each([
     ['anime ausente', (b: typeof fixture) => b.data.Page.media.pop()],
     ['personagens a menos', (b: typeof fixture) => b.data.Page.media[0]!.characters.edges.pop()],
+    ['personagem escolhido ausente', (b: typeof fixture) => b.data.chosen.characters.pop()],
     ['nome vazio', (b: typeof fixture) => (b.data.Page.media[0]!.characters.edges[0]!.node.name.full = '')],
     ['link de outro site', (b: typeof fixture) => (b.data.Page.media[0]!.characters.edges[0]!.node.siteUrl = 'javascript:alert(1)')],
   ])('recusa resposta com %s', (_label, damage) => {
@@ -109,7 +110,7 @@ describe('gravação do pilots.json', () => {
 
   it('grava a lista nova', async () => {
     await updatePilotsFile(file, async () => fixture)
-    expect(JSON.parse(await readFile(file, 'utf8'))).toHaveLength(30)
+    expect(JSON.parse(await readFile(file, 'utf8'))).toHaveLength(70)
     expect(await readdir(folder)).toEqual(['pilots.json'])
   })
 

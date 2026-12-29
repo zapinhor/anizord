@@ -56,6 +56,7 @@ export function catalogSql(): string {
         RARITY_WEIGHT[pilot.rarity],
       ]),
     ),
+    `update game.pilot set active = id in (${PILOTS.map(({ id }) => id).join(', ')});`,
     upsert('game.part', ['ref', 'set_id', 'slot'], ['ref'], parts),
     upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
     upsert('game.universe_count', ['count', 'percent'], ['count'], UNIVERSE_COUNT.map(({ count, percent }) => [count, percent])),

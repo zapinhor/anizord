@@ -8,20 +8,12 @@
     "animeName": "JUJUTSU KAISEN"
   },
   {
-    "id": 45627,
-    "name": "Levi",
-    "favourites": 35831,
-    "siteUrl": "https://anilist.co/character/45627",
-    "animeId": 16498,
-    "animeName": "Attack on Titan"
-  },
-  {
-    "id": 40882,
-    "name": "Eren Yeager",
-    "favourites": 29556,
-    "siteUrl": "https://anilist.co/character/40882",
-    "animeId": 16498,
-    "animeName": "Attack on Titan"
+    "id": 27,
+    "name": "Killua Zoldyck",
+    "favourites": 31852,
+    "siteUrl": "https://anilist.co/character/27",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)"
   },
   {
     "id": 40,
@@ -30,14 +22,6 @@
     "siteUrl": "https://anilist.co/character/40",
     "animeId": 21,
     "animeName": "ONE PIECE"
-  },
-  {
-    "id": 40881,
-    "name": "Mikasa Ackerman",
-    "favourites": 24120,
-    "siteUrl": "https://anilist.co/character/40881",
-    "animeId": 16498,
-    "animeName": "Attack on Titan"
   },
   {
     "id": 62,
@@ -64,6 +48,14 @@
     "animeName": "Naruto"
   },
   {
+    "id": 28,
+    "name": "Kurapika",
+    "favourites": 19401,
+    "siteUrl": "https://anilist.co/character/28",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)"
+  },
+  {
     "id": 85,
     "name": "Kakashi Hatake",
     "favourites": 18827,
@@ -88,12 +80,52 @@
     "animeName": "Naruto"
   },
   {
+    "id": 89220,
+    "name": "Shouto Todoroki",
+    "favourites": 16179,
+    "siteUrl": "https://anilist.co/character/89220",
+    "animeId": 21459,
+    "animeName": "My Hero Academia"
+  },
+  {
     "id": 126635,
     "name": "Megumi Fushiguro",
     "favourites": 16169,
     "siteUrl": "https://anilist.co/character/126635",
     "animeId": 113415,
     "animeName": "JUJUTSU KAISEN"
+  },
+  {
+    "id": 6356,
+    "name": "Joseph Joestar",
+    "favourites": 15918,
+    "siteUrl": "https://anilist.co/character/6356",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)"
+  },
+  {
+    "id": 88892,
+    "name": "Katsuki Bakugou",
+    "favourites": 15795,
+    "siteUrl": "https://anilist.co/character/88892",
+    "animeId": 21459,
+    "animeName": "My Hero Academia"
+  },
+  {
+    "id": 30,
+    "name": "Gon Freecss",
+    "favourites": 13950,
+    "siteUrl": "https://anilist.co/character/30",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)"
+  },
+  {
+    "id": 73935,
+    "name": "Saitama",
+    "favourites": 13622,
+    "siteUrl": "https://anilist.co/character/73935",
+    "animeId": 21087,
+    "animeName": "One-Punch Man"
   },
   {
     "id": 127518,
@@ -104,6 +136,22 @@
     "animeName": "Demon Slayer: Kimetsu no Yaiba"
   },
   {
+    "id": 5,
+    "name": "Ichigo Kurosaki",
+    "favourites": 13561,
+    "siteUrl": "https://anilist.co/character/5",
+    "animeId": 269,
+    "animeName": "Bleach"
+  },
+  {
+    "id": 89028,
+    "name": "Izuku Midoriya",
+    "favourites": 13434,
+    "siteUrl": "https://anilist.co/character/89028",
+    "animeId": 21459,
+    "animeName": "My Hero Academia"
+  },
+  {
     "id": 129130,
     "name": "Inosuke Hashibira",
     "favourites": 13433,
@@ -112,20 +160,12 @@
     "animeName": "Demon Slayer: Kimetsu no Yaiba"
   },
   {
-    "id": 46494,
-    "name": "Armin Arlert",
-    "favourites": 13335,
-    "siteUrl": "https://anilist.co/character/46494",
-    "animeId": 16498,
-    "animeName": "Attack on Titan"
-  },
-  {
-    "id": 71121,
-    "name": "Hange Zoe",
-    "favourites": 13215,
-    "siteUrl": "https://anilist.co/character/71121",
-    "animeId": 16498,
-    "animeName": "Attack on Titan"
+    "id": 4003,
+    "name": "Joutarou Kuujou",
+    "favourites": 12979,
+    "siteUrl": "https://anilist.co/character/4003",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)"
   },
   {
     "id": 133704,
@@ -134,6 +174,14 @@
     "siteUrl": "https://anilist.co/character/133704",
     "animeId": 113415,
     "animeName": "JUJUTSU KAISEN"
+  },
+  {
+    "id": 31,
+    "name": "Hisoka Morow",
+    "favourites": 12753,
+    "siteUrl": "https://anilist.co/character/31",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)"
   },
   {
     "id": 129131,
@@ -192,12 +240,52 @@
     "animeName": "Dragon Ball Z"
   },
   {
+    "id": 58,
+    "name": "Chrollo Lucilfer",
+    "favourites": 8755,
+    "siteUrl": "https://anilist.co/character/58",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)"
+  },
+  {
+    "id": 4004,
+    "name": "Dio Brando",
+    "favourites": 8693,
+    "siteUrl": "https://anilist.co/character/4004",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)"
+  },
+  {
     "id": 13767,
     "name": "Law Trafalgar",
     "favourites": 8625,
     "siteUrl": "https://anilist.co/character/13767",
     "animeId": 21,
     "animeName": "ONE PIECE"
+  },
+  {
+    "id": 81929,
+    "name": "Tatsumaki",
+    "favourites": 8426,
+    "siteUrl": "https://anilist.co/character/81929",
+    "animeId": 21087,
+    "animeName": "One-Punch Man"
+  },
+  {
+    "id": 89225,
+    "name": "Shouta Aizawa",
+    "favourites": 8347,
+    "siteUrl": "https://anilist.co/character/89225",
+    "animeId": 21459,
+    "animeName": "My Hero Academia"
+  },
+  {
+    "id": 13085,
+    "name": "Jousuke Higashikata",
+    "favourites": 8108,
+    "siteUrl": "https://anilist.co/character/13085",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)"
   },
   {
     "id": 2007,
@@ -208,12 +296,84 @@
     "animeName": "Naruto"
   },
   {
+    "id": 210,
+    "name": "Kisuke Urahara",
+    "favourites": 7679,
+    "siteUrl": "https://anilist.co/character/210",
+    "animeId": 269,
+    "animeName": "Bleach"
+  },
+  {
+    "id": 6,
+    "name": "Rukia Kuchiki",
+    "favourites": 7142,
+    "siteUrl": "https://anilist.co/character/6",
+    "animeId": 269,
+    "animeName": "Bleach"
+  },
+  {
     "id": 913,
     "name": "Vegeta",
     "favourites": 6768,
     "siteUrl": "https://anilist.co/character/913",
     "animeId": 813,
     "animeName": "Dragon Ball Z"
+  },
+  {
+    "id": 1086,
+    "name": "Sousuke Aizen",
+    "favourites": 6696,
+    "siteUrl": "https://anilist.co/character/1086",
+    "animeId": 269,
+    "animeName": "Bleach"
+  },
+  {
+    "id": 908,
+    "name": "Yoruichi Shihouin",
+    "favourites": 6643,
+    "siteUrl": "https://anilist.co/character/908",
+    "animeId": 269,
+    "animeName": "Bleach"
+  },
+  {
+    "id": 89224,
+    "name": "Toshinori Yagi",
+    "favourites": 6591,
+    "siteUrl": "https://anilist.co/character/89224",
+    "animeId": 21459,
+    "animeName": "My Hero Academia"
+  },
+  {
+    "id": 10529,
+    "name": "Giorno Giovanna",
+    "favourites": 6282,
+    "siteUrl": "https://anilist.co/character/10529",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)"
+  },
+  {
+    "id": 89277,
+    "name": "Garou",
+    "favourites": 5848,
+    "siteUrl": "https://anilist.co/character/89277",
+    "animeId": 21087,
+    "animeName": "One-Punch Man"
+  },
+  {
+    "id": 73979,
+    "name": "Genos",
+    "favourites": 5829,
+    "siteUrl": "https://anilist.co/character/73979",
+    "animeId": 21087,
+    "animeName": "One-Punch Man"
+  },
+  {
+    "id": 81931,
+    "name": "Fubuki",
+    "favourites": 4114,
+    "siteUrl": "https://anilist.co/character/81931",
+    "animeId": 21087,
+    "animeName": "One-Punch Man"
   },
   {
     "id": 2707,
@@ -238,5 +398,165 @@
     "siteUrl": "https://anilist.co/character/914",
     "animeId": 813,
     "animeName": "Dragon Ball Z"
+  },
+  {
+    "id": 2030,
+    "name": "Usagi Tsukino",
+    "favourites": 2627,
+    "siteUrl": "https://anilist.co/character/2030",
+    "animeId": 530,
+    "animeName": "Sailor Moon"
+  },
+  {
+    "id": 2367,
+    "name": "Rei Hino",
+    "favourites": 1630,
+    "siteUrl": "https://anilist.co/character/2367",
+    "animeId": 530,
+    "animeName": "Sailor Moon"
+  },
+  {
+    "id": 2880,
+    "name": "Dante",
+    "favourites": 1296,
+    "siteUrl": "https://anilist.co/character/2880",
+    "animeId": 1726,
+    "animeName": "Devil May Cry"
+  },
+  {
+    "id": 2825,
+    "name": "Makoto Kino",
+    "favourites": 1152,
+    "siteUrl": "https://anilist.co/character/2825",
+    "animeId": 530,
+    "animeName": "Sailor Moon"
+  },
+  {
+    "id": 2826,
+    "name": "Minako Aino",
+    "favourites": 1106,
+    "siteUrl": "https://anilist.co/character/2826",
+    "animeId": 530,
+    "animeName": "Sailor Moon"
+  },
+  {
+    "id": 2882,
+    "name": "Sonic the Hedgehog",
+    "favourites": 1006,
+    "siteUrl": "https://anilist.co/character/2882",
+    "animeId": 1816,
+    "animeName": "Sonic X"
+  },
+  {
+    "id": 2366,
+    "name": "Ami Mizuno",
+    "favourites": 994,
+    "siteUrl": "https://anilist.co/character/2366",
+    "animeId": 530,
+    "animeName": "Sailor Moon"
+  },
+  {
+    "id": 6379,
+    "name": "Shadow the Hedgehog",
+    "favourites": 868,
+    "siteUrl": "https://anilist.co/character/6379",
+    "animeId": 1816,
+    "animeName": "Sonic X"
+  },
+  {
+    "id": 12359,
+    "name": "Vergil",
+    "favourites": 449,
+    "siteUrl": "https://anilist.co/character/12359",
+    "animeId": 1726,
+    "animeName": "Devil May Cry"
+  },
+  {
+    "id": 6377,
+    "name": "Miles Prower",
+    "favourites": 296,
+    "siteUrl": "https://anilist.co/character/6377",
+    "animeId": 1816,
+    "animeName": "Sonic X"
+  },
+  {
+    "id": 6378,
+    "name": "Knuckles the Echidna",
+    "favourites": 256,
+    "siteUrl": "https://anilist.co/character/6378",
+    "animeId": 1816,
+    "animeName": "Sonic X"
+  },
+  {
+    "id": 5507,
+    "name": "Amy Rose",
+    "favourites": 221,
+    "siteUrl": "https://anilist.co/character/5507",
+    "animeId": 1816,
+    "animeName": "Sonic X"
+  },
+  {
+    "id": 3521,
+    "name": "Lady",
+    "favourites": 187,
+    "siteUrl": "https://anilist.co/character/3521",
+    "animeId": 1726,
+    "animeName": "Devil May Cry"
+  },
+  {
+    "id": 218641,
+    "name": "Shoutarou Hidari",
+    "favourites": 179,
+    "siteUrl": "https://anilist.co/character/218641",
+    "animeId": 34751,
+    "animeName": "Kamen Rider"
+  },
+  {
+    "id": 143335,
+    "name": "Nero",
+    "favourites": 178,
+    "siteUrl": "https://anilist.co/character/143335",
+    "animeId": 1726,
+    "animeName": "Devil May Cry"
+  },
+  {
+    "id": 218642,
+    "name": "Phillip",
+    "favourites": 152,
+    "siteUrl": "https://anilist.co/character/218642",
+    "animeId": 34751,
+    "animeName": "Kamen Rider"
+  },
+  {
+    "id": 2883,
+    "name": "Trish",
+    "favourites": 80,
+    "siteUrl": "https://anilist.co/character/2883",
+    "animeId": 1726,
+    "animeName": "Devil May Cry"
+  },
+  {
+    "id": 12291,
+    "name": "Takeshi Hongo",
+    "favourites": 80,
+    "siteUrl": "https://anilist.co/character/12291",
+    "animeId": 34751,
+    "animeName": "Kamen Rider"
+  },
+  {
+    "id": 18032,
+    "name": "Hayato Ichimonji",
+    "favourites": 39,
+    "siteUrl": "https://anilist.co/character/18032",
+    "animeId": 34751,
+    "animeName": "Kamen Rider"
+  },
+  {
+    "id": 7805,
+    "name": "Minami Kotarou",
+    "favourites": 28,
+    "siteUrl": "https://anilist.co/character/7805",
+    "animeId": 34751,
+    "animeName": "Kamen Rider"
   }
 ]

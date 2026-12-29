@@ -8,7 +8,7 @@ import { randomBuild } from '@/game/random-build'
 import { createRng } from '@/game/rng'
 import { build } from './helpers/builds'
 
-const A = build('armin', 'nanami', 'sasuke', 'law', 'levi')
+const A = build('rukia', 'nanami', 'sasuke', 'law', 'midoriya')
 const B = build('luffy', 'gohan', 'shikamaru', 'piccolo', 'sanji')
 
 const rng = createRng(2026)
@@ -125,7 +125,7 @@ describe('lista de eventos', () => {
 
 describe('sistemas da luta', () => {
   it('robô acima do limite de energia não luta', () => {
-    const heavy = build('gojou', 'gohan', 'luffy', 'levi', 'eren')
+    const heavy = build('gojou', 'gohan', 'luffy', 'midoriya', 'joutarou')
     expect(() => simulateBattle(heavy, B, 1)).toThrow('energia-excedida')
     expect(() => simulateBattle(A, heavy, 1)).toThrow('energia-excedida')
   })
@@ -159,7 +159,7 @@ describe('sistemas da luta', () => {
   })
 
   it('peça travada não ataca', () => {
-    const rivals = build('goku', 'nanami', 'vegeta', 'law', 'levi')
+    const rivals = build('goku', 'nanami', 'vegeta', 'law', 'midoriya')
     for (let seed = 0; seed < 40; seed++) {
       const events = simulateBattle(rivals, B, seed)
       for (const glitch of eventsOf(events, 'glitch').filter((event) => event.slot === 'bracoDireito')) {
@@ -173,7 +173,7 @@ describe('sistemas da luta', () => {
 
   it('cada classe de braço direito aplica o seu efeito', () => {
     const withArm = (arm: Parameters<typeof build>[2]) =>
-      manyEvents(build('armin', 'nanami', arm, 'mikasa', 'sanji'), B)
+      manyEvents(build('rukia', 'nanami', arm, 'gon', 'sanji'), B)
     const fromArm = (events: BattleEvent[]) =>
       events.filter((event) => 'source' in event && event.source === 'bracoDireito')
 
@@ -185,8 +185,8 @@ describe('sistemas da luta', () => {
   })
 
   it('escudo bloqueia, e quem usa arma no braço esquerdo nunca bloqueia', () => {
-    const shield = build('armin', 'goku', 'sasuke', 'giyuu', 'sanji')
-    const weapon = build('armin', 'goku', 'sasuke', 'trunks', 'sanji')
+    const shield = build('rukia', 'goku', 'sasuke', 'giyuu', 'sanji')
+    const weapon = build('rukia', 'goku', 'sasuke', 'trunks', 'sanji')
     const blockedOnA = (events: BattleEvent[]) => eventsOf(events, 'hit').filter((e) => e.side === 'b' && e.blocked)
     expect(blockedOnA(manyEvents(shield, B)).length).toBeGreaterThan(50)
     expect(blockedOnA(manyEvents(weapon, B))).toEqual([])
@@ -202,8 +202,8 @@ describe('sistemas da luta', () => {
   })
 
   it('robô bem mais forte quase sempre ganha', () => {
-    const strong = build('levi', 'eren', 'mikasa', 'armin', 'shikamaru')
-    const weak = build('goku', 'giyuu', 'sasuke', 'law', 'megumi')
+    const strong = build('gojou', 'usagi', 'zoro', 'luffy', 'sanji')
+    const weak = build('zenitsu', 'sasuke', 'law', 'giyuu', 'shikamaru')
     const wins = Array.from({ length: 200 }, (_, seed) => summarizeBattle(simulateBattle(strong, weak, seed)))
     expect(wins.filter((summary) => summary.winner === 'a').length).toBeGreaterThan(140)
   })

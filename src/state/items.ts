@@ -1,5 +1,5 @@
 import { pilotIncome, partIncome } from '@/data/economy'
-import { PILOT_BY_ID, type Pilot } from '@/data/pilots'
+import { PILOT_BY_ID, PILOTS, type Pilot } from '@/data/pilots'
 import { parsePartRef, SET_IDS, SETS, type SetId } from '@/data/sets'
 import { SLOT_IDS, SLOT_LABELS, type SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
@@ -40,11 +40,11 @@ export interface Stack {
   readonly top: Item
 }
 
-/** Peças na ordem dos sets e das partes; pilotos na ordem do ranking. */
+/** Peças na ordem dos sets e das partes; pilotos por raridade e, dentro dela, por popularidade. */
 function orderOf(item: Item): number {
   const known = knownOf(item)
   if (!known) return Number.MAX_SAFE_INTEGER
-  if (known.kind === 'piloto') return known.pilot.rank
+  if (known.kind === 'piloto') return known.pilot.rank * PILOTS.length + PILOTS.indexOf(known.pilot)
   return SET_IDS.indexOf(known.set) * SLOT_IDS.length + SLOT_IDS.indexOf(known.slot)
 }
 

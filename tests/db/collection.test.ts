@@ -161,7 +161,7 @@ describe('montagem do robô', () => {
     const sameAsArm = before.items.find((item) => item.id === slots.bracoDireito.pilot)?.ref ?? ''
     await expect(save(lia, await change('cabeca', { pilot: await lia.give('piloto', sameAsArm) }))).rejects.toThrow('piloto-repetido')
     const legends = { ...slots }
-    for (const [slot, ref] of [['cabeca', '127691'], ['bracoDireito', '40'], ['pernas', '45627']] as const) {
+    for (const [slot, ref] of [['cabeca', '127691'], ['bracoDireito', '40'], ['pernas', '27']] as const) {
       legends[slot] = { ...slots[slot], pilot: await lia.give('piloto', ref) }
     }
     await expect(save(lia, legends)).rejects.toThrow('energia-excedida')

@@ -5,6 +5,7 @@ import rawPilots from './pilots.json'
 import { RARITIES, rarityForRank, type RarityId } from './rarities'
 
 export interface Pilot extends PilotRecord {
+  /** Posição entre os favoritos do próprio universo. */
   readonly rank: number
   readonly rarity: RarityId
   readonly cost: number
@@ -15,8 +16,10 @@ export interface Pilot extends PilotRecord {
 
 /** Completa os registros com ranking, raridade, custo e classe. */
 export function buildPilots(records: readonly PilotRecord[]): Pilot[] {
-  return [...records].sort(comparePilots).map((record, index) => {
-    const rank = index + 1
+  const placed = new Map<number, number>()
+  return [...records].sort(comparePilots).map((record) => {
+    const rank = (placed.get(record.animeId) ?? 0) + 1
+    placed.set(record.animeId, rank)
     const rarity = rarityForRank(rank)
     return {
       ...record,

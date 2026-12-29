@@ -34,7 +34,7 @@ class Tally {
   }
 }
 
-const fights = Number(process.argv[2] ?? 2000)
+const fights = Number(process.argv[2] ?? 12_000)
 const level = Number(process.argv[3] ?? 1)
 if (!Number.isInteger(fights) || fights < 1) throw new Error('Uso: npm run balance -- <lutas> <nível>')
 

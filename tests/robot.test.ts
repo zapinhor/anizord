@@ -27,15 +27,15 @@ describe('gerador com seed', () => {
 
 describe('limite de energia', () => {
   it('não cobra o tronco e soma o bônus dele ao limite', () => {
-    // Tronco Raro (+3); cabeça 3, braços 2 e 2, pernas 6.
-    expect(energyUse(crew('armin', 'nanami', 'sasuke', 'law', 'levi'))).toEqual({ cost: 13, limit: 17, fits: true })
+    // Tronco Comum (+2); cabeça 3, braços 2 e 2, pernas 3.
+    expect(energyUse(crew('rukia', 'nanami', 'sasuke', 'law', 'midoriya'))).toEqual({ cost: 10, limit: 16, fits: true })
   })
 
   it.each([
     ['comum', 'gohan', 16],
-    ['raro', 'nanami', 17],
-    ['épico', 'mikasa', 18],
-    ['lendário', 'eren', 19],
+    ['raro', 'trunks', 17],
+    ['épico', 'joutarou', 18],
+    ['lendário', 'usagi', 19],
   ] as const)('tronco %s dá o limite certo', (_rarity, torso, limit) => {
     expect(energyUse(crew('goku', torso, 'sasuke', 'law', 'sanji')).limit).toBe(limit)
   })
@@ -43,7 +43,7 @@ describe('limite de energia', () => {
   it('aceita o custo igual ao limite e bloqueia um ponto acima', () => {
     // Limite 16: 6 + 6 + 2 + 2 passa, 6 + 6 + 3 + 2 não.
     expect(checkBuild(build('gojou', 'gohan', 'luffy', 'law', 'sanji'))).toEqual([])
-    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'nezuko', 'sanji'))).toEqual([
+    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'gon', 'sanji'))).toEqual([
       { code: 'energia-excedida', cost: 17, limit: 16 },
     ])
   })
@@ -65,16 +65,16 @@ describe('limite de energia', () => {
 
 describe('sincronia', () => {
   it.each([
-    [2, 0.08, build('goku', 'gohan', 'sasuke', 'law', 'levi')],
-    [3, 0.15, build('goku', 'gohan', 'trunks', 'law', 'levi')],
-    [4, 0.15, build('goku', 'gohan', 'trunks', 'piccolo', 'levi')],
+    [2, 0.08, build('goku', 'gohan', 'sasuke', 'law', 'midoriya')],
+    [3, 0.15, build('goku', 'gohan', 'trunks', 'law', 'midoriya')],
+    [4, 0.15, build('goku', 'gohan', 'trunks', 'piccolo', 'midoriya')],
     [5, 0.3, build('goku', 'gohan', 'trunks', 'piccolo', 'vegeta')],
   ])('%i pilotos do mesmo anime dão +%d', (pilots, bonus, robot) => {
     expect(animeSync(requireCrew(robot))).toEqual({ animeId: 813, pilots, bonus })
   })
 
   it('não dá bônus com cinco animes diferentes', () => {
-    expect(animeSync(crew('goku', 'nanami', 'sasuke', 'law', 'levi'))).toBeNull()
+    expect(animeSync(crew('goku', 'nanami', 'sasuke', 'law', 'midoriya'))).toBeNull()
   })
 
   it('conta só o maior grupo', () => {
@@ -82,8 +82,8 @@ describe('sincronia', () => {
   })
 
   it('aumenta vida e dano', () => {
-    const pair = buildProfile(build('goku', 'gohan', 'sasuke', 'law', 'levi'))
-    const trio = buildProfile(build('goku', 'gohan', 'trunks', 'law', 'levi'))
+    const pair = buildProfile(build('goku', 'gohan', 'sasuke', 'law', 'midoriya'))
+    const trio = buildProfile(build('goku', 'gohan', 'trunks', 'law', 'midoriya'))
     const full = buildProfile(build('goku', 'gohan', 'trunks', 'piccolo', 'vegeta'))
     expect(full.maxHp / pair.maxHp).toBeCloseTo(1.3 / 1.08, 2)
     // A dupla e o trio têm cinco classes: Caos Total soma 10% de dano.
@@ -92,8 +92,8 @@ describe('sincronia', () => {
   })
 
   it('Caos Total exige cinco classes diferentes', () => {
-    expect(hasTotalChaos(crew('armin', 'nanami', 'sasuke', 'law', 'levi'))).toBe(true)
-    expect(hasTotalChaos(crew('armin', 'nanami', 'sasuke', 'law', 'gohan'))).toBe(false)
+    expect(hasTotalChaos(crew('rukia', 'nanami', 'sasuke', 'law', 'midoriya'))).toBe(true)
+    expect(hasTotalChaos(crew('rukia', 'nanami', 'sasuke', 'law', 'gohan'))).toBe(false)
   })
 
   it('encontra rivais em qualquer encaixe, inclusive duas brigas no mesmo robô', () => {
@@ -101,7 +101,7 @@ describe('sincronia', () => {
       ['cabeca', 'pernas'],
     ])
     expect(activeRivalries(crew('naruto', 'itachi', 'goku', 'law', 'sasuke'))).toHaveLength(2)
-    expect(activeRivalries(crew('naruto', 'gohan', 'goku', 'law', 'levi'))).toEqual([])
+    expect(activeRivalries(crew('naruto', 'gohan', 'goku', 'law', 'midoriya'))).toEqual([])
   })
 })
 
@@ -113,9 +113,9 @@ describe('nome automático', () => {
   })
 
   it('mistura cabeça, braço direito e pernas, sempre igual', () => {
-    const names = ['armin', 'nanami', 'sasuke', 'law', 'levi'] as const
-    expect(autoName(crew(...names))).toBe('Arsuvi')
-    expect(autoName(crew(...names))).toBe('Arsuvi')
+    const names = ['rukia', 'nanami', 'sasuke', 'law', 'midoriya'] as const
+    expect(autoName(crew(...names))).toBe('Rusuku')
+    expect(autoName(crew(...names))).toBe('Rusuku')
   })
 
   it('dá um nome legível para qualquer robô', () => {
@@ -126,7 +126,7 @@ describe('nome automático', () => {
   })
 
   it('o Golpe Fusão junta as classes do braço direito e da cabeça', () => {
-    expect(fusionName(crew('levi', 'nanami', 'sasuke', 'law', 'armin'))).toEqual({
+    expect(fusionName(crew('midoriya', 'nanami', 'sasuke', 'law', 'rukia'))).toEqual({
       pt: 'Marretada Turbinada',
       en: 'Turbo Hammer',
     })
