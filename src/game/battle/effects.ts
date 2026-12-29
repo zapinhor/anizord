@@ -1,5 +1,5 @@
 import type { SlotId } from '@/data/slots'
-import { BATTLE, FUSION, RIVALRY } from '@/data/balance'
+import { BATTLE, FUSION, HULL, RIVALRY } from '@/data/balance'
 import { worksToppled } from '@/data/weapons'
 import type { Source, Status } from './events'
 import { activeAmount, isGlitched, isStunned, isToppled, rivalOf, shownHp, ticks, type Battle, type Fighter, type TimedKind } from './state'
@@ -62,7 +62,7 @@ function incomingFactor(battle: Battle, target: Fighter): number {
 }
 
 function chargeFromDamage(battle: Battle, attacker: Fighter, target: Fighter, source: Source, damage: number, bonus = 1): void {
-  const share = damage / target.profile.maxHp
+  const share = (damage * HULL) / target.profile.maxHp
   if (source !== 'fusao') addCharge(battle, attacker, share * FUSION.chargeDealt * bonus)
   addCharge(battle, target, share * FUSION.chargeTaken)
 }

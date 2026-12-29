@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url'
 import { ANIMES } from '../src/data/animes'
 import { CANDIDATES } from '../src/data/candidates'
 import { COSMETICS } from '../src/data/cosmetics'
+import { CUP } from '../src/data/cup'
 import { POSTS } from '../src/data/posts'
 import { WHEEL } from '../src/data/wheel'
 import { STICKER_IDS } from '../src/data/stickers'
@@ -17,6 +18,7 @@ import { PILOTS } from '../src/data/pilots'
 import { RARITY_IDS } from '../src/data/rarities'
 import { PART_REFS, parsePartRef } from '../src/data/sets'
 import { LOAD, WEAPON_IDS, WEAPONS } from '../src/data/weapons'
+import { cupBuild } from '../src/game/cup-build'
 import { opponentBuild } from '../src/game/opponent-build'
 import { toSnapshot } from '../src/game/snapshot'
 
@@ -109,6 +111,8 @@ export function catalogSql(): string {
         JSON.stringify(toSnapshot(opponentBuild(opponent))),
       ]),
     ),
+    upsert('game.cup_league', ['league', 'rounds', 'coins', 'prize'], ['league'], CUP.map(({ rivals, coins, prize }, index) => [index + 1, rivals.length, coins, JSON.stringify(prize)])),
+    upsert('game.cup_robot', ['league', 'round', 'robot'], ['league', 'round'], CUP.flatMap(({ rivals }, index) => rivals.map((rival, round) => [index + 1, round + 1, JSON.stringify(toSnapshot(cupBuild(rival)))] as const))),
     'commit;',
     '',
   ].join('\n\n')

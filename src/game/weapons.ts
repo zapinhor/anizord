@@ -12,6 +12,8 @@ export interface RobotWeapon {
   readonly level: number
   /** Só muda a pintura. Quem define a força é o nível. */
   readonly edition?: EditionId | null
+  /** Afinação ganha nos palpites, em % a mais de força. */
+  readonly tune?: number
 }
 
 /** Encaixe sem arma fica de fora. */
@@ -60,7 +62,7 @@ export function armedWeapons(weapons: RobotWeapons, torso: SetId, operatorOf: (s
     const { classId, quality } = operatorOf(slot)
     const touch = TOUCH[classId]
     const match = weapon ? 1 + (info.power === classId ? WEAPON_MATCH : 0) + (info.paint === torso ? WEAPON_AFFINITY : 0) : 1
-    return [{ slot, id: weapon?.id ?? null, info, power: quality * match * levelFactor(WEAPON_LEVEL, weapon?.level ?? 1) * (touch.damage ?? 1), rate: touch.rate ?? 1, touch }]
+    return [{ slot, id: weapon?.id ?? null, info, power: quality * match * levelFactor(WEAPON_LEVEL, weapon?.level ?? 1) * (1 + (weapon?.tune ?? 0) / 100) * (touch.damage ?? 1), rate: touch.rate ?? 1, touch }]
   })
 }
 

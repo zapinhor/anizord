@@ -7,6 +7,7 @@ export interface ItemRow {
   kind: 'piloto' | 'peca' | 'arma' | 'coringa'
   ref: string
   level: number
+  tune: number
   bound: boolean
   locked: boolean
   special: boolean
@@ -18,7 +19,10 @@ export interface ItemRow {
 export interface State {
   nextCycleAt: number
   now: number
-  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number; pity: number }
+  player: { name: string; coins: number; pending: number; income: number; trophies: number; wins: number; losses: number; pilotWins: number; paidFightsLeft: number; boxes: number; pity: number; streak: number; bestStreak: number; crowns: number }
+  defense: { count: number; coins: number }
+  cupRunsLeft: number
+  guessesLeft: number
   items: ItemRow[]
   packs: { kind: 'piloto' | 'peca' | 'arma' | 'ciclo'; pack: string; count: number }[]
   robot: { name: string; slots: Record<SlotId, { pilot: string; part: string; weapon?: string }> }

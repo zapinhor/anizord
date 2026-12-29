@@ -1,3 +1,4 @@
+import type { CupPrize } from '@/data/cup'
 import type { EditionId } from '@/data/editions'
 import type { PackRef } from '@/data/packs'
 import type { CosmeticKind, Look } from '@/data/cosmetics'
@@ -15,6 +16,8 @@ export interface Item {
   readonly kind: ItemKind
   readonly ref: string
   readonly level: number
+  /** Afinação da arma: % a mais de força, ganha nos palpites. */
+  readonly tune?: number
   /** Carta brilhante: arte laminada e renda maior. Ausente no modo visitante, que não abre pacotes. */
   readonly special?: boolean
   /** Carta especial, feita com coringa: não mostra nível. `level` guarda a força dela na luta. */
@@ -29,7 +32,7 @@ export interface Item {
 }
 
 /** O que se mostra de uma carta que não é sua. */
-export type Card = Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition'>
+export type Card = Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition' | 'tune'>
 
 /** Carta sem dono definido: o que se deseja ou procura. */
 export interface CardRef {
@@ -65,6 +68,10 @@ export interface PlayerInfo {
   readonly boxes: number
   /** Pacotes seguidos sem coringa de especial. */
   readonly pity: number
+  /** Vitórias seguidas no ranking, o recorde e as coroas guardadas. */
+  readonly streak: number
+  readonly bestStreak: number
+  readonly crowns: number
 }
 
 export type SlotItems = Readonly<Record<SlotId, { readonly pilot: string; readonly part: string; readonly weapon?: string }>>
@@ -99,6 +106,10 @@ export interface GameState {
   readonly posts: readonly PostState[]
   /** Votações do comitê abertas em que o jogador ainda não votou. */
   readonly committee: number
+  /** O que o robô parado ganhou neste ciclo de quem lutou contra ele e perdeu. */
+  readonly defense: { readonly count: number; readonly coins: number }
+  readonly cupRunsLeft: number
+  readonly guessesLeft: number
 }
 
 export interface PostState {
@@ -187,12 +198,83 @@ export interface FightStart {
   readonly npc: number | null
   readonly opponent: string
   readonly opponentTrophies: number | null
+  /** Só nas lutas do campeonato. */
+  readonly cup?: CupRound
 }
 
 export interface FightReward {
   readonly coins: number
   readonly trophies: number
   readonly items: readonly Item[]
+  readonly streak?: number
+  /** Esta vitória completou uma série e deu uma coroa. */
+  readonly crown?: boolean
+  readonly cup?: CupResult
+}
+
+/** O próximo rival do ranking. */
+export interface Rival {
+  readonly name: string
+  readonly npc: number | null
+  readonly trophies: number
+  readonly robot: RobotSnapshot
+}
+
+export interface CupRound {
+  readonly league: number
+  readonly round: number
+  readonly rounds: number
+}
+
+export interface CupResult {
+  readonly league: number
+  /** Vitórias da sequência, já com esta. */
+  readonly run: number
+  readonly rounds: number
+  readonly over: boolean
+  readonly promoted: boolean
+  readonly prize: readonly CupPrize[]
+}
+
+export interface Cup {
+  readonly league: number
+  readonly run: number
+  readonly best: number
+  readonly champion: boolean
+  readonly runsLeft: number
+  readonly renewsAt: number
+  readonly endsAt: number
+  readonly table: readonly { readonly name: string; readonly league: number; readonly best: number; readonly champion: boolean; readonly mine: boolean }[]
+}
+
+/** Lado de um palpite: robô de um jogador ou de uma liga do campeonato. */
+export interface GuessSide {
+  readonly robot: RobotSnapshot
+  readonly player?: string
+  readonly league?: number
+  readonly round?: number
+}
+
+export type Side = 'a' | 'b'
+
+export interface Guess {
+  readonly left: number
+  readonly guess: {
+    readonly id: string
+    readonly a: GuessSide
+    readonly b: GuessSide
+    /** Já escolhidos, se a página fechou antes do fim da luta. */
+    readonly pick: Side | null
+    readonly item: string | null
+    readonly seed: number | null
+    readonly version: number
+  } | null
+}
+
+export interface GuessResult {
+  readonly right: boolean
+  readonly bonus: number
+  readonly tune: number | null
 }
 
 export interface RankedPlayer {
@@ -207,7 +289,7 @@ export interface RankedPlayer {
 }
 
 export interface FeedEntry {
-  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca' | 'roleta' | 'comite'
+  readonly kind: 'pacote' | 'lendario' | 'fusao' | 'especial' | 'leilao' | 'troca' | 'roleta' | 'comite' | 'campeonato'
   readonly player: string
   readonly data: Readonly<Record<string, unknown>>
   readonly at: number
@@ -352,6 +434,13 @@ export interface Rpc {
   get_offers: [Record<string, never>, readonly Offer[]]
   start_fight: [{ p_stage: number | null }, FightStart]
   finish_fight: [{ p_fight: string; p_won: boolean }, FightReward]
+  get_rival: [Record<string, never>, Rival]
+  skip_rival: [Record<string, never>, Rival]
+  get_cup: [Record<string, never>, Cup]
+  start_cup: [Record<string, never>, FightStart]
+  get_guess: [Record<string, never>, Guess]
+  place_guess: [{ p_guess: string; p_item: string; p_pick: Side }, { readonly seed: number; readonly version: number }]
+  finish_guess: [{ p_guess: string; p_winner: Side }, GuessResult]
   get_ranking: [Record<string, never>, Ranking]
   view_player: [{ p_name: string }, OtherPlayer]
   get_notices: [Record<string, never>, readonly Notice[]]

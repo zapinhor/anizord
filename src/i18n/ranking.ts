@@ -26,6 +26,7 @@ export const NEWS = {
   especial: { pt: '{player} fez a especial {item}', en: '{player} made the {item} special' },
   leilao: { pt: '{player} levou {item} no leilão por {price} moedas', en: '{player} won {item} at auction for {price} coins' },
   roleta: { pt: '{player} tirou {item} na roleta', en: '{player} landed {item} on the wheel' },
+  campeonato: { pt: '{player} venceu a {item} no campeonato', en: '{player} beat the {item} in the championship' },
   comite: { pt: 'O comitê aprovou {item}, sugestão de {player}', en: 'The committee approved {item}, suggested by {player}' },
   troca: { pt: '{player} trocou itens com {other}', en: '{player} traded items with {other}' },
 } as const satisfies Record<string, GameText>

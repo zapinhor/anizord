@@ -59,7 +59,7 @@ interface ItemDetailsProps {
 export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
   const { t } = useLang()
   const { phase } = useSession()
-  const top: Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition'> = items[0] ?? { ...card, level: 1 }
+  const top: Pick<Item, 'kind' | 'ref' | 'level' | 'special' | 'edition' | 'tune'> = items[0] ?? { ...card, level: 1 }
   const lockable = items.filter(({ busy, bound }) => busy !== 'leilao' && !bound)
   const known = knownOf(top)
   if (!known) return null
@@ -102,7 +102,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                 </Fact>
               </>
             ) : known.kind === 'arma' ? (
-              <WeaponFacts info={known.info} level={top.level} />
+              <WeaponFacts info={known.info} level={top.level} tune={top.tune} />
             ) : null}
             {known.kind !== 'coringa' && <Fact label={t(top.edition ? COLLECTION.ownIncome : COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>}
           </dl>

@@ -16,7 +16,7 @@ for (const line of lines) {
   const row = JSON.parse(line) as Record<string, unknown>
   const verdict = checkFight(row)
   totals.set(verdict, (totals.get(verdict) ?? 0) + 1)
-  if (verdict === 'falsa' || verdict === 'robo-invalido') console.log(`${verdict}: luta ${String(row.id)}, jogador ${String(row.player_name)}, ${String(row.created_at)}`)
+  if (verdict === 'falsa' || verdict === 'robo-invalido') console.log(`${verdict}: ${row.guess ? 'palpite' : 'luta'} ${String(row.id)}, jogador ${String(row.player_name)}, ${String(row.created_at)}`)
 }
 console.log(`${lines.length} lutas lidas. ${[...totals].map(([verdict, count]) => `${verdict}: ${count}`).join(', ')}`)
 if (totals.get('falsa')) process.exitCode = 1

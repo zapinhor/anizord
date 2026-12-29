@@ -1,4 +1,4 @@
-import { HEAD_AIM, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
+import { HEAD_AIM, HULL, LEGS, QUALITY, SYNC, TORSO } from '@/data/balance'
 import type { ClassId } from '@/data/classes'
 import { HULL_LEVEL, levelFactor } from '@/data/levels'
 import { SLOT_IDS, type SlotId } from '@/data/slots'
@@ -64,7 +64,7 @@ export function buildProfile(build: RobotBuild): CombatProfile {
   const haste = 1 + (torso.haste ?? 0) + parts.haste
 
   return {
-    maxHp: Math.round(torso.hp * levelFactor(HULL_LEVEL, build.parts.tronco.level) * quality.tronco * sync * (1 + parts.hp)),
+    maxHp: Math.round(HULL * torso.hp * levelFactor(HULL_LEVEL, build.parts.tronco.level) * quality.tronco * sync * (1 + parts.hp)),
     quality,
     damage,
     accuracy: HEAD_AIM[crew.cabeca.classId] * (1 + (quality.cabeca - 1) / 2) + (torso.accuracy ?? 0) + parts.accuracy,

@@ -1,6 +1,7 @@
 'use client'
 
 import { BATTLE, SHRINK, SYNC } from '@/data/balance'
+import { CUP } from '@/data/cup'
 import { RULES } from '@/data/economy'
 import { MATCH_BONUS } from '@/data/levels'
 import { OPPONENTS } from '@/data/opponents'
@@ -28,6 +29,10 @@ const VALUES: Partial<Readonly<Record<GuideId, Readonly<Record<string, number>>>
   luta: { press: SHRINK.startSeconds, max: BATTLE.maxSeconds },
   campanha: { stages: OPPONENTS.length },
   ranking: { paid: RULES.paidFightsPerCycle, wins: RULES.winsPerPilot },
+  serie: { skip: RULES.skipPrice, goal: RULES.winsPerCrown },
+  defesa: { coins: RULES.defenseCoins, limit: RULES.paidDefensesPerCycle },
+  campeonato: { leagues: CUP.length, runs: RULES.cupRunsPerDay },
+  palpite: { step: RULES.tuneStep, max: RULES.maxTune },
   troca: { side: RULES.maxItemsPerSide, hours: RULES.offerHours },
   leilao: { fee: RULES.auctionFeePercent },
   perfil: { showcase: RULES.showcaseSize },

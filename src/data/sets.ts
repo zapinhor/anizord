@@ -106,7 +106,7 @@ export const SETS: Readonly<Record<SetId, SetInfo>> = {
     power: 'cura',
     stats: { hp: 2, haste: 1 },
     bonus: { regen: 0.0015 },
-    bonusText: { pt: 'recupera 0,15% da vida por segundo', en: 'recovers 0.15% health per second' },
+    bonusText: { pt: 'recupera cerca de 2% do casco por minuto', en: 'recovers about 2% of the hull per minute' },
     lore: { pt: 'Atende qualquer emergência, inclusive as que ele causou.', en: 'Answers any emergency, including the ones it caused.' },
   },
   curinga: {

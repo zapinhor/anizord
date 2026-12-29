@@ -190,6 +190,37 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
       <path d="M40 16H26v6a14 14 0 0 0 14 14M80 16h14v6a14 14 0 0 1-14 14M60 52v12M42 72h36v-8H42z" />
     </Sketch>
   ),
+  serie: () => (
+    <Row>
+      <Fighter set="guardiao" />
+      <Sketch>
+        <path d="M22 66h76M26 58l-6-34 22 16 18-28 18 28 22-16-6 34z" fill="#FFC01C" />
+      </Sketch>
+    </Row>
+  ),
+  defesa: () => (
+    <Row>
+      <Fighter set="farol" />
+      <Sketch>
+        <path d="M60 8l30 10v22c0 16-12 26-30 34-18-8-30-18-30-34V18z" fill="#53FFDF" />
+        <path d="M47 40l10 10 18-20" strokeWidth="7" />
+      </Sketch>
+      <CoinIcon className="size-12 shrink-0" />
+    </Row>
+  ),
+  campeonato: () => (
+    <Sketch className="w-44">
+      <path d="M10 72V56h24V42h24V28h24V14h28v58z" fill="#FFC01C" />
+      <path d="M34 56v16M58 42v30M82 28v44" />
+    </Sketch>
+  ),
+  palpite: () => (
+    <Row>
+      <Fighter set="relampago" />
+      <Sign>?</Sign>
+      <Fighter set="perfurador" flip />
+    </Row>
+  ),
   desafio: () => (
     <Row>
       <Fighter set="relampago" />

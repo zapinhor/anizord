@@ -5,11 +5,13 @@ import { PILOT_BY_ID } from '@/data/pilots'
 import { SLOT_LABELS } from '@/data/slots'
 import type { BattleEvent } from '@/game/battle/events'
 import { summarizeBattle } from '@/game/battle/summary'
+import { RIVAL } from '@/i18n/arena'
 import { FIGHT, REASONS } from '@/i18n/battle'
 import { useLang } from '@/i18n/use-lang'
 import type { FightReward } from '@/net/types'
 import { setsOf } from '@/render/battle/rig'
 import { Coins, Panel } from './bits'
+import { NavIcon } from './icons'
 import { ItemFace } from './item-card'
 import { PilotPhoto } from './pilot-photo'
 import { RobotArt } from './robot-art'
@@ -75,6 +77,11 @@ export function FightResult({ events, reward, note, children }: FightResultProps
         </Panel>
         {note}
         {reward === null && <p role="status" className="text-soft">{t(FIGHT.saving)}</p>}
+        {reward?.crown && (
+          <p role="status" className="flex animate-pop items-center gap-3 rounded-xl border-3 border-night bg-gold p-3 text-lg font-bold text-ink">
+            <NavIcon id="coroa" /> {t(RIVAL.crownWon)} {t(RIVAL.crownUse)}
+          </p>
+        )}
         {reward && (reward.coins > 0 || reward.trophies !== 0 || reward.items.length > 0) && (
           <Panel title={reward.items.length > 0 ? t(FIGHT.newPilot) : undefined} className="flex flex-wrap items-center gap-3">
             {reward.items.map((item) => (

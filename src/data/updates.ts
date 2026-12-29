@@ -11,6 +11,17 @@ export interface Update {
 export const UPDATES: readonly Update[] = [
   {
     date: '2026-12-29',
+    title: { pt: 'Campeonato, série de vitórias e palpites', en: 'Championship, win streaks and predictions' },
+    notes: [
+      { pt: 'Campeonato: cinco ligas e lutas em sequência até você perder. Quem vence a liga sobe na hora e leva pacotes e coringa.', en: 'Championship: five leagues and back-to-back fights until you lose. Beat a league to move up at once and take packs and a joker.' },
+      { pt: 'No ranking, você vê o próximo rival antes de lutar e pode trocar por moedas do jogo. Cinco vitórias seguidas dão uma coroa.', en: 'In ranked fights you see your next rival first and can swap for game coins. Five wins in a row earn a crown.' },
+      { pt: 'Seu robô salvo ganha moedas quando alguém luta contra ele e perde.', en: 'Your saved mecha earns coins when someone fights it and loses.' },
+      { pt: 'As lutas ficaram mais longas e calmas: perto de um minuto cada. Quem tiver pressa pode usar 2x, 3x ou Pular.', en: 'Fights are longer and calmer: about a minute each. In a hurry? Use 2x, 3x or Skip.' },
+      { pt: 'Palpites: acerte quem vence entre dois robôs e deixe uma arma sua mais forte.', en: 'Predictions: guess which of two mechas wins and make one of your weapons stronger.' },
+    ],
+  },
+  {
+    date: '2026-12-29',
     title: { pt: 'Armas de verdade', en: 'Real weapons' },
     notes: [
       { pt: '41 armas para as mãos, as costas e a base. Os robôs andam reto um para o outro, e o que eles carregam decide a luta.', en: '41 weapons for hands, back and base. Mechas walk straight at each other, and what they carry decides the fight.' },

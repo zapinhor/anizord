@@ -19,7 +19,7 @@ export function snapshotOf(items: readonly Item[], robot: RobotItems): RobotSnap
     if (pilot?.kind !== 'piloto' || part?.kind !== 'peca') return null
     const weapon = byId.get(robot.slots[slot]?.weapon ?? '')
     if (robot.slots[slot]?.weapon && (weapon?.kind !== 'arma' || !isWeaponId(weapon.ref))) return null
-    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon && isWeaponId(weapon.ref) ? { weapon: weapon.ref, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}) } : {}) }
+    slots[slot] = { pilot: Number(pilot.ref), pilotLevel: pilot.level, part: part.ref as SnapshotSlot['part'], partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon && isWeaponId(weapon.ref) ? { weapon: weapon.ref, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}), ...(weapon.tune ? { weaponTune: weapon.tune } : {}) } : {}) }
   }
   const snapshot = { name: robot.name, slots }
   return fromSnapshot(snapshot) ? snapshot : null

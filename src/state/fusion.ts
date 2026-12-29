@@ -61,7 +61,7 @@ export function planOf(items: readonly Item[], mix = true): FusionPlan[] {
       const alone: Item[] = []
       const join = (first: Item, second: Item) => {
         used.push(...[first, second].filter((item) => own.has(item)))
-        born.push({ ...first, id: `${key}:${level + 1}:${born.length}`, level: level + 1, bound: first.bound || second.bound })
+        born.push({ ...first, id: `${key}:${level + 1}:${born.length}`, level: level + 1, bound: first.bound || second.bound, tune: Math.max(first.tune ?? 0, second.tune ?? 0) })
         fusions += 1
       }
       for (const foil of [true, false]) {

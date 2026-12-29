@@ -6,7 +6,7 @@ export type GuideId =
   | 'armas' | 'carga' | 'combina' | 'golpes'
   | 'poder' | 'set' | 'energia' | 'sincronia'
   | 'par' | 'mistura' | 'coringa' | 'especial' | 'album' | 'bicos'
-  | 'luta' | 'campanha' | 'ranking' | 'desafio'
+  | 'luta' | 'campanha' | 'ranking' | 'serie' | 'defesa' | 'campeonato' | 'palpite' | 'desafio'
   | 'troca' | 'leilao' | 'trava' | 'desejo'
   | 'posto' | 'roleta' | 'sucata' | 'perfil' | 'amigos' | 'comite'
 
@@ -69,6 +69,10 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
       { id: 'luta', title: { pt: 'Ele briga sozinho', en: 'It fights on its own' }, text: { pt: 'Você monta, ele resolve. A arena fecha aos {press} segundos e a luta acaba em {max}.', en: 'You build, it handles the rest. The arena closes at {press} seconds and the fight ends by {max}.' } },
       { id: 'campanha', title: { pt: 'Campanha', en: 'Campaign' }, text: { pt: '{stages} oponentes, um de cada vez. A primeira vitória em cada um paga moedas.', en: '{stages} opponents, one at a time. The first win against each one pays coins.' } },
       { id: 'ranking', title: { pt: 'Ranking', en: 'Ranking' }, text: { pt: 'Lute contra robôs de outros jogadores por troféus. {paid} lutas por ciclo pagam moedas, e {wins} vitórias dão um piloto.', en: 'Fight other players’ mechas for trophies. {paid} fights per cycle pay coins, and {wins} wins earn a pilot.' } },
+      { id: 'serie', title: { pt: 'Série de vitórias', en: 'Win streak' }, text: { pt: 'Você vê o próximo rival e pode trocar por {skip} moedas. A cada {goal} vitórias seguidas, uma coroa: com ela, o próximo piloto de prêmio não vem comum.', en: 'You see your next rival and can swap for {skip} coins. Every {goal} wins in a row earn a crown: with it, your next prize pilot is not a common one.' } },
+      { id: 'defesa', title: { pt: 'Seu robô defende', en: 'Your mecha defends' }, text: { pt: 'Quem luta contra o seu robô salvo e perde deixa {coins} moedas para você, até {limit} vezes por ciclo.', en: 'Whoever fights your saved mecha and loses leaves you {coins} coins, up to {limit} times per cycle.' } },
+      { id: 'campeonato', title: { pt: 'Campeonato', en: 'Championship' }, text: { pt: '{leagues} ligas, {runs} entradas por dia. As lutas seguem até você perder. Vença todas e suba de liga na hora, com prêmio.', en: '{leagues} leagues, {runs} entries a day. Fights go on until you lose. Beat them all to move up at once, with a prize.' } },
+      { id: 'palpite', title: { pt: 'Palpites', en: 'Predictions' }, text: { pt: 'Diga quem vence entre dois robôs. Acertou, uma arma sua fica até {step}% mais forte, com teto de {max}%.', en: 'Say which of two mechas wins. If you are right, one of your weapons gets up to {step}% stronger, capped at {max}%.' } },
       { id: 'desafio', title: { pt: 'Link de desafio', en: 'Challenge link' }, text: { pt: 'Copie o link do seu robô e mande para um amigo. Ele luta mesmo sem conta.', en: 'Copy your mecha link and send it to a friend. They can fight without an account.' } },
     ],
   },

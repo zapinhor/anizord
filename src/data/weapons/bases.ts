@@ -54,7 +54,7 @@ export const BASE_WEAPONS = {
     label: { pt: 'Ímã defletor', en: 'Deflector magnet' },
     text: { pt: 'Puxa o rival e desvia metade dos tiros.', en: 'Pulls the rival in and bends half the shots away.' },
     mount: 'base', rarity: 'epico', weight: 4, power: 'cura', paint: 'farol',
-    motion: 'pulso', damage: 12, every: 2.6, reach: 6, wind: 0.2, knock: -1.8, passive: { deflect: 0.5, push: 0.3 },
+    motion: 'pulso', damage: 17, every: 2.6, reach: 6, wind: 0.2, knock: -1.8, passive: { deflect: 0.5, push: 0.3 },
   },
   repulsor: {
     label: { pt: 'Repulsor', en: 'Repulsor' },
@@ -66,6 +66,6 @@ export const BASE_WEAPONS = {
     label: { pt: 'Marcha a ré', en: 'Reverse gear' },
     text: { pt: 'Começa a luta fugindo, para as armas de longe trabalharem.', en: 'Starts the fight backing away, so long-range weapons can work.' },
     mount: 'base', rarity: 'comum', weight: 2, power: 'laser', paint: 'socorro',
-    motion: 'passiva', damage: 0, every: 1, reach: 0, passive: { retreat: 3, push: 0.3, reduction: 0.12 },
+    motion: 'passiva', damage: 0, every: 1, reach: 0, passive: { retreat: 3, push: 0.3, reduction: 0.085 },
   },
 } as const satisfies Readonly<Record<string, WeaponInfo>>

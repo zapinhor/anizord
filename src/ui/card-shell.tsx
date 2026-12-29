@@ -20,7 +20,7 @@ import { PilotPhoto } from './pilot-photo'
 import { PartArt, WeaponArt } from './robot-art'
 import { svgUrl } from './svg-url'
 
-export type Faced = Pick<Item, 'kind' | 'ref' | 'level'> & Partial<Pick<Item, 'special' | 'edition'>>
+export type Faced = Pick<Item, 'kind' | 'ref' | 'level'> & Partial<Pick<Item, 'special' | 'edition' | 'tune'>>
 
 const RARITY_BAND: Readonly<Record<RarityId, string>> = { comum: 'bg-comum', raro: 'bg-raro', epico: 'bg-epico', lendario: 'bg-lendario' }
 
@@ -118,6 +118,7 @@ export function CardShell({ item, known, children }: CardShellProps) {
             {tag}
           </span>
         )}
+        {item.tune ? <span className="rounded-md border-2 border-ink bg-gold px-[0.4em] tabular-nums">+{item.tune}%</span> : null}
       </span>
       <LevelTag item={item} className="absolute top-[7%] right-[9%] text-[clamp(0.75rem,7.5cqw,1.1rem)]" />
       {children}

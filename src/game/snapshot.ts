@@ -1,3 +1,4 @@
+import { RULES } from '@/data/economy'
 import { isEdition, type EditionId } from '@/data/editions'
 import { isLevel } from '@/data/levels'
 import { parsePartRef, type PartRef } from '@/data/sets'
@@ -17,6 +18,7 @@ export interface SnapshotSlot {
   readonly weapon?: WeaponId
   readonly weaponLevel?: number
   readonly weaponEdition?: EditionId
+  readonly weaponTune?: number
 }
 
 /** Robô como o banco guarda e devolve. */
@@ -30,11 +32,12 @@ export function toSnapshot(build: RobotBuild): RobotSnapshot {
   for (const slot of SLOT_IDS) {
     const part = build.parts[slot]
     const weapon = isWeaponSlot(slot) ? build.weapons[slot] : undefined
-    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon ? { weapon: weapon.id, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}) } : {}) }
+    slots[slot] = { pilot: build.pilots[slot], pilotLevel: build.levels[slot], part: `${part.set}:${slot}`, partLevel: part.level, ...(part.edition ? { partEdition: part.edition } : {}), ...(weapon ? { weapon: weapon.id, weaponLevel: weapon.level, ...(weapon.edition ? { weaponEdition: weapon.edition } : {}), ...(weapon.tune ? { weaponTune: weapon.tune } : {}) } : {}) }
   }
   return { name: build.name, slots }
 }
 
+const isTune = (value: unknown): value is number => Number.isInteger(value) && (value as number) >= 0 && (value as number) <= RULES.maxTune
 const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null
 
 /** Lê um robô vindo de fora. Devolve null se algo não puder lutar. */
@@ -54,7 +57,9 @@ export function fromSnapshot(value: unknown): RobotBuild | null {
     parts[slot] = { set: part.setId, level: entry.partLevel, ...(isEdition(entry.partEdition) ? { edition: entry.partEdition } : {}) }
     if (entry.weapon === undefined) continue
     if (!isWeaponSlot(slot) || !isWeaponId(entry.weapon) || !isLevel(entry.weaponLevel)) return null
-    weapons[slot] = { id: entry.weapon, level: entry.weaponLevel, ...(isEdition(entry.weaponEdition) ? { edition: entry.weaponEdition } : {}) }
+    const tune = entry.weaponTune ?? 0
+    if (!isTune(tune)) return null
+    weapons[slot] = { id: entry.weapon, level: entry.weaponLevel, ...(isEdition(entry.weaponEdition) ? { edition: entry.weaponEdition } : {}), ...(tune > 0 ? { tune } : {}) }
   }
   const build: RobotBuild = { name: value.name, pilots, levels, parts, weapons }
   return checkBuild(build).length === 0 ? build : null

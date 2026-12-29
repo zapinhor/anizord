@@ -1,3 +1,4 @@
+import { leagueOf } from '@/data/cup'
 import { isEdition } from '@/data/editions'
 import { isLevel } from '@/data/levels'
 import type { PackRef } from '@/data/packs'
@@ -49,6 +50,10 @@ export function newsLine(entry: FeedEntry): NewsLine | null {
   if (kind === 'pacote') {
     const { packs, cards } = openedIn(entry)
     return packs.length > 0 && cards.length > 0 ? { text: NEWS.pacote, values: { player }, item: packNames(packs) } : null
+  }
+  if (kind === 'campeonato') {
+    const league = leagueOf(Number(data.league))
+    return league ? { text: NEWS.campeonato, values: { player }, item: league.name } : null
   }
   if (kind === 'comite') return typeof data.name === 'string' ? { text: NEWS.comite, values: { player }, item: { pt: data.name, en: data.name } } : null
   if (kind === 'roleta') {

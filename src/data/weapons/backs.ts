@@ -36,7 +36,7 @@ export const BACK_WEAPONS = {
     label: { pt: 'Gerador de barreira', en: 'Barrier generator' },
     text: { pt: 'Liga um campo de força de tempos em tempos.', en: 'Switches a force field on every now and then.' },
     mount: 'costas', rarity: 'raro', weight: 4, power: 'resistencia', paint: 'guardiao',
-    motion: 'pulso', damage: 0, every: 4.6, reach: 12, wind: 0.15, first: 0.8, guard: { amount: 0.46, seconds: 3 },
+    motion: 'pulso', damage: 0, every: 4.6, reach: 12, wind: 0.15, first: 0.8, guard: { amount: 0.42, seconds: 3 },
   },
   reparo: {
     label: { pt: 'Kit de reparo', en: 'Repair kit' },
@@ -54,7 +54,7 @@ export const BACK_WEAPONS = {
     label: { pt: 'Bobina de raio', en: 'Lightning coil' },
     text: { pt: 'Descarrega em quem chegar perto e trava as armas dele.', en: 'Zaps whoever gets close and jams their weapons.' },
     mount: 'costas', rarity: 'epico', weight: 5, power: 'magia', paint: 'relampago',
-    motion: 'feixe', damage: 23, every: 1.9, reach: 4, wind: 0.15, stun: 0.14, pierce: true,
+    motion: 'feixe', damage: 26.5, every: 1.9, reach: 4, wind: 0.15, stun: 0.14, pierce: true,
   },
   sino: {
     label: { pt: 'Sino sônico', en: 'Sonic bell' },

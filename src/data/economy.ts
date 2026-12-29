@@ -36,6 +36,21 @@ export const RULES = {
   /** Lutas de ranking que pagam moedas em cada ciclo. */
   paidFightsPerCycle: 5,
   winsPerPilot: 3,
+  /** Vitórias seguidas no ranking que dão uma coroa, e quantas se guardam. Cada uma melhora um piloto de prêmio. */
+  winsPerCrown: 5,
+  maxCrowns: 3,
+  /** Trocar o próximo rival do ranking. */
+  skipPrice: 15,
+  /** O robô parado também ganha, quando vence quem veio lutar com ele. */
+  defenseCoins: 6,
+  paidDefensesPerCycle: 5,
+  /** Campeonato: entradas por dia e chance de o rival ser o robô de outro jogador, em %. */
+  cupRunsPerDay: 3,
+  cupGuestPercent: 35,
+  /** Palpites: quantos por ciclo, quanto cada acerto afina a arma (de 1 a tuneStep, em %) e até onde vai. */
+  guessesPerCycle: 3,
+  tuneStep: 3,
+  maxTune: 10,
   startTrophies: 1000,
   auctionFeePercent: 5,
   auctionMinPrice: 10,

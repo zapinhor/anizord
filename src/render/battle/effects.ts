@@ -1,3 +1,4 @@
+import { HULL } from '@/data/balance'
 import type { ClassId } from '@/data/classes'
 import { classOf } from '@/data/classes'
 import type { Side, Source } from '@/game/battle/events'
@@ -64,7 +65,7 @@ export function effectsOf({ events, start, end, clashes }: Timeline): Effect[] {
     const { tick } = event
     if (event.type === 'hit') {
       const target = otherSide(event.side)
-      const share = event.damage / start.robots[target].maxHp
+      const share = (event.damage * HULL) / start.robots[target].maxHp
       const fusion = event.source === 'fusao'
       const weapon = event.source === 'fusao' || event.source === 'tronco' ? undefined : start.robots[event.side].weapons[event.source]
       const info = weapon && WEAPONS[weapon.id]
@@ -80,7 +81,7 @@ export function effectsOf({ events, start, end, clashes }: Timeline): Effect[] {
       if (sum && tick - sum.tick < MERGE_TICKS) {
         sum.total += event.damage
         sum.label.text = number(sum.total)
-        sum.label.size = Math.min(1, 0.4 + (sum.total / start.robots[target].maxHp) * 4)
+        sum.label.size = Math.min(1, 0.4 + ((sum.total * HULL) / start.robots[target].maxHp) * 4)
       } else {
         const label = add({ kind: 'texto', tick, length: heavy ? 24 : 20, side: target, color: event.blocked ? '#E0C7A5' : CREAM, size: Math.min(1, 0.4 + share * 4), text: number(event.damage) })
         sums.set(key, { tick, total: event.damage, label })

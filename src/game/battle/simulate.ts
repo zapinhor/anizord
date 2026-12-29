@@ -1,4 +1,4 @@
-import { BATTLE, FUSION, RIVALRY, SHRINK } from '@/data/balance'
+import { BATTLE, FUSION, HULL, RIVALRY, SHRINK } from '@/data/balance'
 import { CHAOS_PERKS, FUSION_CURSE_SECONDS, FUSION_GUARD_SECONDS, FUSION_PARTS } from '@/data/moves'
 import { buildProfile } from '../profile'
 import { requireCrew, type RobotBuild } from '../robot'
@@ -65,7 +65,7 @@ function runFusion(battle: Battle, fighter: Fighter): void {
   }
   strike(battle, fighter, 'fusao', total.damage, { pierce: true })
   if (total.curse > 0) addCurse(battle, fighter, 'fusao', total.curse, FUSION_CURSE_SECONDS)
-  if (total.heal > 0) heal(battle, fighter, 'fusao', total.heal * fighter.profile.maxHp)
+  if (total.heal > 0) heal(battle, fighter, 'fusao', (total.heal * fighter.profile.maxHp) / HULL)
   if (total.guard > 0) applyTimed(battle, fighter, 'guard', total.guard, FUSION_GUARD_SECONDS)
 }
 
@@ -124,7 +124,7 @@ function step(battle: Battle): void {
   if (battle.tick % REGEN_TICKS === 0) {
     for (const fighter of order) {
       const { regen, maxHp, quality } = fighter.profile
-      if (regen > 0) heal(battle, fighter, 'tronco', regen * quality.tronco * maxHp)
+      if (regen > 0) heal(battle, fighter, 'tronco', (regen * quality.tronco * maxHp) / HULL)
     }
   }
   if (battle.tick % RIVALRY_TICKS === 0) for (const fighter of order) rollRivalry(battle, fighter)

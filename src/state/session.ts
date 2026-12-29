@@ -152,11 +152,15 @@ export const saveRobot = (name: string, slots: SlotItems) =>
   act(async () => (isGuest() ? guestSaveRobot(name, slots) : rpc('save_robot', { p_name: name, p_slots: slots })))
 
 /** Não atualiza a tela: os troféus da derrota já saíram no banco, e mostrar isso agora daria um susto. */
-export const startFight = async (stage: number | null): Promise<FightStart> => {
-  const fight = await act(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })), false)
+async function enter(request: () => Promise<FightStart>): Promise<FightStart> {
+  const fight = await act(request, false)
   fighting = true
   return fight
 }
+
+export const startFight = (stage: number | null) => enter(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })))
+
+export const startCup = () => enter(() => rpc('start_cup', {}))
 
 export const finishFight = (id: string, won: boolean): Promise<FightReward> => {
   fighting = false

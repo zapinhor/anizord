@@ -9,10 +9,12 @@ import { FIGHT } from '@/i18n/battle'
 import { useLang } from '@/i18n/use-lang'
 import { BattleScene, INTRO_TICKS, OUTRO_TICKS } from '@/render/battle/scene'
 import { buildTimeline, hudAt, lastAt, type SideHud, type Timeline } from '@/render/battle/timeline'
-import { setFightPreferences, useFightPreferences } from '@/state/preferences'
+import { setFightPreferences, SPEEDS, useFightPreferences } from '@/state/preferences'
 import { Caption, SidePanel } from './battle-hud'
 import { Button } from './button'
 
+/** A luta passa um pouco mais devagar que o relógio dela, para dar tempo de ver cada golpe. */
+const PACE = 0.8
 /** Pausa curta em golpes fortes, em milissegundos. */
 const HIT_STOP = 70
 const HEAVY = 0.07
@@ -79,7 +81,7 @@ export function BattleView({ events, onEnd }: { events: readonly BattleEvent[]; 
       before = now
       const from = tick
       if (hold > 0) hold -= elapsed
-      else tick += (elapsed / 1000) * BATTLE.ticksPerSecond * live.current.speed
+      else tick += (elapsed / 1000) * BATTLE.ticksPerSecond * PACE * live.current.speed
       if (!live.current.calm && isHeavy(timeline, from, tick)) hold = HIT_STOP / live.current.speed
       scene.draw(tick, { calm: live.current.calm, translate: live.current.t })
       listen(now)
@@ -134,7 +136,7 @@ export function BattleView({ events, onEnd }: { events: readonly BattleEvent[]; 
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        {([1, 2] as const).map((option) => (
+        {SPEEDS.map((option) => (
           <Button key={option} tone={speed === option ? 'energy' : 'plain'} aria-pressed={speed === option} aria-label={t(FIGHT.speed, { speed: option })} onClick={() => setFightPreferences({ speed: option })}>
             {option}x
           </Button>

@@ -19,7 +19,7 @@ function fromBase64Url(code: string): string {
 /** Robô escrito em um código curto para ir no link. */
 export function encodeChallenge(build: RobotBuild): string {
   const { name, slots } = toSnapshot(build)
-  return toBase64Url(JSON.stringify([name, ...SLOT_IDS.map((slot) => [slots[slot].pilot, slots[slot].pilotLevel, slots[slot].part, slots[slot].partLevel, ...(slots[slot].weapon ? [slots[slot].weapon, slots[slot].weaponLevel] : [])])]))
+  return toBase64Url(JSON.stringify([name, ...SLOT_IDS.map((slot) => [slots[slot].pilot, slots[slot].pilotLevel, slots[slot].part, slots[slot].partLevel, ...(slots[slot].weapon ? [slots[slot].weapon, slots[slot].weaponLevel, ...(slots[slot].weaponTune ? [slots[slot].weaponTune] : [])] : [])])]))
 }
 
 /** Lê o código de um link. O link pode vir de qualquer um: tudo é conferido, e o que não puder lutar vira null. */
@@ -33,10 +33,10 @@ export function decodeChallenge(code: string): RobotBuild | null {
     const slots = {} as Record<SlotId, SnapshotSlot>
     for (const [index, slot] of SLOT_IDS.entries()) {
       const entry = entries[index]
-      // Links de antes das armas têm só quatro valores por encaixe.
-      if (!Array.isArray(entry) || (entry.length !== 4 && entry.length !== 6)) return null
-      const [pilot, pilotLevel, part, partLevel, weapon, weaponLevel] = entry as [number, number, SnapshotSlot['part'], number, SnapshotSlot['weapon'], number | undefined]
-      slots[slot] = { pilot, pilotLevel, part, partLevel, ...(entry.length === 6 ? { weapon, weaponLevel } : {}) }
+      // Quatro valores: sem arma. Seis: com arma. Sete: com arma afinada.
+      if (!Array.isArray(entry) || ![4, 6, 7].includes(entry.length)) return null
+      const [pilot, pilotLevel, part, partLevel, weapon, weaponLevel, weaponTune] = entry as [number, number, SnapshotSlot['part'], number, SnapshotSlot['weapon'], number | undefined, number | undefined]
+      slots[slot] = { pilot, pilotLevel, part, partLevel, ...(entry.length > 4 ? { weapon, weaponLevel } : {}), ...(entry.length === 7 ? { weaponTune } : {}) }
     }
     return fromSnapshot({ name, slots })
   } catch {

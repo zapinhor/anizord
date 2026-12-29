@@ -1,21 +1,16 @@
 'use client'
 
-import { useState, useSyncExternalStore } from 'react'
-import { BATTLE_VERSION } from '@/data/balance'
+import { useSyncExternalStore } from 'react'
 import { OPPONENTS } from '@/data/opponents'
-import type { BattleEvent } from '@/game/battle/events'
 import { simulateBattle } from '@/game/battle/simulate'
 import { summarizeBattle } from '@/game/battle/summary'
 import { decodeChallenge } from '@/game/challenge'
 import type { RobotBuild } from '@/game/robot'
-import { fromSnapshot } from '@/game/snapshot'
 import { FIGHT } from '@/i18n/battle'
 import { useLang } from '@/i18n/use-lang'
-import { GameError } from '@/net/request'
-import type { FightReward } from '@/net/types'
 import { setsOf } from '@/render/battle/rig'
 import { buildOf } from '@/state/robot-items'
-import { codeOf, finishFight, startFight } from '@/state/session'
+import { startFight } from '@/state/session'
 import { BattleView } from './battle-view'
 import { ErrorNote, Panel } from './bits'
 import { Button, LinkButton } from './button'
@@ -23,14 +18,8 @@ import { FightLobby } from './fight-lobby'
 import { FightResult } from './fight-result'
 import { RobotArt } from './robot-art'
 import { Screen, type Playing } from './screen'
-import { errorText, useAction } from './use-action'
-
-interface Fight {
-  /** null: desafio por link, que não é registrado. */
-  readonly id: string | null
-  readonly stage: number | null
-  readonly events: readonly BattleEvent[]
-}
+import { errorText } from './use-action'
+import { useFight } from './use-fight'
 
 function subscribeHash(listener: () => void): () => void {
   window.addEventListener('hashchange', listener)
@@ -73,55 +62,23 @@ function Challenge({ rival, busy, onAccept }: { rival: RobotBuild; busy: boolean
 
 function Arena({ game, guest }: Playing) {
   const { t } = useLang()
-  const { run, busy, error, setError } = useAction()
-  const [fight, setFight] = useState<Fight | null>(null)
-  const [done, setDone] = useState(false)
-  const [reward, setReward] = useState<FightReward | null | undefined>(undefined)
+  const { fight, done, reward, busy, error, show, open, finish, leave } = useFight()
   const code = useSyncExternalStore(subscribeHash, challengeCode, () => null)
   const rival = code === null ? null : decodeChallenge(code)
   const mine = buildOf(game)
 
-  const show = (next: Fight) => {
-    setReward(undefined)
-    setDone(false)
-    setFight(next)
-    window.scrollTo({ top: 0 })
-  }
-  const start = (stage: number | null) =>
-    void run(async () => {
-      const opened = await startFight(stage)
-      if (opened.version !== BATTLE_VERSION) throw new GameError('versao-antiga')
-      const [left, right] = [fromSnapshot(opened.mine), fromSnapshot(opened.theirs)]
-      if (!left || !right) throw new GameError('versao-antiga')
-      const npc = OPPONENTS.find((option) => option.stage === opened.npc)
-      show({ id: opened.id, stage: opened.stage, events: simulateBattle(left, { ...right, name: npc ? t(npc.name) : right.name }, opened.seed) })
-    })
+  const start = (stage: number | null) => open(() => startFight(stage))
   const accept = () => {
     if (mine && rival) show({ id: null, stage: null, events: simulateBattle(mine, rival, randomSeed()) })
-  }
-  const finish = () => {
-    if (!fight || done) return
-    setDone(true)
-    if (fight.id === null) return
-    setReward(null)
-    finishFight(fight.id, summarizeBattle(fight.events).winner === 'a').then(setReward, (caught: unknown) => {
-      setReward(undefined)
-      setError(errorText(codeOf(caught)))
-    })
-  }
-  const leave = () => {
-    setFight(null)
-    setError(null)
   }
 
   if (fight && !done) return <BattleView events={fight.events} onEnd={finish} />
   if (fight) {
     const won = summarizeBattle(fight.events).winner === 'a'
     const next = fight.stage !== null && won && fight.stage < OPPONENTS.length ? fight.stage + 1 : null
-    const waiting = busy || reward === null
     return (
       <FightResult events={fight.events} reward={reward} note={<ErrorNote error={error} />}>
-        <Button tone="gold" disabled={waiting} onClick={() => (fight.id === null ? accept() : start(next ?? fight.stage))}>
+        <Button tone="gold" disabled={busy} onClick={() => (fight.id === null ? accept() : start(next ?? fight.stage))}>
           {t(next === null ? FIGHT.retry : FIGHT.next)}
         </Button>
         <LinkButton href="/oficina/" tone="cream">

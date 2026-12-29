@@ -51,12 +51,12 @@ describe('determinismo', () => {
 })
 
 describe('duração', () => {
-  it('nenhuma luta passa de 30 segundos', () => {
+  it('nenhuma luta passa do tempo máximo', () => {
     expect(Math.max(...SECONDS)).toBeLessThanOrEqual(BATTLE.maxSeconds)
   })
 
-  it('a maioria das lutas dura de 6 a 20 segundos', () => {
-    const inRange = SECONDS.filter((seconds) => seconds >= 6 && seconds <= 20).length
+  it('a maioria das lutas dura de 25 a 65 segundos', () => {
+    const inRange = SECONDS.filter((seconds) => seconds >= 25 && seconds <= 65).length
     expect(inRange / SECONDS.length).toBeGreaterThan(0.8)
   })
 

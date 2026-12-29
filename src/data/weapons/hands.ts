@@ -90,7 +90,7 @@ export const HAND_WEAPONS = {
     label: { pt: 'Arpão', en: 'Harpoon' },
     text: { pt: 'Fisga de longe e traz o rival para perto.', en: 'Hooks from afar and reels the rival in.' },
     mount: 'mao', rarity: 'epico', weight: 4, power: 'maldicao', paint: 'guardiao',
-    motion: 'tiro', damage: 18, every: 2.3, reach: 9, wind: 0.25, flight: 18, knock: -2.4, stun: 0.2,
+    motion: 'tiro', damage: 18.9, every: 2.3, reach: 9, wind: 0.25, flight: 18, knock: -2.4, stun: 0.2,
   },
   chicote: {
     label: { pt: 'Chicote elétrico', en: 'Shock whip' },

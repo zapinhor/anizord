@@ -1,3 +1,4 @@
+import { HULL } from '@/data/balance'
 import { WEAPONS, type WeaponId, type WeaponInfo, type WeaponMotion } from '@/data/weapons'
 import type { BattleEvent, Side } from '@/game/battle/events'
 import type { Timeline } from '@/render/battle/timeline'
@@ -91,7 +92,7 @@ function cueOf(timeline: Timeline, event: BattleEvent): Cue | null {
   const steady = info && (info.motion === 'contato' || info.motion === 'jato') ? BY_MOTION[info.motion] : undefined
   if (info && steady) return { tick, family: info.id, sound: steady }
   if (event.blocked) return { tick, family: 'escudo', sound: clang }
-  return { tick, family: 'acerto', sound: crash(event.damage / timeline.start.robots[event.side === 'a' ? 'b' : 'a'].maxHp) }
+  return { tick, family: 'acerto', sound: crash((event.damage * HULL) / timeline.start.robots[event.side === 'a' ? 'b' : 'a'].maxHp) }
 }
 
 /** Todos os sons da luta, em ordem. */

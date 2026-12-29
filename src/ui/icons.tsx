@@ -4,6 +4,8 @@ const PATHS = {
   cartas: 'M4 7l9-3 6 14-9 3zM15 5h5v12',
   caixa: 'M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9',
   fusao: 'M5 4v5l7 5 7-5V4M12 14v7M8 18l4 3 4-3',
+  coroa: 'M4 19h16M5 16L3 7l5 4 4-6 4 6 5-4-2 9z',
+  alvo: 'M12 3a9 9 0 1 0 .1 0zM12 8a4 4 0 1 0 .1 0zM12 11.8v.4',
   punho: 'M5 10V6h3v4M8 10V5h4v5M12 10V5h4v5M16 10V7h3v7l-3 6H8l-3-5v-5h7v4',
   maleta: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16M12 12v3',
   ajuda: 'M12 3a9 9 0 1 0 .1 0zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.5v.5',

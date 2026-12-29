@@ -6,6 +6,7 @@ import { useMemo, useState, type ReactNode } from 'react'
 import { GAME_NAME } from '@/config'
 import type { GameText } from '@/data/text'
 import { ACCOUNT } from '@/i18n/account'
+import { CUP_TEXT, GUESS_TEXT } from '@/i18n/arena'
 import { LanguageSwitch } from '@/i18n/language-switch'
 import { FUSION, SHOP as SHOP_TEXT } from '@/i18n/collection'
 import { POST } from '@/i18n/places'
@@ -40,7 +41,7 @@ const GROUPS: readonly { readonly label: GameText; readonly entries: readonly En
     label: NAV.collectionGroup,
     entries: [HOME, WORKSHOP, { href: '/colecao/', label: NAV.collection, icon: 'cartas' }, SHOP, { href: '/sucataria/', label: NAV.bazaar, icon: 'sucata' }, { href: '/fundir/', label: NAV.fuse, icon: 'fusao' }],
   },
-  { label: NAV.playGroup, entries: [FIGHT, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/postos/', label: NAV.posts, icon: 'posto' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
+  { label: NAV.playGroup, entries: [FIGHT, { href: '/campeonato/', label: NAV.cup, icon: 'coroa' }, { href: '/palpites/', label: NAV.guesses, icon: 'alvo' }, { href: '/bicos/', label: NAV.gigs, icon: 'maleta' }, { href: '/postos/', label: NAV.posts, icon: 'posto' }, { href: '/ranking/', label: NAV.ranking, icon: 'taca' }] },
   {
     label: NAV.communityGroup,
     entries: [
@@ -63,13 +64,13 @@ function useWaiting() {
   const fusions = useMemo(() => (items ? fusionCount(items) : 0), [items])
   const mine = phase === 'conta' ? game : null
   const trades = useOpenTrades()
-  return { trades: mine ? trades : 0, fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0 }
+  return { trades: mine ? trades : 0, fusions, packs: mine ? stockTotal(mine.packs) : 0, social: mine?.social ?? 0, posts: mine?.posts.filter(isFull).length ?? 0, votes: mine?.committee ?? 0, runs: mine?.cupRunsLeft ?? 0, guesses: mine?.guessesLeft ?? 0 }
 }
 
 function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
   const { t } = useLang()
   const pathname = usePathname()
-  const { fusions, packs, social, posts, votes, trades } = useWaiting()
+  const { fusions, packs, social, posts, votes, trades, runs, guesses } = useWaiting()
   return GROUPS.map(({ label, entries }) => (
     <div key={label.pt}>
       <p className="px-3 text-sm font-semibold text-soft">{t(label)}</p>
@@ -88,6 +89,8 @@ function MenuGroups({ onNavigate }: { onNavigate?: () => void }) {
                 {t(entry.label)}
                 {entry.href === '/fundir/' && <Badge count={fusions} text={FUSION.waiting} className="ml-auto" />}
                 {entry.href === SHOP.href && <Badge count={packs} text={SHOP_TEXT.waiting} className="ml-auto" />}
+                {entry.href === '/campeonato/' && <Badge count={runs} text={CUP_TEXT.waiting} className="ml-auto" />}
+                {entry.href === '/palpites/' && <Badge count={guesses} text={GUESS_TEXT.waiting} className="ml-auto" />}
                 {entry.href === '/postos/' && <Badge count={posts} text={POST.waiting} className="ml-auto" />}
                 {entry.href === '/comite/' && <Badge count={votes} text={COMMITTEE.waiting} className="ml-auto" />}
                 {entry.href === '/trocas/' && <Badge count={trades} text={TRADES.waiting} className="ml-auto" />}

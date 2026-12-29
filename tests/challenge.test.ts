@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { decodeChallenge, encodeChallenge } from '@/game/challenge'
-import { build, withPilotLevel } from './helpers/builds'
+import { build, withPilotLevel, withWeapons } from './helpers/builds'
 
 const robot = { ...withPilotLevel(build('kakashi', 'nanami', 'sasuke', 'law', 'sanji'), 3), name: "Zé d'Água" }
 type Entry = [pilot: number, pilotLevel: number, part: string, partLevel: number]
@@ -13,6 +13,14 @@ describe('link de desafio', () => {
     expect(code).toMatch(/^[\w-]+$/)
     expect(code.length).toBeLessThan(400)
     expect(decodeChallenge(code)).toEqual(robot)
+  })
+
+  it('leva as armas e a afinação', () => {
+    const armed = { ...withWeapons(robot, { bracoDireito: 'espada', cabeca: 'drone' }, 2), name: 'Afinado' }
+    const tuned = { ...armed, weapons: { ...armed.weapons, bracoDireito: { id: 'espada' as const, level: 2, tune: 7 } } }
+    expect(decodeChallenge(encodeChallenge(tuned))).toEqual(tuned)
+    const cheat = { ...tuned, weapons: { bracoDireito: { id: 'espada' as const, level: 2, tune: 99 } } }
+    expect(decodeChallenge(encodeChallenge(cheat))).toBeNull()
   })
 
   it.each(['', 'x', '%%%', 'a'.repeat(701), pack(null), pack({}), pack(['Nome']), pack('texto')])('recusa código estranho: %j', (code) => {

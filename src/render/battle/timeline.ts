@@ -1,4 +1,4 @@
-import { BATTLE } from '@/data/balance'
+import { BATTLE, HULL } from '@/data/balance'
 import type { SlotId } from '@/data/slots'
 import type { GameText } from '@/data/text'
 import { WEAPON_SLOTS, WEAPONS, worksToppled, type WeaponInfo, type WeaponSlot } from '@/data/weapons'
@@ -126,7 +126,7 @@ function trackOf(events: readonly BattleEvent[], start: EventOf<'start'>, side: 
     if (event.side !== side) {
       if (event.type === 'hit') {
         hp.push([tick, event.hp])
-        hurts.push([tick, event.damage / maxHp])
+        hurts.push([tick, (event.damage * HULL) / maxHp])
         if (event.blocked) blocks.push(tick)
       } else if (event.type === 'evade' && event.reason === 'esquivou') dodges.push(tick)
       continue

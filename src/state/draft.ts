@@ -63,7 +63,7 @@ export function draftBuild(draft: Draft, items: readonly Item[]): RobotBuild | n
   for (const slot of WEAPON_SLOTS) {
     const item = itemOf(items, draft.slots[slot]?.weapon)
     const known = item && knownOf(item)
-    if (item && known?.kind === 'arma') weapons[slot] = { id: known.id, level: item.level, edition: item.edition }
+    if (item && known?.kind === 'arma') weapons[slot] = { id: known.id, level: item.level, edition: item.edition, ...(item.tune ? { tune: item.tune } : {}) }
   }
   return { name: draft.name, pilots, levels, parts, weapons }
 }

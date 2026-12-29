@@ -60,7 +60,7 @@ export function incomeOf(item: Pick<Item, 'kind' | 'ref' | 'level' | 'special' |
 
 export const incomeSum = (items: readonly Item[]) => items.reduce((sum, item) => sum + incomeOf(item), 0)
 
-/** Itens iguais no mesmo nível, com as brilhantes e as especiais à parte, mostrados em um cartão só. */
+/** Itens iguais no mesmo nível, com as brilhantes, as especiais e as armas afinadas à parte, mostrados em um cartão só. */
 export interface Stack {
   readonly key: string
   readonly items: readonly Item[]
@@ -81,7 +81,7 @@ export function stacksOf(items: readonly Item[], kind?: ItemKind): Stack[] {
   const groups = new Map<string, Item[]>()
   for (const item of items) {
     if ((kind && item.kind !== kind) || !knownOf(item)) continue
-    const key = `${item.kind}:${item.ref}:${item.level}:${item.edition ?? (item.special ? 'brilhante' : '')}`
+    const key = `${item.kind}:${item.ref}:${item.level}:${item.edition ?? (item.special ? 'brilhante' : '')}:${item.tune ?? 0}`
     const group = groups.get(key)
     if (group) group.push(item)
     else groups.set(key, [item])
@@ -89,7 +89,7 @@ export function stacksOf(items: readonly Item[], kind?: ItemKind): Stack[] {
   const rank = ({ level, edition }: Item) => (edition ? MAX_LEVEL + 1 + EDITION_IDS.indexOf(edition) : level)
   return [...groups]
     .flatMap(([key, group]) => (group[0] ? [{ key, items: group, top: group[0] }] : []))
-    .sort((a, b) => rank(b.top) - rank(a.top) || orderOf(a.top) - orderOf(b.top) || Number(b.top.special ?? false) - Number(a.top.special ?? false))
+    .sort((a, b) => rank(b.top) - rank(a.top) || orderOf(a.top) - orderOf(b.top) || (b.top.tune ?? 0) - (a.top.tune ?? 0) || Number(b.top.special ?? false) - Number(a.top.special ?? false))
 }
 
 export const isFree = (item: Item) => item.busy === null

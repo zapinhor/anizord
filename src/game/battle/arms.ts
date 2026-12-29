@@ -1,4 +1,4 @@
-import { BATTLE, RIVALRY } from '@/data/balance'
+import { BATTLE, HULL, RIVALRY } from '@/data/balance'
 import { worksToppled, type WeaponInfo, type WeaponMotion } from '@/data/weapons'
 import type { EvadeReason } from './events'
 import { addCurse, applyTimed, heal, strike, stun, topple } from './effects'
@@ -85,7 +85,7 @@ function rollEvasion(battle: Battle, fighter: Fighter, arm: ArmState): EvadeReas
 /** Ajuda ao próprio robô ou atrapalho no rival que não depende de acertar. */
 function support(battle: Battle, fighter: Fighter, { weapon }: ArmState): void {
   const { info, power, slot } = weapon
-  if (info.heal) heal(battle, fighter, slot, info.heal * power * fighter.profile.maxHp)
+  if (info.heal) heal(battle, fighter, slot, (info.heal * power * fighter.profile.maxHp) / HULL)
   if (info.guard) applyTimed(battle, fighter, 'guard', info.guard.amount * Math.min(1.3, power), info.guard.seconds)
   if (info.blind) applyTimed(battle, rivalOf(battle, fighter), 'blind', info.blind.amount * Math.min(1.5, power), info.blind.seconds)
 }

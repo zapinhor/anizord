@@ -28,6 +28,13 @@ describe('auditoria das lutas', () => {
     expect(checkFight({ ...row(weak, strong, seed), status: 'derrota' })).toBe('certa')
   })
 
+  it('confere o palpite pelo vencedor que o navegador disse', () => {
+    const seed = seedFor(weak, strong, 'b')
+    const guess = { ...row(weak, strong, seed), guess: true, winner: 'b' }
+    expect(checkFight(guess)).toBe('certa')
+    expect(checkFight({ ...guess, winner: 'a' })).toBe('falsa')
+  })
+
   it('separa o que não dá para refazer', () => {
     expect(checkFight({ ...row(a, b, 1), version: -1 })).toBe('outra-versao')
     expect(checkFight({ ...row(a, b, 1), robot_a: null })).toBe('robo-invalido')

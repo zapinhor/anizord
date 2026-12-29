@@ -4,7 +4,7 @@ import type { RarityId } from './rarities'
 /** Números gerais do jogo. Tempos em segundos, distâncias em metros da arena. */
 
 /** Suba a cada mudança que altere o resultado de uma luta com a mesma seed. */
-export const BATTLE_VERSION = 3
+export const BATTLE_VERSION = 4
 
 export const ENERGY = {
   base: 14,
@@ -31,9 +31,15 @@ export const SYNC = {
   totalChaos: { damage: 0.1, fusionRate: 0.25 },
 } as const
 
+/**
+ * Quantas vezes o casco aguenta mais que o número da peça. É o que dita a duração da luta.
+ * Cura, escudo e barra de fusão usam a mesma conta, para não mudar de peso junto com ela.
+ */
+export const HULL = 4.2
+
 export const BATTLE = {
   ticksPerSecond: 30,
-  maxSeconds: 30,
+  maxSeconds: 90,
   startGap: 8.4,
   arenaHalfWidth: 5,
   /** Os robôs nunca chegam mais perto do que isto. */
@@ -54,13 +60,13 @@ export const BATTLE = {
 } as const
 
 export const SHRINK = {
-  startSeconds: 12,
+  startSeconds: 50,
   /** Tempo que as paredes levam até o tamanho mínimo. */
-  closeSeconds: 6,
+  closeSeconds: 14,
   minHalfWidth: 0.5,
   /** Fração da vida máxima por pulso de quem está encostado na prensa: começa aqui e cresce a cada pulso. */
-  crush: 0.05,
-  crushStep: 0.035,
+  crush: 0.015,
+  crushStep: 0.004,
 } as const
 
 export const FUSION = {

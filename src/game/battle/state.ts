@@ -1,4 +1,4 @@
-import { BATTLE } from '@/data/balance'
+import { BATTLE, HULL } from '@/data/balance'
 import type { SlotId } from '@/data/slots'
 import type { WeaponInfo } from '@/data/weapons'
 import type { CombatProfile } from '../profile'
@@ -78,7 +78,7 @@ export function createFighter(side: Side, profile: CombatProfile): Fighter {
   return {
     side,
     profile,
-    arms: profile.weapons.map((weapon) => ({ weapon, clock: firstUse(weapon.info), pending: [], shield: (weapon.info.shield?.hp ?? 0) * weapon.power })),
+    arms: profile.weapons.map((weapon) => ({ weapon, clock: firstUse(weapon.info), pending: [], shield: (weapon.info.shield?.hp ?? 0) * weapon.power * HULL })),
     x: (side === 'a' ? -1 : 1) * (BATTLE.startGap / 2),
     v: 0,
     slide: { v: 0, untilTick: NEVER },
