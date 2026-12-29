@@ -32,11 +32,11 @@ export function FightLobby({ game, guest, mine, busy, onStart }: FightLobbyProps
     <div className="flex flex-col gap-4">
       {guest ? (
         <div className="grid items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
-          <Panel className="flex items-center gap-3">
+          <Panel className="flex flex-wrap items-center gap-3">
             <div className="halftone shrink-0 rounded-xl border-3 border-night">
               <RobotArt sets={setsOf(mine.parts)} weapons={mine.weapons} label="" className="w-28" />
             </div>
-            <div className="flex min-w-0 flex-col gap-2">
+            <div className="flex min-w-0 flex-1 basis-36 flex-col gap-2">
               <p className="leading-tight">
                 <span className="block text-soft">{t(FIGHT.yourMecha)}</span>
                 <span className="text-xl font-bold break-words">{game.robot.name}</span>
