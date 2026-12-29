@@ -1,0 +1,49 @@
+import { RARITY_IDS, type RarityId } from '@/data/rarities'
+
+/** De onde os itens saem: pacote de pilotos, caixa de peças ou itens que se fundem. */
+export type OpeningKind = 'pacote' | 'caixa' | 'fusao'
+
+export type Beat =
+  | { readonly at: number; readonly kind: 'cair' | 'carregar' | 'segurar' | 'romper' | 'sair' | 'fim' }
+  | { readonly at: number; readonly kind: 'virar'; readonly index: number }
+
+/** Milissegundos de cada momento. */
+export const LENGTH = {
+  cair: 480,
+  carregar: { pacote: 1050, caixa: 1050, fusao: 1500 },
+  /** Silêncio curto antes do estouro. É ele que dá o peso. */
+  segurar: 70,
+  romper: 420,
+  sair: 420,
+  sairCadaCarta: 90,
+  fim: 250,
+} as const
+
+/** Tempo que a cena espera em cada carta virada. */
+export const HOLD: Readonly<Record<RarityId, number>> = { comum: 430, raro: 560, epico: 950, lendario: 1500 }
+
+/** Da mais comum para a mais rara, sem mexer na ordem entre iguais. */
+export function byTension<T>(items: readonly T[], rarityOf: (item: T) => RarityId): T[] {
+  const order = (item: T) => RARITY_IDS.length - RARITY_IDS.indexOf(rarityOf(item))
+  return items.map((item, index) => ({ item, index })).sort((a, b) => order(a.item) - order(b.item) || a.index - b.index).map(({ item }) => item)
+}
+
+export function beatsOf(kind: OpeningKind, rarities: readonly RarityId[]): Beat[] {
+  const beats: Beat[] = []
+  let at = 0
+  const push = (name: 'cair' | 'carregar' | 'segurar' | 'romper' | 'sair', length: number) => {
+    beats.push({ at, kind: name })
+    at += length
+  }
+  push('cair', LENGTH.cair)
+  push('carregar', LENGTH.carregar[kind])
+  push('segurar', LENGTH.segurar)
+  push('romper', LENGTH.romper)
+  push('sair', LENGTH.sair + LENGTH.sairCadaCarta * rarities.length)
+  rarities.forEach((rarity, index) => {
+    beats.push({ at, kind: 'virar', index })
+    at += HOLD[rarity]
+  })
+  beats.push({ at: at + LENGTH.fim, kind: 'fim' })
+  return beats
+}

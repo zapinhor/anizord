@@ -13,6 +13,7 @@ import { setAlbums, universeAlbums, type Album } from '@/state/bonus'
 import { ClassIcon } from './class-icon'
 import { LevelPips } from './item-card'
 import { Medal } from './medal'
+import { AnimeBanner, PilotPhoto } from './pilot-photo'
 import { PartArt } from './robot-art'
 
 interface AlbumsProps {
@@ -88,7 +89,8 @@ export function UniverseList({ items, onOpen }: AlbumsProps) {
       <p className="text-soft">{t(ALBUM.grow)}</p>
       <ul className="grid gap-4 lg:grid-cols-2">
         {universeAlbums(items).map((album) => (
-          <li key={album.id} className="panel flex flex-col gap-3 p-4">
+          <li key={album.id} className="panel flex flex-col gap-3 overflow-hidden p-4">
+            {album.pilots[0] && <AnimeBanner src={album.pilots[0].animeImage} className="-mx-4 -mt-4 h-24 w-[calc(100%+2rem)] max-w-none border-b-3 border-night" />}
             <div className="flex items-center justify-between gap-3">
               <h2 className="font-display text-2xl leading-tight">{album.label}</h2>
               <Progress album={album} />
@@ -99,7 +101,7 @@ export function UniverseList({ items, onOpen }: AlbumsProps) {
                 return (
                   <li key={pilot.id} className="border-t-2 border-night">
                     <button type="button" onClick={() => onOpen({ kind: 'piloto', ref: String(pilot.id) })} className="flex min-h-11 w-full cursor-pointer items-center gap-3 py-1 text-left hover:bg-ink/40">
-                      <ClassIcon id={pilot.classId} className={`size-6 ${level > 0 ? 'text-cream' : 'text-line'}`} />
+                      <PilotPhoto pilot={pilot} className={`size-14 shrink-0 rounded-lg ${level > 0 ? '' : 'opacity-45 grayscale'}`} />
                       <span className={`flex-1 leading-tight font-bold ${level > 0 ? '' : 'text-soft'}`}>
                         {pilot.name} <span className="font-medium text-soft">{t(RARITIES[pilot.rarity].label)}</span>
                       </span>

@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { RULES } from '@/data/economy'
 import { COLLECTION } from '@/i18n/collection'
 import { AUCTIONS } from '@/i18n/market'
+import { PACKS } from '@/i18n/packs'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
@@ -158,6 +159,7 @@ function Auctions({ game }: { game: GameState }) {
                   { id: 'todos', label: t(COLLECTION.all) },
                   { id: 'piloto', label: t(COLLECTION.pilots) },
                   { id: 'peca', label: t(COLLECTION.parts) },
+                  { id: 'coringa', label: t(PACKS.joker) },
                 ]}
               />
             )}

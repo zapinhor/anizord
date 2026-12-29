@@ -1,0 +1,53 @@
+import type { ClassId } from './classes'
+import { PILOTS, type Pilot } from './pilots'
+import { PART_REFS, parsePartRef, SETS, type PartRef, type StatId } from './sets'
+import type { GameText } from './text'
+
+interface PackInfo {
+  readonly label: GameText
+  readonly text: GameText
+}
+
+export interface PilotPack extends PackInfo {
+  /** 'geral' ou o poder de quem sai. É o código que o banco recebe. */
+  readonly id: 'geral' | ClassId
+}
+
+/** Pacotes de pilotos: qualquer anime, com as mesmas chances de raridade. */
+export const PILOT_PACKS: readonly PilotPack[] = [
+  { id: 'geral', label: { pt: 'Pacote geral', en: 'General pack' }, text: { pt: 'Pode sair qualquer piloto do jogo.', en: 'Any pilot in the game can come out.' } },
+  { id: 'ataque', label: { pt: 'Ataque', en: 'Attack' }, text: { pt: 'Quem resolve no soco.', en: 'The ones who settle it with a punch.' } },
+  { id: 'resistencia', label: { pt: 'Defesa', en: 'Defense' }, text: { pt: 'Quem aguenta apanhar em pé.', en: 'The ones who take a beating standing up.' } },
+  { id: 'velocidade', label: { pt: 'Velocidade', en: 'Speed' }, text: { pt: 'Quem bate antes de você piscar.', en: 'The ones who hit before you blink.' } },
+  { id: 'laser', label: { pt: 'Laser', en: 'Laser' }, text: { pt: 'Quem acerta de longe.', en: 'The ones who hit from afar.' } },
+  { id: 'magia', label: { pt: 'Magia', en: 'Magic' }, text: { pt: 'Quem acerta a arena inteira.', en: 'The ones who hit the whole arena.' } },
+  { id: 'maldicao', label: { pt: 'Maldição', en: 'Curse' }, text: { pt: 'Quem machuca aos poucos.', en: 'The ones who hurt bit by bit.' } },
+  { id: 'cura', label: { pt: 'Cura', en: 'Healing' }, text: { pt: 'Quem remenda o robô no meio da briga.', en: 'The ones who patch the mecha mid-fight.' } },
+  { id: 'caos', label: { pt: 'Caos', en: 'Chaos' }, text: { pt: 'Nem eles sabem o que vai acontecer.', en: 'Not even they know what comes next.' } },
+]
+
+export const pilotsOfPack = (id: PilotPack['id']): readonly Pilot[] => (id === 'geral' ? PILOTS : PILOTS.filter(({ classId }) => classId === id))
+
+export interface PartPack extends PackInfo {
+  readonly id: 'geral' | 'ataque' | 'defesa' | 'velocidade'
+  /** Atributos que a peça precisa ter para sair daqui. Vazio aceita todas. */
+  readonly stats: readonly StatId[]
+}
+
+/** Caixas de peças: qualquer set que dê o atributo prometido. */
+export const PART_PACKS: readonly PartPack[] = [
+  { id: 'geral', stats: [], label: { pt: 'Caixa geral', en: 'General box' }, text: { pt: 'Pode sair qualquer peça do jogo.', en: 'Any part in the game can come out.' } },
+  { id: 'ataque', stats: ['damage'], label: { pt: 'Caixa de ataque', en: 'Attack box' }, text: { pt: 'Só peças que dão Força.', en: 'Only parts that give Power.' } },
+  { id: 'defesa', stats: ['hp'], label: { pt: 'Caixa de defesa', en: 'Defense box' }, text: { pt: 'Só peças que dão Casco.', en: 'Only parts that give Hull.' } },
+  { id: 'velocidade', stats: ['haste', 'dodge'], label: { pt: 'Caixa de velocidade', en: 'Speed box' }, text: { pt: 'Só peças que dão Ritmo ou Esquiva.', en: 'Only parts that give Tempo or Dodge.' } },
+]
+
+/** Peso de cada peça na caixa: os pontos que ela tem nos atributos prometidos. */
+export function partWeights({ stats }: PartPack): { ref: PartRef; weight: number }[] {
+  return PART_REFS.flatMap((ref) => {
+    const parsed = parsePartRef(ref)
+    if (!parsed) return []
+    const weight = stats.length === 0 ? 1 : stats.reduce((sum, stat) => sum + (SETS[parsed.setId].stats[stat] ?? 0), 0)
+    return weight > 0 ? [{ ref, weight }] : []
+  })
+}

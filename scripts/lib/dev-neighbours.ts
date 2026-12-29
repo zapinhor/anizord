@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto'
 import { SET_IDS } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
 import { PILOTS } from '@/data/pilots'
+import type { ItemKind } from '@/net/types'
 import type { LocalDb } from './local-db'
 
 /** Jogadores fictícios do servidor local, para testar trocas, leilões e ranking. */
@@ -13,8 +14,8 @@ export interface Neighbour {
   readonly items: readonly string[]
 }
 
-async function give(db: LocalDb, owner: string, kind: 'piloto' | 'peca', ref: string, level: number): Promise<string> {
-  const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, false) as id', [owner, kind, ref, level])
+async function give(db: LocalDb, owner: string, kind: ItemKind, ref: string, level: number, special = false): Promise<string> {
+  const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, false, $5) as id', [owner, kind, ref, level, special])
   const id = rows[0]?.id
   if (!id) throw new Error('item não criado')
   return id
@@ -50,13 +51,15 @@ export async function seedNeighbours(db: LocalDb): Promise<Neighbour[]> {
   return neighbours
 }
 
-/** Quem chega ganha moedas, itens repetidos para fundir e uma proposta de troca. */
+/** Quem chega ganha moedas, itens repetidos, uma especial e coringas para fundir, e uma proposta de troca. */
 export async function greet(db: LocalDb, neighbours: readonly Neighbour[], player: string, name: string): Promise<void> {
   await db.pg.query('update game.player set coins = $2, pending = 53 where id = $1', [player, COINS])
   const gift = await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'perfurador:bracoDireito', 1)
   await give(db, player, 'peca', 'farol:cabeca', 1)
   await give(db, player, 'peca', 'socorro:pernas', 1)
+  await give(db, player, 'piloto', String(PILOTS[0]?.id), 1, true)
+  for (let index = 0; index < 3; index++) await give(db, player, 'coringa', 'coringa', 1)
   const sender = neighbours[0]
   if (sender?.items[0]) await db.rpc(sender.id, 'create_offer', { p_player: name, p_give: [sender.items[0]], p_want: [gift] })
 }

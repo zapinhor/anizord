@@ -1,0 +1,79 @@
+'use client'
+
+import { drawOdds, EXTRA_COUNT, RULES } from '@/data/economy'
+import { partWeights, pilotsOfPack, type PartPack, type PilotPack } from '@/data/packs'
+import { RARITIES } from '@/data/rarities'
+import { parsePartRef } from '@/data/sets'
+import { SHOP } from '@/i18n/collection'
+import { PACKS } from '@/i18n/packs'
+import { useLang } from '@/i18n/use-lang'
+import type { Item } from '@/net/types'
+import { nameOf } from '@/state/items'
+import { Dialog } from './bits'
+import { percentOf } from './item-details'
+import { PilotPhoto } from './pilot-photo'
+import { PartArt } from './robot-art'
+
+const Chance = ({ value }: { value: number }) => <span className="font-bold tabular-nums">{percentOf(value)}%</span>
+const ROW = 'flex items-center gap-3 border-t-2 border-night py-1.5'
+const faded = (owned: boolean) => (owned ? '' : 'opacity-45 grayscale')
+
+const EXTRA_PERCENT = EXTRA_COUNT.reduce((sum, { count, percent }) => (count > 0 ? sum + percent : sum), 0)
+
+function ExtrasNote() {
+  const { t } = useLang()
+  return <p className="text-soft">{t(PACKS.extras, { base: RULES.cardsPerPack, percent: EXTRA_PERCENT, special: 100 - RULES.jokerPercent, joker: RULES.jokerPercent })}</p>
+}
+
+export function PilotOdds({ pack, items, onClose }: { pack: PilotPack; items: readonly Item[]; onClose: () => void }) {
+  const { t } = useLang()
+  const pilots = pilotsOfPack(pack.id)
+  const odds = drawOdds(pilots)
+  const owned = new Set(items.map(({ ref }) => ref))
+  const rows = [...pilots].sort((a, b) => b.cost - a.cost || b.favourites - a.favourites)
+  return (
+    <Dialog title={`${t(SHOP.oddsTitle)}: ${t(pack.label)}`} onClose={onClose}>
+      <ExtrasNote />
+      <p className="my-2">{t(SHOP.oddsNote)}</p>
+      <ul>
+        {rows.map((pilot) => (
+          <li key={pilot.id} className={ROW}>
+            <PilotPhoto pilot={pilot} className={`size-12 shrink-0 rounded-lg ${faded(owned.has(String(pilot.id)))}`} />
+            <span className="min-w-0 flex-1 leading-tight">
+              <span className="block font-bold">{pilot.name}</span>
+              <span className="text-soft">
+                {t(RARITIES[pilot.rarity].label)}, {pilot.animeLabel}
+              </span>
+            </span>
+            <Chance value={odds.get(pilot.id) ?? 0} />
+          </li>
+        ))}
+      </ul>
+    </Dialog>
+  )
+}
+
+export function PartOdds({ pack, items, onClose }: { pack: PartPack; items: readonly Item[]; onClose: () => void }) {
+  const { t } = useLang()
+  const owned = new Set(items.map(({ ref }) => ref))
+  const rows = partWeights(pack).sort((a, b) => b.weight - a.weight)
+  const total = rows.reduce((sum, { weight }) => sum + weight, 0)
+  return (
+    <Dialog title={`${t(SHOP.oddsTitle)}: ${t(pack.label)}`} onClose={onClose}>
+      <ExtrasNote />
+      <p className="my-2">{t(SHOP.partOddsNote)}</p>
+      <ul>
+        {rows.map(({ ref, weight }) => {
+          const part = parsePartRef(ref)
+          return (
+            <li key={ref} className={ROW}>
+              <span className={`halftone block w-14 shrink-0 overflow-hidden rounded-lg ${faded(owned.has(ref))}`}>{part && <PartArt set={part.setId} slot={part.slot} className="w-full" />}</span>
+              <span className="min-w-0 flex-1 leading-tight font-bold">{t(nameOf({ kind: 'peca', ref }))}</span>
+              <Chance value={weight / total} />
+            </li>
+          )
+        })}
+      </ul>
+    </Dialog>
+  )
+}

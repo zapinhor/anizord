@@ -15,8 +15,8 @@ import { knownOf, stacksOf } from '@/state/items'
 import { saveRobot } from '@/state/session'
 import { ErrorNote, Panel, Steps } from './bits'
 import { Button, LinkButton } from './button'
-import { ClassIcon } from './class-icon'
 import { ITEM_GRID, ItemCard } from './item-card'
+import { PilotPhoto } from './pilot-photo'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
 import { Tabs } from './tabs'
@@ -37,17 +37,17 @@ function SlotButton({ slot, draft, items, active, onClick }: { slot: SlotId; dra
       onClick={onClick}
       className={`flex min-h-16 cursor-pointer items-center gap-2 rounded-xl border-3 px-2 py-2 sm:gap-3 sm:px-3 text-left ${active ? 'border-energy bg-panel' : 'border-night bg-panel hover:border-line'}`}
     >
-      {pilot?.kind === 'piloto' && <ClassIcon id={pilot.pilot.classId} className="hidden size-7 text-gold sm:block" />}
+      <span className="relative shrink-0">
+        {pilot?.kind === 'piloto' && <PilotPhoto pilot={pilot.pilot} className="block h-20 w-15 rounded-lg" />}
+        {match && (match.power || match.slot) && (
+          <span className="absolute inset-x-0 bottom-0 rounded-b-lg bg-energy text-center text-sm leading-tight font-bold text-ink">+{(match.power ? 5 : 0) + (match.slot ? 5 : 0)}%</span>
+        )}
+      </span>
       <span className="min-w-0 flex-1">
         <span className="block text-sm text-soft">{t(SLOT_LABELS[slot])}</span>
-        <span className="block truncate leading-tight font-bold">{pilot?.kind === 'piloto' && pilot.pilot.name}</span>
+        <span className="line-clamp-2 leading-tight font-bold break-words">{pilot?.kind === 'piloto' && pilot.pilot.name}</span>
         <span className="block truncate text-sm leading-tight">{part?.kind === 'peca' && t(SETS[part.set].label)}</span>
       </span>
-      {match && (match.power || match.slot) && (
-        <span className="rounded-full bg-energy px-2 text-sm font-bold text-ink">
-          +{(match.power ? 5 : 0) + (match.slot ? 5 : 0)}%
-        </span>
-      )}
     </button>
   )
 }
@@ -75,7 +75,7 @@ function Workshop({ game }: { game: GameState }) {
 
   const options = stacksOf(usable, kind).filter(({ top }) => {
     const known = knownOf(top)
-    return known?.kind === 'piloto' || known?.slot === slot
+    return known?.kind === 'piloto' || (known?.kind === 'peca' && known.slot === slot)
   })
   const chosen = draft.slots[slot]?.[kind === 'piloto' ? 'pilot' : 'part']
   const save = () =>

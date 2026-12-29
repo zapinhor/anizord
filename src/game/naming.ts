@@ -10,7 +10,8 @@ export function syllablesOf(word: string): string[] {
 }
 
 function syllablesOfPilot(fullName: string): string[] {
-  const firstName = fullName.split(' ')[0] ?? fullName
+  // "J.D. Morrison" e "Jean-Pierre" viram só letras.
+  const firstName = (fullName.split(' ')[0] ?? fullName).normalize('NFD').replace(/[^a-z]/gi, '')
   const syllables = syllablesOf(firstName)
   return syllables.length > 0 ? syllables : [firstName.toLowerCase()]
 }

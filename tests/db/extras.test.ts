@@ -4,7 +4,7 @@ import { JOB_BY_ID, jobCoins } from '@/data/jobs'
 import { PILOTS } from '@/data/pilots'
 import { SLOT_IDS } from '@/data/slots'
 import { totalBonus } from '@/state/bonus'
-import { openDb, robotSlots, type ItemRow, type Player } from './helpers'
+import { isExtra, openDb, robotSlots, type ItemRow, type Player } from './helpers'
 
 interface Offer {
   id: string
@@ -108,10 +108,11 @@ describe('lista de desejos', () => {
 })
 
 describe('caixa do ciclo', () => {
-  it('começa com uma, ganha uma por ciclo até o limite e traz um piloto e uma peça', async () => {
+  it('começa com uma, ganha uma por ciclo até o limite e traz 3 pilotos e 2 peças ou mais', async () => {
     const ana = await game.player('CxAna')
     const { items } = await ana.call<{ items: ItemRow[] }>('open_cycle_box')
-    expect(items.map(({ kind, level, bound }) => [kind, level, bound])).toEqual([['piloto', 1, false], ['peca', 1, false]])
+    expect(items.filter((item) => !isExtra(item)).map(({ kind }) => kind)).toEqual(['piloto', 'piloto', 'piloto', 'peca', 'peca'])
+    expect(items.every(({ level, bound }) => level === 1 && !bound)).toBe(true)
     await expect(ana.call('open_cycle_box')).rejects.toThrow('sem-caixa')
     await game.advance(4)
     expect((await ana.state()).player.boxes).toBe(1)

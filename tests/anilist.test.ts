@@ -5,40 +5,47 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseAniListResponse } from '../scripts/lib/parse-anilist'
 import { DEFAULT_WAIT_SECONDS, MAX_ATTEMPTS, requestAniList } from '../scripts/lib/request-anilist'
 import { updatePilotsFile } from '../scripts/lib/update-pilots'
+import { ANIMES } from '@/data/animes'
 import fixture from './fixtures/anilist-response.json'
 
 const copy = () => structuredClone(fixture)
+const TOTAL = ANIMES.reduce((sum, { characters }) => sum + characters.length, 0)
 
 describe('leitura da resposta do AniList', () => {
-  it('lê os 70 pilotos, do mais para o menos favoritado', () => {
+  it('lê todos os pilotos da lista, do mais para o menos favoritado', () => {
     const pilots = parseAniListResponse(fixture)
-    expect(pilots).toHaveLength(70)
+    expect(pilots).toHaveLength(TOTAL)
     const favourites = pilots.map((pilot) => pilot.favourites)
     expect(favourites).toEqual([...favourites].sort((a, b) => b - a))
   })
 
-  it('guarda só os seis campos combinados', () => {
+  it('guarda só os campos combinados', () => {
     for (const pilot of parseAniListResponse(fixture)) {
       expect(Object.keys(pilot).sort()).toEqual(
-        ['animeId', 'animeName', 'favourites', 'id', 'name', 'siteUrl'],
+        ['animeId', 'animeImage', 'animeName', 'favourites', 'id', 'image', 'name', 'siteUrl'],
       )
     }
   })
 
-  it('mantém só um registro quando o personagem vem em dois animes', () => {
-    const body = copy()
-    const [first, second] = body.data.Page.media
-    second!.characters.edges[0] = structuredClone(first!.characters.edges[0]!)
-    const pilots = parseAniListResponse(body)
-    expect(pilots).toHaveLength(69)
-    const repeated = pilots.filter((pilot) => pilot.id === first!.characters.edges[0]!.node.id)
-    expect(repeated.map((pilot) => pilot.animeId)).toEqual([first!.id])
+  it('mantém só um registro quando o personagem está em dois animes', () => {
+    const [first, second] = ANIMES
+    const animes = [first!, { ...second!, characters: [first!.characters[0]!, ...second!.characters] }]
+    const pilots = parseAniListResponse(fixture, animes)
+    expect(pilots).toHaveLength(first!.characters.length + second!.characters.length)
+    expect(pilots.filter(({ id }) => id === first!.characters[0]).map(({ animeId }) => animeId)).toEqual([first!.id])
   })
 
   it('usa o título romaji quando não há título em inglês', () => {
     const body = copy()
     Object.assign(body.data.Page.media[0]!.title, { english: null })
     expect(parseAniListResponse(body).some((pilot) => pilot.animeName === 'NARUTO')).toBe(true)
+  })
+
+  it('usa a capa quando a obra não tem banner', () => {
+    const body = copy()
+    const media = body.data.Page.media[0]!
+    Object.assign(media, { bannerImage: null })
+    expect(parseAniListResponse(body).find((pilot) => pilot.animeId === media.id)?.animeImage).toBe(media.coverImage.extraLarge)
   })
 
   it('recusa o campo "errors" mesmo com dados junto', () => {
@@ -48,10 +55,11 @@ describe('leitura da resposta do AniList', () => {
 
   it.each([
     ['anime ausente', (b: typeof fixture) => b.data.Page.media.pop()],
-    ['personagens a menos', (b: typeof fixture) => b.data.Page.media[0]!.characters.edges.pop()],
-    ['personagem escolhido ausente', (b: typeof fixture) => b.data.chosen.characters.pop()],
-    ['nome vazio', (b: typeof fixture) => (b.data.Page.media[0]!.characters.edges[0]!.node.name.full = '')],
-    ['link de outro site', (b: typeof fixture) => (b.data.Page.media[0]!.characters.edges[0]!.node.siteUrl = 'javascript:alert(1)')],
+    ['personagem ausente', (b: typeof fixture) => b.data.characters1.characters.pop()],
+    ['nome vazio', (b: typeof fixture) => (b.data.characters1.characters[0]!.name.full = '')],
+    ['link de outro site', (b: typeof fixture) => (b.data.characters1.characters[0]!.siteUrl = 'javascript:alert(1)')],
+    ['imagem de outro site', (b: typeof fixture) => (b.data.characters1.characters[0]!.image.large = 'https://exemplo.com/a.png')],
+    ['personagem sem imagem', (b: typeof fixture) => (b.data.characters1.characters[0]!.image.large = 'https://s4.anilist.co/file/anilistcdn/character/large/default.jpg')],
   ])('recusa resposta com %s', (_label, damage) => {
     const body = copy()
     damage(body)
@@ -110,7 +118,7 @@ describe('gravação do pilots.json', () => {
 
   it('grava a lista nova', async () => {
     await updatePilotsFile(file, async () => fixture)
-    expect(JSON.parse(await readFile(file, 'utf8'))).toHaveLength(70)
+    expect(JSON.parse(await readFile(file, 'utf8'))).toHaveLength(TOTAL)
     expect(await readdir(folder)).toEqual(['pilots.json'])
   })
 

@@ -10,11 +10,22 @@ export const RULES = {
   cycleSeconds: 4 * 60 * 60,
   /** Ciclos que se acumulam sem o jogador entrar. */
   maxCycles: 6,
-  startCoins: 400,
-  universePrice: 400,
-  mixedBoxPrice: 200,
-  setBoxPrice: 420,
-  partsPerBox: 3,
+  /** Dá para abrir um pacote geral logo de cara. */
+  startCoins: 700,
+  /** Pacote de pilotos: geral e de um poder só. */
+  pilotPackPrice: 700,
+  powerPackPrice: 900,
+  /** Caixa de peças: geral e de um atributo só. */
+  partPackPrice: 400,
+  statPackPrice: 520,
+  /** Cartas que todo pacote e toda caixa trazem. As extras vêm além destas. */
+  cardsPerPack: 5,
+  /** Caixa grátis do ciclo: as outras cartas, até completar, são peças. */
+  pilotsPerCycleBox: 3,
+  /** Chance de uma carta extra ser coringa, em %. As outras são especiais. */
+  jokerPercent: 30,
+  /** Quantas vezes a carta especial rende mais que a comum. */
+  specialIncome: 2,
   winCoins: 18,
   loseCoins: 6,
   /** Lutas de ranking que pagam moedas em cada ciclo. */
@@ -40,15 +51,14 @@ export const RULES = {
 
 export const AUCTION_HOURS = [4, 12, 24] as const
 
-/** Chance relativa de cada raridade dentro de um universo. */
-export const RARITY_WEIGHT: Readonly<Record<RarityId, number>> = { comum: 100, raro: 45, epico: 18, lendario: 6 }
+/** Chance de cada raridade em cada carta de pacote, em %. */
+export const RARITY_WEIGHT: Readonly<Record<RarityId, number>> = { comum: 60, raro: 27, epico: 10, lendario: 3 }
 
-/** Quantos personagens vêm em um universo, com a chance em %. */
-export const UNIVERSE_COUNT = [
-  { count: 2, percent: 45 },
-  { count: 3, percent: 35 },
-  { count: 4, percent: 15 },
-  { count: 5, percent: 5 },
+/** Quantas cartas extras vêm além das 5, com a chance em %. */
+export const EXTRA_COUNT = [
+  { count: 0, percent: 60 },
+  { count: 1, percent: 30 },
+  { count: 2, percent: 10 },
 ] as const
 
 /**
@@ -69,10 +79,12 @@ export function partIncome(level: number): number {
 
 export const LEVELS: readonly number[] = Array.from({ length: MAX_LEVEL }, (_, index) => index + 1)
 
-/** Chance de cada piloto sair em um sorteio entre os da lista, de 0 a 1. */
+/** Chance de cada piloto sair em um sorteio entre os da lista, de 0 a 1. A raridade sai antes do piloto. */
 export function drawOdds(pilots: readonly Pilot[]): Map<number, number> {
-  const total = pilots.reduce((sum, pilot) => sum + RARITY_WEIGHT[pilot.rarity], 0)
-  return new Map(pilots.map((pilot) => [pilot.id, RARITY_WEIGHT[pilot.rarity] / total]))
+  const amount = new Map<RarityId, number>()
+  for (const { rarity } of pilots) amount.set(rarity, (amount.get(rarity) ?? 0) + 1)
+  const total = [...amount.keys()].reduce((sum, rarity) => sum + RARITY_WEIGHT[rarity], 0)
+  return new Map(pilots.map(({ id, rarity }) => [id, RARITY_WEIGHT[rarity] / total / (amount.get(rarity) ?? 1)]))
 }
 
 export function campaignCoins(stage: number): number {

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest'
+import { ENERGY } from '@/data/balance'
+import { RARITIES } from '@/data/rarities'
+import { SLOT_IDS } from '@/data/slots'
 import { autoName, fusionName, syllablesOf } from '@/game/naming'
 import { buildProfile } from '@/game/profile'
 import { randomBuild } from '@/game/random-build'
@@ -27,13 +30,15 @@ describe('gerador com seed', () => {
 
 describe('limite de energia', () => {
   it('não cobra o tronco e soma o bônus dele ao limite', () => {
-    // Tronco Comum (+2); cabeça 3, braços 2 e 2, pernas 3.
-    expect(energyUse(crew('rukia', 'nanami', 'sasuke', 'law', 'midoriya'))).toEqual({ cost: 10, limit: 16, fits: true })
+    const team = crew('rukia', 'nanami', 'sasuke', 'law', 'midoriya')
+    const cost = SLOT_IDS.filter((slot) => slot !== 'tronco').reduce((sum, slot) => sum + RARITIES[team[slot].rarity].cost, 0)
+    const limit = ENERGY.base + ENERGY.torsoBonus[team.tronco.rarity]
+    expect(energyUse(team)).toEqual({ cost, limit, fits: true })
   })
 
   it.each([
-    ['comum', 'gohan', 16],
-    ['raro', 'trunks', 17],
+    ['comum', 'lee', 16],
+    ['raro', 'gohan', 17],
     ['épico', 'joutarou', 18],
     ['lendário', 'usagi', 19],
   ] as const)('tronco %s dá o limite certo', (_rarity, torso, limit) => {
@@ -41,15 +46,15 @@ describe('limite de energia', () => {
   })
 
   it('aceita o custo igual ao limite e bloqueia um ponto acima', () => {
-    // Limite 16: 6 + 6 + 2 + 2 passa, 6 + 6 + 3 + 2 não.
-    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'law', 'sanji'))).toEqual([])
-    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'gon', 'sanji'))).toEqual([
-      { code: 'energia-excedida', cost: 17, limit: 16 },
+    // Limite 17: 6 + 6 + 3 + 2 passa, 6 + 6 + 3 + 3 não.
+    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'law', 'lee'))).toEqual([])
+    expect(checkBuild(build('gojou', 'gohan', 'luffy', 'law', 'sanji'))).toEqual([
+      { code: 'energia-excedida', cost: 18, limit: 17 },
     ])
   })
 
   it('aponta piloto repetido e desconhecido', () => {
-    expect(checkBuild(build('goku', 'gohan', 'goku', 'law', 'sanji'))).toEqual([
+    expect(checkBuild(build('goku', 'gohan', 'goku', 'law', 'lee'))).toEqual([
       { code: 'piloto-repetido', slot: 'bracoDireito' },
     ])
     const base = build('goku', 'gohan', 'sasuke', 'law', 'sanji')

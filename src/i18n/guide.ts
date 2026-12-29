@@ -25,8 +25,8 @@ export const GUIDE: readonly { readonly title: GameText; readonly cards: readonl
     cards: [
       { id: 'robo', title: { pt: 'Um robô, cinco pilotos', en: 'One mecha, five pilots' }, text: { pt: 'Cabeça, tronco, dois braços e pernas. Cada parte leva uma peça e um piloto.', en: 'Head, torso, two arms and legs. Each takes one part and one pilot.' } },
       { id: 'ciclo', title: { pt: 'Moedas a cada {hours} horas', en: 'Coins every {hours} hours' }, text: { pt: 'Cada carta rende pela melhor cópia que você tem. Guarda até {cycles} ciclos enquanto você está fora.', en: 'Each card earns through your best copy. Up to {cycles} cycles are stored while you are away.' } },
-      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com um piloto e uma peça.', en: 'Each cycle also brings a box with one pilot and one part.' } },
-      { id: 'loja', title: { pt: 'Universos e caixas', en: 'Universes and boxes' }, text: { pt: 'Um universo traz de 2 a 5 pilotos do mesmo anime. Uma caixa de peças traz 3 diferentes.', en: 'A universe gives 2 to 5 pilots from one anime. A part box gives 3 different parts.' } },
+      { id: 'caixa', title: { pt: 'Caixa grátis', en: 'Free box' }, text: { pt: 'Cada ciclo também traz uma caixa com {cards} cartas ou mais, entre pilotos e peças.', en: 'Each cycle also brings a box with {cards} cards or more, pilots and parts.' } },
+      { id: 'loja', title: { pt: 'Pacotes e caixas', en: 'Packs and boxes' }, text: { pt: 'Trazem {cards} cartas ou mais, sorteadas entre todas ou só de um tipo. As extras são especiais, que rendem o dobro, ou coringas, que valem como cópia na fusão.', en: 'They give {cards} cards or more, drawn from everything or from one type. Extras are specials, which earn double, or jokers, which count as a copy when fusing.' } },
     ],
   },
   {
@@ -75,13 +75,13 @@ export const ABOUT = {
   },
   fanTitle: { pt: 'Projeto de fã', en: 'Fan project' },
   fan: {
-    pt: 'Não tem ligação com autores, estúdios, editoras ou donos das obras citadas. Nomes de personagens e de obras pertencem aos seus donos. O jogo não usa imagens dos personagens: cada piloto aparece só pelo nome e pelo símbolo do poder.',
-    en: 'It has no connection to the authors, studios, publishers or owners of the works mentioned. Character and work names belong to their owners. The game uses no character images: each pilot appears only by name and power symbol.',
+    pt: 'Não tem ligação com autores, estúdios, editoras ou donos das obras citadas. Nomes e imagens de personagens e de obras pertencem aos seus donos.',
+    en: 'It has no connection to the authors, studios, publishers or owners of the works mentioned. Names and images of characters and works belong to their owners.',
   },
   dataTitle: { pt: 'De onde vêm os dados', en: 'Where the data comes from' },
   data: {
-    pt: 'Nomes, obras e número de favoritos vêm do AniList. O jogo guarda uma cópia, e seu navegador não consulta o AniList enquanto você joga.',
-    en: 'Names, works and favorite counts come from AniList. The game keeps a copy, and your browser does not contact AniList while you play.',
+    pt: 'Nomes, obras e número de favoritos vêm do AniList. O jogo guarda uma cópia desses dados. As imagens dos personagens e das obras não ficam no jogo: seu navegador as carrega direto do servidor do AniList.',
+    en: 'Names, works and favorite counts come from AniList. The game keeps a copy of that data. Images of characters and works are not stored in the game: your browser loads them straight from the AniList server.',
   },
   anilist: { pt: 'Abrir o AniList', en: 'Open AniList' },
   artTitle: { pt: 'Desenhos', en: 'Artwork' },

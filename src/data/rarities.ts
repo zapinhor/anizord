@@ -13,8 +13,8 @@ export interface RarityInfo {
 
 export const RARITIES: Readonly<Record<RarityId, RarityInfo>> = {
   lendario: { label: { pt: 'Lendário', en: 'Legendary' }, cost: 6, lastRank: 1 },
-  epico: { label: { pt: 'Épico', en: 'Epic' }, cost: 4, lastRank: 2 },
-  raro: { label: { pt: 'Raro', en: 'Rare' }, cost: 3, lastRank: 3 },
+  epico: { label: { pt: 'Épico', en: 'Epic' }, cost: 4, lastRank: 3 },
+  raro: { label: { pt: 'Raro', en: 'Rare' }, cost: 3, lastRank: 6 },
   comum: { label: { pt: 'Comum', en: 'Common' }, cost: 2, lastRank: Number.POSITIVE_INFINITY },
 }
 

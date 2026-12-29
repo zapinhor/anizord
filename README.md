@@ -2,7 +2,7 @@
 
 Jogo de navegador em que cinco pilotos de anime viram as peças de um robô mecha, e os robôs lutam sozinhos.
 
-Projeto de fã, gratuito e sem ligação com os donos das obras. Os dados dos personagens vêm do [AniList](https://anilist.co). O jogo não usa imagens dos personagens.
+Projeto de fã, gratuito e sem ligação com os donos das obras. Os dados dos personagens vêm do [AniList](https://anilist.co). As imagens dos personagens e das obras são carregadas direto do servidor do AniList e não ficam neste repositório.
 
 **English:** a browser game where five anime pilots become the parts of a mecha, and the mechas fight on their own. Free fan project, not affiliated with the owners of the works. The game runs in Portuguese and English.
 

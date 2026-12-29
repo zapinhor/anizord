@@ -5,8 +5,8 @@ import { openDb } from './helpers'
 
 const PLAYER_FUNCTIONS = [
   'answer_offer', 'cancel_auction', 'cancel_gig', 'cancel_offer', 'claim_cycle', 'counter_offer', 'create_auction', 'create_offer',
-  'finish_fight', 'finish_gig', 'fuse', 'get_card', 'get_market', 'get_offers', 'get_ranking', 'get_state', 'open_box',
-  'open_cycle_box', 'open_universe', 'place_bid', 'save_robot', 'set_lock', 'set_wish', 'start_fight', 'start_game', 'start_gig',
+  'finish_fight', 'finish_gig', 'fuse', 'get_card', 'get_market', 'get_offers', 'get_ranking', 'get_state', 'open_cycle_box',
+  'open_part_pack', 'open_pilot_pack', 'place_bid', 'save_robot', 'set_lock', 'set_wish', 'start_fight', 'start_game', 'start_gig',
   'view_player',
 ]
 
@@ -56,7 +56,7 @@ describe('permissões do banco', () => {
     const stranger = '00000000-0000-4000-8000-000000000001'
     expect(await game.db.rpc(stranger, 'get_state')).toBeNull()
     await expect(game.db.rpc(stranger, 'claim_cycle')).rejects.toThrow('sem-jogador')
-    await expect(game.db.rpc(stranger, 'open_box', { p_set: null })).rejects.toThrow('sem-jogador')
+    await expect(game.db.rpc(stranger, 'open_part_pack', { p_pack: 'geral' })).rejects.toThrow('sem-jogador')
   })
 })
 

@@ -4,559 +4,1649 @@
     "name": "Satoru Gojou",
     "favourites": 36417,
     "siteUrl": "https://anilist.co/character/127691",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b127691-9zqh1xpIubn7.png",
     "animeId": 113415,
-    "animeName": "JUJUTSU KAISEN"
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 27,
     "name": "Killua Zoldyck",
     "favourites": 31852,
     "siteUrl": "https://anilist.co/character/27",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b27-Z5O02kQUydpT.jpg",
     "animeId": 11061,
-    "animeName": "Hunter x Hunter (2011)"
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 40,
     "name": "Luffy Monkey",
     "favourites": 29079,
     "siteUrl": "https://anilist.co/character/40",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b40-MNypXsxSRb1R.png",
     "animeId": 21,
-    "animeName": "ONE PIECE"
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 62,
     "name": "Zoro Roronoa",
     "favourites": 22881,
     "siteUrl": "https://anilist.co/character/62",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b62-S7oAeA9WInjV.png",
     "animeId": 21,
-    "animeName": "ONE PIECE"
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 127212,
     "name": "Yuuji Itadori",
     "favourites": 19412,
     "siteUrl": "https://anilist.co/character/127212",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b127212-FVm2tD0erQ5B.png",
     "animeId": 113415,
-    "animeName": "JUJUTSU KAISEN"
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 14,
     "name": "Itachi Uchiha",
     "favourites": 19403,
     "siteUrl": "https://anilist.co/character/14",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b14-9Kb1E5oel1ke.png",
     "animeId": 20,
-    "animeName": "Naruto"
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 28,
     "name": "Kurapika",
     "favourites": 19401,
     "siteUrl": "https://anilist.co/character/28",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b28-ivA7UGnfE40a.png",
     "animeId": 11061,
-    "animeName": "Hunter x Hunter (2011)"
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 85,
     "name": "Kakashi Hatake",
     "favourites": 18827,
     "siteUrl": "https://anilist.co/character/85",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b85-mkVBh2yjxjmx.png",
     "animeId": 20,
-    "animeName": "Naruto"
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 126071,
     "name": "Tanjirou Kamado",
     "favourites": 16612,
     "siteUrl": "https://anilist.co/character/126071",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b126071-BTNEc1nRIv68.png",
     "animeId": 101922,
-    "animeName": "Demon Slayer: Kimetsu no Yaiba"
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 17,
     "name": "Naruto Uzumaki",
     "favourites": 16540,
     "siteUrl": "https://anilist.co/character/17",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b17-phjcWCkRuIhu.png",
     "animeId": 20,
-    "animeName": "Naruto"
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 89220,
     "name": "Shouto Todoroki",
     "favourites": 16179,
     "siteUrl": "https://anilist.co/character/89220",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89220-KNBwaVFAR8FD.png",
     "animeId": 21459,
-    "animeName": "My Hero Academia"
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
   },
   {
     "id": 126635,
     "name": "Megumi Fushiguro",
     "favourites": 16169,
     "siteUrl": "https://anilist.co/character/126635",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b126635-L0y3I92JSUkN.png",
     "animeId": 113415,
-    "animeName": "JUJUTSU KAISEN"
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 6356,
     "name": "Joseph Joestar",
     "favourites": 15918,
     "siteUrl": "https://anilist.co/character/6356",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6356-RImEfUfHpC58.png",
     "animeId": 14719,
-    "animeName": "JoJo's Bizarre Adventure (TV)"
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
   },
   {
     "id": 88892,
     "name": "Katsuki Bakugou",
     "favourites": 15795,
     "siteUrl": "https://anilist.co/character/88892",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b88892-bdOha3lNcaN6.png",
     "animeId": 21459,
-    "animeName": "My Hero Academia"
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
   },
   {
     "id": 30,
     "name": "Gon Freecss",
     "favourites": 13950,
     "siteUrl": "https://anilist.co/character/30",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b30-lyFExKyDhefc.jpg",
     "animeId": 11061,
-    "animeName": "Hunter x Hunter (2011)"
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 73935,
     "name": "Saitama",
     "favourites": 13622,
     "siteUrl": "https://anilist.co/character/73935",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b73935-ON5d0mAcrItd.jpg",
     "animeId": 21087,
-    "animeName": "One-Punch Man"
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 127518,
     "name": "Nezuko Kamado",
     "favourites": 13619,
     "siteUrl": "https://anilist.co/character/127518",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b127518-NRlq1CQ1v1ro.png",
     "animeId": 101922,
-    "animeName": "Demon Slayer: Kimetsu no Yaiba"
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 5,
     "name": "Ichigo Kurosaki",
     "favourites": 13561,
     "siteUrl": "https://anilist.co/character/5",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b5-a7bkJgjhhigE.png",
     "animeId": 269,
-    "animeName": "Bleach"
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
   },
   {
     "id": 89028,
     "name": "Izuku Midoriya",
     "favourites": 13434,
     "siteUrl": "https://anilist.co/character/89028",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89028-8w1I9o1ISHMg.png",
     "animeId": 21459,
-    "animeName": "My Hero Academia"
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
   },
   {
     "id": 129130,
     "name": "Inosuke Hashibira",
     "favourites": 13433,
     "siteUrl": "https://anilist.co/character/129130",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n129130-SJC0Kn1DU39E.jpg",
     "animeId": 101922,
-    "animeName": "Demon Slayer: Kimetsu no Yaiba"
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 4003,
     "name": "Joutarou Kuujou",
     "favourites": 12979,
     "siteUrl": "https://anilist.co/character/4003",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b4003-gWDSEGbeOAll.png",
     "animeId": 14719,
-    "animeName": "JoJo's Bizarre Adventure (TV)"
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
   },
   {
     "id": 133704,
     "name": "Kento Nanami",
     "favourites": 12917,
     "siteUrl": "https://anilist.co/character/133704",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133704-8wLTGjc234q2.png",
     "animeId": 113415,
-    "animeName": "JUJUTSU KAISEN"
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 31,
     "name": "Hisoka Morow",
     "favourites": 12753,
     "siteUrl": "https://anilist.co/character/31",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b31-FZckOuu7L1un.png",
     "animeId": 11061,
-    "animeName": "Hunter x Hunter (2011)"
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 129131,
     "name": "Zenitsu Agatsuma",
     "favourites": 12514,
     "siteUrl": "https://anilist.co/character/129131",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b129131-FZrQ7lSlxmEr.png",
     "animeId": 101922,
-    "animeName": "Demon Slayer: Kimetsu no Yaiba"
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 61,
     "name": "Robin Nico",
     "favourites": 12461,
     "siteUrl": "https://anilist.co/character/61",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b61-ywXUyyocEEqt.png",
     "animeId": 21,
-    "animeName": "ONE PIECE"
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 133700,
     "name": "Nobara Kugisaki",
     "favourites": 12421,
     "siteUrl": "https://anilist.co/character/133700",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133700-f6sOO3TcgLV6.png",
     "animeId": 113415,
-    "animeName": "JUJUTSU KAISEN"
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 305,
     "name": "Sanji",
     "favourites": 12369,
     "siteUrl": "https://anilist.co/character/305",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png",
     "animeId": 21,
-    "animeName": "ONE PIECE"
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 134167,
+    "name": "Maki Zenin",
+    "favourites": 12218,
+    "siteUrl": "https://anilist.co/character/134167",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b134167-5TCytk45YByD.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 13,
     "name": "Sasuke Uchiha",
     "favourites": 12061,
     "siteUrl": "https://anilist.co/character/13",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13-SISLEw1oAD7a.png",
     "animeId": 20,
-    "animeName": "Naruto"
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 130050,
     "name": "Giyuu Tomioka",
     "favourites": 11567,
     "siteUrl": "https://anilist.co/character/130050",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b130050-qsLThJs5VIbz.png",
     "animeId": 101922,
-    "animeName": "Demon Slayer: Kimetsu no Yaiba"
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
+  },
+  {
+    "id": 129571,
+    "name": "Yuuta Okkotsu",
+    "favourites": 11189,
+    "siteUrl": "https://anilist.co/character/129571",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b129571-GHJk7gviHOOw.jpg",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
+  },
+  {
+    "id": 133701,
+    "name": "Sukuna",
+    "favourites": 10990,
+    "siteUrl": "https://anilist.co/character/133701",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133701-rCQuDpHr3UZL.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
+  },
+  {
+    "id": 129133,
+    "name": "Kyoujurou Rengoku",
+    "favourites": 10621,
+    "siteUrl": "https://anilist.co/character/129133",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b129133-VlTPowwt68rJ.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 246,
     "name": "Gokuu Son",
     "favourites": 8981,
     "siteUrl": "https://anilist.co/character/246",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/246-wsRRr6z1kii8.png",
     "animeId": 813,
-    "animeName": "Dragon Ball Z"
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 157115,
+    "name": "Toge Inumaki",
+    "favourites": 8951,
+    "siteUrl": "https://anilist.co/character/157115",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b157115-kdhRYQdVhH95.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
+  },
+  {
+    "id": 136070,
+    "name": "Shinobu Kochou",
+    "favourites": 8868,
+    "siteUrl": "https://anilist.co/character/136070",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b136070-MC9LLxJsHyHE.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 58,
     "name": "Chrollo Lucilfer",
     "favourites": 8755,
     "siteUrl": "https://anilist.co/character/58",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b58-USOmsz3nursi.jpg",
     "animeId": 11061,
-    "animeName": "Hunter x Hunter (2011)"
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 4004,
     "name": "Dio Brando",
     "favourites": 8693,
     "siteUrl": "https://anilist.co/character/4004",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b4004-w0OtWuvjhftG.png",
     "animeId": 14719,
-    "animeName": "JoJo's Bizarre Adventure (TV)"
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 23277,
+    "name": "Meruem",
+    "favourites": 8661,
+    "siteUrl": "https://anilist.co/character/23277",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b23277-EYmIxzL64Mji.png",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 13767,
     "name": "Law Trafalgar",
     "favourites": 8625,
     "siteUrl": "https://anilist.co/character/13767",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13767-U604OJN9dxCn.jpg",
     "animeId": 21,
-    "animeName": "ONE PIECE"
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 81929,
     "name": "Tatsumaki",
     "favourites": 8426,
     "siteUrl": "https://anilist.co/character/81929",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b81929-WPVp2LQoWgkc.png",
     "animeId": 21087,
-    "animeName": "One-Punch Man"
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 89225,
     "name": "Shouta Aizawa",
     "favourites": 8347,
     "siteUrl": "https://anilist.co/character/89225",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89225-XBgvUhI9naVI.png",
     "animeId": 21459,
-    "animeName": "My Hero Academia"
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 723,
+    "name": "Nami",
+    "favourites": 8299,
+    "siteUrl": "https://anilist.co/character/723",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b723-vp5hPptgnNEC.png",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 13085,
     "name": "Jousuke Higashikata",
     "favourites": 8108,
     "siteUrl": "https://anilist.co/character/13085",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13085-CkmgXL7SSLxL.jpg",
     "animeId": 14719,
-    "animeName": "JoJo's Bizarre Adventure (TV)"
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 12055,
+    "name": "Yoshikage Kira",
+    "favourites": 7981,
+    "siteUrl": "https://anilist.co/character/12055",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b12055-eCEkIVV4qoCu.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 133699,
+    "name": "Suguru Getou",
+    "favourites": 7865,
+    "siteUrl": "https://anilist.co/character/133699",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b133699-FCnXaISgazAi.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 2007,
     "name": "Shikamaru Nara",
     "favourites": 7770,
     "siteUrl": "https://anilist.co/character/2007",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2007-QaesJlIZDifj.jpg",
     "animeId": 20,
-    "animeName": "Naruto"
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 210,
     "name": "Kisuke Urahara",
     "favourites": 7679,
     "siteUrl": "https://anilist.co/character/210",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b210-mw01NrQfRjzT.png",
     "animeId": 269,
-    "animeName": "Bleach"
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 11222,
+    "name": "Jolyne Kuujou",
+    "favourites": 7568,
+    "siteUrl": "https://anilist.co/character/11222",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b11222-Se9QoJHDSeYY.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 136071,
+    "name": "Tengen Uzui",
+    "favourites": 7384,
+    "siteUrl": "https://anilist.co/character/136071",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b136071-99Kexnnn2PiV.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
   },
   {
     "id": 6,
     "name": "Rukia Kuchiki",
     "favourites": 7142,
     "siteUrl": "https://anilist.co/character/6",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6-25WoBeWMZXBc.png",
     "animeId": 269,
-    "animeName": "Bleach"
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 309,
+    "name": "Chopper Tony Tony",
+    "favourites": 7044,
+    "siteUrl": "https://anilist.co/character/309",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b309-H64NhbJ2ywIQ.jpg",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 137975,
+    "name": "Aoi Toudou",
+    "favourites": 6845,
+    "siteUrl": "https://anilist.co/character/137975",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b137975-6TH7PiLWJaqy.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 913,
     "name": "Vegeta",
     "favourites": 6768,
     "siteUrl": "https://anilist.co/character/913",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b913-NIFkKazWM8VO.png",
     "animeId": 813,
-    "animeName": "Dragon Ball Z"
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 1662,
+    "name": "Gaara",
+    "favourites": 6761,
+    "siteUrl": "https://anilist.co/character/1662",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1662-4E5J0LX9jZKZ.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 2072,
+    "name": "Ace Portgas",
+    "favourites": 6699,
+    "siteUrl": "https://anilist.co/character/2072",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2072-Lc6jEdsueJUK.jpg",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
   },
   {
     "id": 1086,
     "name": "Sousuke Aizen",
     "favourites": 6696,
     "siteUrl": "https://anilist.co/character/1086",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1086-qR9218BjZTC0.png",
     "animeId": 269,
-    "animeName": "Bleach"
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
   },
   {
     "id": 908,
     "name": "Yoruichi Shihouin",
     "favourites": 6643,
     "siteUrl": "https://anilist.co/character/908",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b908-JSYUkJLCw1f0.png",
     "animeId": 269,
-    "animeName": "Bleach"
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
   },
   {
     "id": 89224,
     "name": "Toshinori Yagi",
     "favourites": 6591,
     "siteUrl": "https://anilist.co/character/89224",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89224-K6KEuQAuYKzq.jpg",
     "animeId": 21459,
-    "animeName": "My Hero Academia"
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 12659,
+    "name": "Rohan Kishibe",
+    "favourites": 6346,
+    "siteUrl": "https://anilist.co/character/12659",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b12659-hgT3g7q7oHnU.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 157116,
+    "name": "Chousou",
+    "favourites": 6303,
+    "siteUrl": "https://anilist.co/character/157116",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b157116-2jYQf3y8NeTZ.png",
+    "animeId": 113415,
+    "animeName": "JUJUTSU KAISEN",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
   },
   {
     "id": 10529,
     "name": "Giorno Giovanna",
     "favourites": 6282,
     "siteUrl": "https://anilist.co/character/10529",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b10529-AloL8jjZwjsg.png",
     "animeId": 14719,
-    "animeName": "JoJo's Bizarre Adventure (TV)"
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 136072,
+    "name": "Mitsuri Kanroji",
+    "favourites": 6232,
+    "siteUrl": "https://anilist.co/character/136072",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b136072-xVwyRUKdpybi.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
+  },
+  {
+    "id": 89243,
+    "name": "Eijirou Kirishima",
+    "favourites": 6203,
+    "siteUrl": "https://anilist.co/character/89243",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89243-R2WJlNuj3aEs.jpg",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 13045,
+    "name": "Bruno Bucciarati",
+    "favourites": 6190,
+    "siteUrl": "https://anilist.co/character/13045",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13045-TIpIF82cMkG9.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 2423,
+    "name": "Jiraiya",
+    "favourites": 5985,
+    "siteUrl": "https://anilist.co/character/2423",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2423-RO5MyoXSA9OL.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 29,
+    "name": "Leorio Paradinight",
+    "favourites": 5935,
+    "siteUrl": "https://anilist.co/character/29",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b29-RgzoSeKmDYzl.jpg",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
   },
   {
     "id": 89277,
     "name": "Garou",
     "favourites": 5848,
     "siteUrl": "https://anilist.co/character/89277",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89277-xBGb4B5YISXg.png",
     "animeId": 21087,
-    "animeName": "One-Punch Man"
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 73979,
     "name": "Genos",
     "favourites": 5829,
     "siteUrl": "https://anilist.co/character/73979",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b73979-tVi9maPID881.jpg",
     "animeId": 21087,
-    "animeName": "One-Punch Man"
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
+  },
+  {
+    "id": 909,
+    "name": "Kenpachi Zaraki",
+    "favourites": 5680,
+    "siteUrl": "https://anilist.co/character/909",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b909-slhoFBon7oiH.jpg",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 1555,
+    "name": "Hinata Hyuuga",
+    "favourites": 5466,
+    "siteUrl": "https://anilist.co/character/1555",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1555-Q41GLTV3FvYF.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 2535,
+    "name": "Minato Namikaze",
+    "favourites": 5447,
+    "siteUrl": "https://anilist.co/character/2535",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2535-Xq9WKNPJQEt3.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 89221,
+    "name": "Ochako Uraraka",
+    "favourites": 5415,
+    "siteUrl": "https://anilist.co/character/89221",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89221-gSF2a4gPbG4m.png",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 724,
+    "name": "Usopp",
+    "favourites": 5192,
+    "siteUrl": "https://anilist.co/character/724",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b724-GFGgI9AJQkfy.jpg",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 139038,
+    "name": "Kanao Tsuyuri",
+    "favourites": 5187,
+    "siteUrl": "https://anilist.co/character/139038",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b139038-OcOoDUyLEsRn.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
+  },
+  {
+    "id": 89226,
+    "name": "Tomura Shigaraki",
+    "favourites": 5155,
+    "siteUrl": "https://anilist.co/character/89226",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89226-qGXqFthO4SM3.jpg",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 3180,
+    "name": "Pain",
+    "favourites": 4971,
+    "siteUrl": "https://anilist.co/character/3180",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b3180-ITMGBLWNBOgV.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 136069,
+    "name": "Muichirou Tokitou",
+    "favourites": 4878,
+    "siteUrl": "https://anilist.co/character/136069",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b136069-6PLglx4tETUX.png",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
+  },
+  {
+    "id": 727,
+    "name": "Shanks",
+    "favourites": 4786,
+    "siteUrl": "https://anilist.co/character/727",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b727-wUJx7M1z5xON.png",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 306,
+    "name": "Rock Lee",
+    "favourites": 4766,
+    "siteUrl": "https://anilist.co/character/306",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b306-oUTOO45xInXt.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
+  },
+  {
+    "id": 8945,
+    "name": "Noriaki Kakyouin",
+    "favourites": 4604,
+    "siteUrl": "https://anilist.co/character/8945",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/8945-gyPfrVpCb5CF.jpg",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 4368,
+    "name": "Jean-Pierre Polnareff",
+    "favourites": 4380,
+    "siteUrl": "https://anilist.co/character/4368",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b4368-1KToX8uSi1U1.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 89249,
+    "name": "Denki Kaminari",
+    "favourites": 4365,
+    "siteUrl": "https://anilist.co/character/89249",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89249-Ygc30RlYoFta.png",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 1081,
+    "name": "Ulquiorra Cifer",
+    "favourites": 4307,
+    "siteUrl": "https://anilist.co/character/1081",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1081-xLTqHfLL2I2W.png",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 5627,
+    "name": "Brook",
+    "favourites": 4178,
+    "siteUrl": "https://anilist.co/character/5627",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b5627-av8oD3zhKvDl.png",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 13084,
+    "name": "Guido Mista",
+    "favourites": 4168,
+    "siteUrl": "https://anilist.co/character/13084",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b13084-DMCv7SP1uRBq.png",
+    "animeId": 14719,
+    "animeName": "JoJo's Bizarre Adventure (TV)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
+  },
+  {
+    "id": 89223,
+    "name": "Tsuyu Asui",
+    "favourites": 4126,
+    "siteUrl": "https://anilist.co/character/89223",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89223-5762vburxnlz.png",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
   },
   {
     "id": 81931,
     "name": "Fubuki",
     "favourites": 4114,
     "siteUrl": "https://anilist.co/character/81931",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b81931-fmouMoprPVbV.png",
     "animeId": 21087,
-    "animeName": "One-Punch Man"
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
+  },
+  {
+    "id": 3195,
+    "name": "Feitan Portor",
+    "favourites": 3955,
+    "siteUrl": "https://anilist.co/character/3195",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/3195.jpg",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
+  },
+  {
+    "id": 1080,
+    "name": "Grimmjow Jaegerjaquez",
+    "favourites": 3950,
+    "siteUrl": "https://anilist.co/character/1080",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1080-JUNo2Or0UGZg.jpg",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 89897,
+    "name": "Kyouka Jirou",
+    "favourites": 3851,
+    "siteUrl": "https://anilist.co/character/89897",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89897-5vU7N3ayiKRr.png",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 16342,
+    "name": "Hancock Boa",
+    "favourites": 3806,
+    "siteUrl": "https://anilist.co/character/16342",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b16342-kVOF6V5Q94go.png",
+    "animeId": 21,
+    "animeName": "ONE PIECE",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
+  },
+  {
+    "id": 7,
+    "name": "Orihime Inoue",
+    "favourites": 3723,
+    "siteUrl": "https://anilist.co/character/7",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b7-JdR4betokDjR.jpg",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
   },
   {
     "id": 2707,
     "name": "Trunks",
     "favourites": 3619,
     "siteUrl": "https://anilist.co/character/2707",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2707-YKWmn4q87oF8.png",
     "animeId": 813,
-    "animeName": "Dragon Ball Z"
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
   },
   {
     "id": 2093,
     "name": "Gohan Son",
     "favourites": 3597,
     "siteUrl": "https://anilist.co/character/2093",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2093-kdFZhqcNSsqW.png",
     "animeId": 813,
-    "animeName": "Dragon Ball Z"
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
   },
   {
     "id": 914,
     "name": "Piccolo",
     "favourites": 3362,
     "siteUrl": "https://anilist.co/character/914",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b914-KuS8AWjqBrqa.jpg",
     "animeId": 813,
-    "animeName": "Dragon Ball Z"
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 89898,
+    "name": "Fumikage Tokoyami",
+    "favourites": 3344,
+    "siteUrl": "https://anilist.co/character/89898",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89898-yAYDmPQPSOTV.png",
+    "animeId": 21459,
+    "animeName": "My Hero Academia",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
+  },
+  {
+    "id": 245,
+    "name": "Toushirou Hitsugaya",
+    "favourites": 3329,
+    "siteUrl": "https://anilist.co/character/245",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b245-buy3Cfn6IFSB.jpg",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 907,
+    "name": "Byakuya Kuchiki",
+    "favourites": 3166,
+    "siteUrl": "https://anilist.co/character/907",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b907-kgnDKeMtEN5y.png",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 145,
+    "name": "Sakura Haruno",
+    "favourites": 2680,
+    "siteUrl": "https://anilist.co/character/145",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b145-IorfpI8arxeX.png",
+    "animeId": 20,
+    "animeName": "Naruto",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
   },
   {
     "id": 2030,
     "name": "Usagi Tsukino",
     "favourites": 2627,
     "siteUrl": "https://anilist.co/character/2030",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2030-GQvVYPEYkXCy.jpg",
     "animeId": 530,
-    "animeName": "Sailor Moon"
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 14489,
+    "name": "Isaac Netero",
+    "favourites": 2533,
+    "siteUrl": "https://anilist.co/character/14489",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b14489-WgGsdlQJka65.jpg",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
+  },
+  {
+    "id": 5833,
+    "name": "Shizuku Murasaki",
+    "favourites": 2487,
+    "siteUrl": "https://anilist.co/character/5833",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/5833.jpg",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
+  },
+  {
+    "id": 12300,
+    "name": "Neferpitou",
+    "favourites": 2476,
+    "siteUrl": "https://anilist.co/character/12300",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b12300-kYzopQUTLa9A.png",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
+  },
+  {
+    "id": 1084,
+    "name": "Shinji Hirako",
+    "favourites": 2389,
+    "siteUrl": "https://anilist.co/character/1084",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b1084-36qzqGdvxVLI.jpg",
+    "animeId": 269,
+    "animeName": "Bleach",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
+  },
+  {
+    "id": 57,
+    "name": "Illumi Zoldyck",
+    "favourites": 2265,
+    "siteUrl": "https://anilist.co/character/57",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b57-pTFguojSOQZW.png",
+    "animeId": 11061,
+    "animeName": "Hunter x Hunter (2011)",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
+  },
+  {
+    "id": 74167,
+    "name": "Onsoku no Sonic",
+    "favourites": 1954,
+    "siteUrl": "https://anilist.co/character/74167",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b74167-FE8EtGtHUM77.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
+  },
+  {
+    "id": 129132,
+    "name": "Muzan Kibutsuji",
+    "favourites": 1888,
+    "siteUrl": "https://anilist.co/character/129132",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b129132-4nIZakUZ1o8W.jpg",
+    "animeId": 101922,
+    "animeName": "Demon Slayer: Kimetsu no Yaiba",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
+  },
+  {
+    "id": 81935,
+    "name": "Satoru",
+    "favourites": 1838,
+    "siteUrl": "https://anilist.co/character/81935",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b81935-NGDgB9J4MMlF.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 2367,
     "name": "Rei Hino",
     "favourites": 1630,
     "siteUrl": "https://anilist.co/character/2367",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2367-KAExXjTB13mJ.png",
     "animeId": 530,
-    "animeName": "Sailor Moon"
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 678,
+    "name": "Bulma",
+    "favourites": 1457,
+    "siteUrl": "https://anilist.co/character/678",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b678-2YCe13F0tFos.jpg",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 88907,
+    "name": "King",
+    "favourites": 1412,
+    "siteUrl": "https://anilist.co/character/88907",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n88907-M7QLjYvp2LEp.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
+  },
+  {
+    "id": 3694,
+    "name": "Freeza",
+    "favourites": 1358,
+    "siteUrl": "https://anilist.co/character/3694",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b3694-bDfOdSSdFfPv.png",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 89156,
+    "name": "Bad",
+    "favourites": 1338,
+    "siteUrl": "https://anilist.co/character/89156",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b89156-kGKJyhWnCTHy.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 2880,
     "name": "Dante",
     "favourites": 1296,
     "siteUrl": "https://anilist.co/character/2880",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n2880-gaED0etMoJSk.png",
     "animeId": 1726,
-    "animeName": "Devil May Cry"
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 4318,
+    "name": "Jinzouningen 18-gou",
+    "favourites": 1176,
+    "siteUrl": "https://anilist.co/character/4318",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b4318-HfIy9rOIOZXM.png",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
   },
   {
     "id": 2825,
     "name": "Makoto Kino",
     "favourites": 1152,
     "siteUrl": "https://anilist.co/character/2825",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2825-d7HrsHjJgixD.png",
     "animeId": 530,
-    "animeName": "Sailor Moon"
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
   },
   {
     "id": 2826,
     "name": "Minako Aino",
     "favourites": 1106,
     "siteUrl": "https://anilist.co/character/2826",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2826-BwX3oCmxTo6A.png",
     "animeId": 530,
-    "animeName": "Sailor Moon"
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 3908,
+    "name": "Cell",
+    "favourites": 1078,
+    "siteUrl": "https://anilist.co/character/3908",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/3908.jpg",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 81141,
+    "name": "Bang ",
+    "favourites": 1077,
+    "siteUrl": "https://anilist.co/character/81141",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n81141-1ml7Q6X2B508.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 2882,
     "name": "Sonic the Hedgehog",
     "favourites": 1006,
     "siteUrl": "https://anilist.co/character/2882",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2882-i2rD5jJr1zlZ.png",
     "animeId": 1816,
-    "animeName": "Sonic X"
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 2366,
     "name": "Ami Mizuno",
     "favourites": 994,
     "siteUrl": "https://anilist.co/character/2366",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2366-IJmfKZoSYT3N.png",
     "animeId": 530,
-    "animeName": "Sailor Moon"
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 2875,
+    "name": "Hotaru Tomoe",
+    "favourites": 903,
+    "siteUrl": "https://anilist.co/character/2875",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2875-kces9U1sPUNm.png",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 2159,
+    "name": "Kuririn",
+    "favourites": 901,
+    "siteUrl": "https://anilist.co/character/2159",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2159-qtEuMYyOUkwY.jpg",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
   },
   {
     "id": 6379,
     "name": "Shadow the Hedgehog",
     "favourites": 868,
     "siteUrl": "https://anilist.co/character/6379",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6379-QHHZ9Ksx0ZGo.png",
     "animeId": 1816,
-    "animeName": "Sonic X"
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 2830,
+    "name": "Haruka Tenou",
+    "favourites": 769,
+    "siteUrl": "https://anilist.co/character/2830",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2830-m2n08NMoFPRy.jpg",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 6122,
+    "name": "Bardock",
+    "favourites": 735,
+    "siteUrl": "https://anilist.co/character/6122",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6122-N8XCxV2YPd1r.png",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 4013,
+    "name": "Mamoru Chiba",
+    "favourites": 694,
+    "siteUrl": "https://anilist.co/character/4013",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b4013-pnQ2obKyW7Tv.png",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 2829,
+    "name": "Michiru Kaiou",
+    "favourites": 616,
+    "siteUrl": "https://anilist.co/character/2829",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2829-UlgVH6pJExiB.png",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 1012,
+    "name": "Majin Boo",
+    "favourites": 611,
+    "siteUrl": "https://anilist.co/character/1012",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/1012.jpg",
+    "animeId": 813,
+    "animeName": "Dragon Ball Z",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
+  },
+  {
+    "id": 133835,
+    "name": "Zombieman",
+    "favourites": 555,
+    "siteUrl": "https://anilist.co/character/133835",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n133835-7dbqvi4YzpRC.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
+  },
+  {
+    "id": 5407,
+    "name": "Luna",
+    "favourites": 489,
+    "siteUrl": "https://anilist.co/character/5407",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/5407.jpg",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 2827,
+    "name": "Chibiusa",
+    "favourites": 456,
+    "siteUrl": "https://anilist.co/character/2827",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2827-XDpzQoIQSPL8.jpg",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
   },
   {
     "id": 12359,
     "name": "Vergil",
     "favourites": 449,
     "siteUrl": "https://anilist.co/character/12359",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b12359-utQI3ScA2WE5.png",
     "animeId": 1726,
-    "animeName": "Devil May Cry"
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 2828,
+    "name": "Setsuna Meiou",
+    "favourites": 382,
+    "siteUrl": "https://anilist.co/character/2828",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b2828-1mJZhqN5Tzoo.png",
+    "animeId": 530,
+    "animeName": "Sailor Moon",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
+  },
+  {
+    "id": 89263,
+    "name": "Boros-sama",
+    "favourites": 359,
+    "siteUrl": "https://anilist.co/character/89263",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/n89263-GPItRQ64F27D.png",
+    "animeId": 21087,
+    "animeName": "One-Punch Man",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
   },
   {
     "id": 6377,
     "name": "Miles Prower",
     "favourites": 296,
     "siteUrl": "https://anilist.co/character/6377",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6377-JMNcOGMs7sI2.jpg",
     "animeId": 1816,
-    "animeName": "Sonic X"
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 6378,
     "name": "Knuckles the Echidna",
     "favourites": 256,
     "siteUrl": "https://anilist.co/character/6378",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6378-xVv7UVBsk8r8.jpg",
     "animeId": 1816,
-    "animeName": "Sonic X"
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 5507,
     "name": "Amy Rose",
     "favourites": 221,
     "siteUrl": "https://anilist.co/character/5507",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b5507-i813suldoh4r.jpg",
     "animeId": 1816,
-    "animeName": "Sonic X"
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 3521,
     "name": "Lady",
     "favourites": 187,
     "siteUrl": "https://anilist.co/character/3521",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b3521-qtBGC2WUX1m9.png",
     "animeId": 1726,
-    "animeName": "Devil May Cry"
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
   },
   {
     "id": 218641,
     "name": "Shoutarou Hidari",
     "favourites": 179,
     "siteUrl": "https://anilist.co/character/218641",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b218641-UB2tRuO1zEOj.png",
     "animeId": 34751,
-    "animeName": "Kamen Rider"
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 265599,
+    "name": "Tokime",
+    "favourites": 179,
+    "siteUrl": "https://anilist.co/character/265599",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b265599-zgut5cYYCAGH.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
   },
   {
     "id": 143335,
     "name": "Nero",
     "favourites": 178,
     "siteUrl": "https://anilist.co/character/143335",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b143335-uRg1M9LnlHFS.jpg",
     "animeId": 1726,
-    "animeName": "Devil May Cry"
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 6380,
+    "name": "Rouge the Bat",
+    "favourites": 163,
+    "siteUrl": "https://anilist.co/character/6380",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6380-yI9lAyTDZHsu.png",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 218642,
     "name": "Phillip",
     "favourites": 152,
     "siteUrl": "https://anilist.co/character/218642",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b218642-67j0PigV0IZP.png",
     "animeId": 34751,
-    "animeName": "Kamen Rider"
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 6672,
+    "name": "Ivo Robotnik",
+    "favourites": 146,
+    "siteUrl": "https://anilist.co/character/6672",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b6672-mfpc0HEGdLBz.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 17655,
+    "name": "Metal Sonic",
+    "favourites": 129,
+    "siteUrl": "https://anilist.co/character/17655",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/17655.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 143484,
+    "name": "V",
+    "favourites": 118,
+    "siteUrl": "https://anilist.co/character/143484",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b143484-bmtxWJFKP6GE.jpg",
+    "animeId": 1726,
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 14739,
+    "name": "Cream the Rabbit",
+    "favourites": 104,
+    "siteUrl": "https://anilist.co/character/14739",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14739.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
   },
   {
     "id": 2883,
     "name": "Trish",
     "favourites": 80,
     "siteUrl": "https://anilist.co/character/2883",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/2883.jpg",
     "animeId": 1726,
-    "animeName": "Devil May Cry"
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
   },
   {
     "id": 12291,
     "name": "Takeshi Hongo",
     "favourites": 80,
     "siteUrl": "https://anilist.co/character/12291",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b12291-sbDYHrbP4Fbw.png",
     "animeId": 34751,
-    "animeName": "Kamen Rider"
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 14742,
+    "name": "Cosmo",
+    "favourites": 56,
+    "siteUrl": "https://anilist.co/character/14742",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14742.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 265597,
+    "name": "Ryuu Terui",
+    "favourites": 50,
+    "siteUrl": "https://anilist.co/character/265597",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b265597-jMashFXPTYWq.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
   },
   {
     "id": 18032,
     "name": "Hayato Ichimonji",
     "favourites": 39,
     "siteUrl": "https://anilist.co/character/18032",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b18032-5wi2O79ItXt3.png",
     "animeId": 34751,
-    "animeName": "Kamen Rider"
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 14764,
+    "name": "Vector the Crocodile",
+    "favourites": 34,
+    "siteUrl": "https://anilist.co/character/14764",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14764.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 14763,
+    "name": "Espio the Chameleon",
+    "favourites": 33,
+    "siteUrl": "https://anilist.co/character/14763",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/14763.jpg",
+    "animeId": 1816,
+    "animeName": "Sonic X",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
+  },
+  {
+    "id": 265598,
+    "name": "Akiko Narumi",
+    "favourites": 33,
+    "siteUrl": "https://anilist.co/character/265598",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b265598-qf6SGlQaNv3w.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 5500,
+    "name": "Patty Lowell",
+    "favourites": 32,
+    "siteUrl": "https://anilist.co/character/5500",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/5500.jpg",
+    "animeId": 1726,
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
   },
   {
     "id": 7805,
     "name": "Minami Kotarou",
     "favourites": 28,
     "siteUrl": "https://anilist.co/character/7805",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b7805-xgF5IoGUpcFh.png",
     "animeId": 34751,
-    "animeName": "Kamen Rider"
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 339150,
+    "name": "Sokichi Narumi",
+    "favourites": 16,
+    "siteUrl": "https://anilist.co/character/339150",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b339150-WgtxLnnNKulz.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 5501,
+    "name": "J.D.  Morrison",
+    "favourites": 13,
+    "siteUrl": "https://anilist.co/character/5501",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/5501.jpg",
+    "animeId": 1726,
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 18044,
+    "name": "Daisuke Yamamoto",
+    "favourites": 13,
+    "siteUrl": "https://anilist.co/character/18044",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b18044-7ccWq7L4RZLQ.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 311443,
+    "name": "Yuusuke Godai",
+    "favourites": 13,
+    "siteUrl": "https://anilist.co/character/311443",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b311443-ncXiwOSEiz86.jpg",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
+  },
+  {
+    "id": 16500,
+    "name": "Sparda",
+    "favourites": 9,
+    "siteUrl": "https://anilist.co/character/16500",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/16500.jpg",
+    "animeId": 1726,
+    "animeName": "Devil May Cry",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
+  },
+  {
+    "id": 41081,
+    "name": "Shigeru Jou",
+    "favourites": 9,
+    "siteUrl": "https://anilist.co/character/41081",
+    "image": "https://s4.anilist.co/file/anilistcdn/character/large/b41081-LqGAsm7iB6Sh.png",
+    "animeId": 34751,
+    "animeName": "Kamen Rider",
+    "animeImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
   }
 ]

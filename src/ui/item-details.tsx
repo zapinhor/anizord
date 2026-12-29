@@ -3,17 +3,19 @@
 import type { ReactNode } from 'react'
 import { bestSlotOf } from '@/data/affinity'
 import { CLASSES } from '@/data/classes'
-import { MATCH_BONUS } from '@/data/levels'
+import { RULES } from '@/data/economy'
+import { MATCH_BONUS, MAX_LEVEL } from '@/data/levels'
 import { RARITIES } from '@/data/rarities'
 import { SET_IDS, SETS, STAT_IDS, STAT_LABELS } from '@/data/sets'
 import { SLOT_LABELS } from '@/data/slots'
 import { partStats } from '@/game/parts'
 import { COLLECTION } from '@/i18n/collection'
+import { PACKS } from '@/i18n/packs'
 import { CARD } from '@/i18n/systems'
 import { NAV, UI } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
-import type { CardRef, Item } from '@/net/types'
+import type { Item } from '@/net/types'
 import { incomeOf, isFree, knownOf, nameOf } from '@/state/items'
 import { act, useSession } from '@/state/session'
 import { Dialog, ErrorNote } from './bits'
@@ -56,7 +58,7 @@ function LockButton({ items }: { items: readonly Item[] }) {
 }
 
 interface ItemDetailsProps {
-  readonly card: CardRef
+  readonly card: Pick<Item, 'kind' | 'ref'>
   /** Cópias iguais, do mesmo nível. Vazio quando a pessoa ainda não tem a carta. */
   readonly items: readonly Item[]
   readonly onClose: () => void
@@ -65,7 +67,7 @@ interface ItemDetailsProps {
 export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
   const { t } = useLang()
   const { phase } = useSession()
-  const top = items[0] ?? { ...card, level: 1 }
+  const top: Pick<Item, 'kind' | 'ref' | 'level' | 'special'> = items[0] ?? { ...card, level: 1 }
   const lockable = items.filter(({ busy, bound }) => busy !== 'leilao' && !bound)
   const known = knownOf(top)
   if (!known) return null
@@ -97,7 +99,7 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                 )}
                 <Fact label={t(COLLECTION.energy)}>{t(COLLECTION.energyValue, { cost: known.pilot.cost })}</Fact>
               </>
-            ) : (
+            ) : known.kind === 'peca' ? (
               <>
                 <Fact label={t(COLLECTION.stats)}>
                   {STAT_IDS.flatMap((id) => (stats[id] ? [`${t(STAT_LABELS[id])} ${t(COLLECTION.bonus, { percent: percentOf(stats[id]) })}`] : [])).join(', ')}
@@ -107,9 +109,15 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
                   {t(CLASSES[SETS[known.set].power].label)} ({t(COLLECTION.bonus, { percent: percentOf(MATCH_BONUS.power) })})
                 </Fact>
               </>
-            )}
-            <Fact label={t(COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>
+            ) : null}
+            {known.kind !== 'coringa' && <Fact label={t(COLLECTION.incomeLabel)}>{t(COLLECTION.incomeValue, { count: incomeOf(top) })}</Fact>}
           </dl>
+          {top.special && <p>{t(PACKS.specialNote, { count: RULES.specialIncome })}</p>}
+          {known.kind === 'coringa' && (
+            <p>
+              {t(PACKS.jokerText)} {t(PACKS.jokerRule, { max: MAX_LEVEL - 1 })}
+            </p>
+          )}
           {known.kind === 'peca' && <p className="text-soft">{t(SETS[known.set].lore)}</p>}
           {known.kind === 'piloto' && (
             <p>
@@ -121,8 +129,8 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
           )}
           {items.some(({ bound }) => bound) && <p className="text-soft">{t(COLLECTION.boundNote)}</p>}
           <div className="flex flex-wrap gap-3">
-            {items.length > 0 && <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>}
-            {free.length > 1 && (
+            {items.length > 0 && known.kind !== 'coringa' && <LinkButton href="/oficina/">{t(NAV.workshop)}</LinkButton>}
+            {(free.length > 1 || known.kind === 'coringa') && (
               <LinkButton href="/fundir/" tone="energy">
                 {t(NAV.fuse)}
               </LinkButton>
@@ -131,9 +139,9 @@ export function ItemDetails({ card, items, onClose }: ItemDetailsProps) {
           {phase === 'conta' && lockable.length > 0 && <LockButton items={lockable} />}
         </div>
       </div>
-      {phase === 'conta' && (
+      {phase === 'conta' && card.kind !== 'coringa' && (
         <div className="mt-5">
-          <CardMarket card={card} />
+          <CardMarket card={{ kind: card.kind, ref: card.ref }} />
         </div>
       )}
     </Dialog>

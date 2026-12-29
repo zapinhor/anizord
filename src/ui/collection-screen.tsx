@@ -55,7 +55,8 @@ function Collection({ items }: { items: readonly Item[] }) {
     const known = knownOf(top)
     if (known?.kind === 'piloto') return view === 'pilotos' && (rarity === 'todas' || known.pilot.rarity === rarity) && (anime === 'todos' || String(known.pilot.animeId) === anime)
     if (known?.kind === 'peca') return view === 'pecas' && (set === 'todos' || known.set === set) && (slot === 'todas' || known.slot === slot)
-    return false
+    // Coringa serve para os dois lados, então aparece nos dois.
+    return known?.kind === 'coringa' && (view === 'pilotos' || view === 'pecas')
   })
 
   return (

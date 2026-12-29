@@ -1,7 +1,10 @@
-import { ANIMES, CHARACTERS_PER_ANIME, type AnimeInfo } from '../../src/data/animes'
+import { ANIMES, type AnimeInfo } from '../../src/data/animes'
 import { comparePilots, type PilotRecord } from '../../src/data/pilot-record'
 
 const SITE_URL_PREFIX = 'https://anilist.co/character/'
+const IMAGE_PREFIX = 'https://s4.anilist.co/file/anilistcdn/'
+/** Figura cinza que o AniList devolve quando não há imagem. */
+const PLACEHOLDER = '/default.'
 
 type JsonObject = Record<string, unknown>
 
@@ -40,7 +43,17 @@ function parseAnimeName(media: JsonObject, where: string): string {
   throw new Error(`Resposta incompleta: ${where} sem título`)
 }
 
-function parsePilot(node: unknown, animeId: number, animeName: string): PilotRecord {
+function parseImage(url: unknown, where: string): string {
+  if (!isText(url) || url.includes(PLACEHOLDER)) throw new Error(`Resposta incompleta: ${where} sem imagem`)
+  if (!url.startsWith(IMAGE_PREFIX)) throw new Error(`Resposta inválida: imagem de outro site em ${where}`)
+  return url
+}
+
+function parseAnimeImage(media: JsonObject, where: string): string {
+  return parseImage(media.bannerImage ?? objectAt(media, 'coverImage', where).extraLarge, where)
+}
+
+function parsePilot(node: unknown, animeId: number, animeName: string, animeImage: string): PilotRecord {
   const where = `personagem de ${animeName}`
   if (!isObject(node)) throw new Error(`Resposta incompleta: ${where} inválido`)
   const { id, favourites, siteUrl } = node
@@ -54,7 +67,8 @@ function parsePilot(node: unknown, animeId: number, animeName: string): PilotRec
   if (!isText(siteUrl) || !siteUrl.startsWith(SITE_URL_PREFIX)) {
     throw new Error(`Resposta inválida: siteUrl inesperado em ${name}`)
   }
-  return { id: id as number, name, favourites: favourites as number, siteUrl, animeId, animeName }
+  const image = parseImage(objectAt(node, 'image', name).large, name)
+  return { id: id as number, name, favourites: favourites as number, siteUrl, image, animeId, animeName, animeImage }
 }
 
 /**
@@ -64,7 +78,6 @@ function parsePilot(node: unknown, animeId: number, animeName: string): PilotRec
 export function parseAniListResponse(
   body: unknown,
   animes: readonly AnimeInfo[] = ANIMES,
-  perAnime: number = CHARACTERS_PER_ANIME,
 ): PilotRecord[] {
   if (!isObject(body)) throw new Error('Resposta inválida: o corpo não é um objeto JSON')
   if (body.errors !== undefined && body.errors !== null) {
@@ -74,7 +87,12 @@ export function parseAniListResponse(
   const data = objectAt(body, 'data', 'resposta')
   const page = objectAt(data, 'Page', 'data')
   const mediaList = arrayAt(page, 'media', 'Page').filter(isObject)
-  const chosen = arrayAt(objectAt(data, 'chosen', 'data'), 'characters', 'chosen').filter(isObject)
+  const nodes = new Map(
+    Object.keys(data)
+      .filter((key) => /^characters\d+$/.test(key))
+      .flatMap((key) => arrayAt(objectAt(data, key, 'data'), 'characters', key).filter(isObject))
+      .map((node) => [node.id, node]),
+  )
   const pilots = new Map<number, PilotRecord>()
 
   for (const anime of animes) {
@@ -82,16 +100,12 @@ export function parseAniListResponse(
     if (!media) throw new Error(`Resposta incompleta: faltou o anime ${anime.label} (${anime.id})`)
 
     const animeName = parseAnimeName(media, anime.label)
-    const nodes = anime.characters
-      ? chosen.filter(({ id }) => anime.characters?.includes(id as number))
-      : arrayAt(objectAt(media, 'characters', anime.label), 'edges', anime.label).map((edge) => (isObject(edge) ? edge.node : undefined))
-    if (nodes.length < perAnime) {
-      throw new Error(`Resposta incompleta: ${anime.label} veio com ${nodes.length} de ${perAnime} personagens`)
-    }
-    for (const node of nodes.slice(0, perAnime)) {
-      const pilot = parsePilot(node, anime.id, animeName)
+    const animeImage = parseAnimeImage(media, anime.label)
+    for (const id of anime.characters) {
+      const node = nodes.get(id)
+      if (!node) throw new Error(`Resposta incompleta: faltou o personagem ${id} de ${anime.label}`)
       // Personagem repetido fica só no primeiro anime da lista.
-      if (!pilots.has(pilot.id)) pilots.set(pilot.id, pilot)
+      if (!pilots.has(id)) pilots.set(id, parsePilot(node, anime.id, animeName, animeImage))
     }
   }
 

@@ -12,7 +12,7 @@ import { createRng } from '@/game/rng'
 import { requireCrew } from '@/game/robot'
 import { toSnapshot, type RobotSnapshot } from '@/game/snapshot'
 import { GameError } from '@/net/request'
-import type { FightReward, FightStart, GameState, Item, SlotItems } from '@/net/types'
+import type { CardKind, FightReward, FightStart, GameState, Item, SlotItems } from '@/net/types'
 import { snapshotOf } from './robot-items'
 
 const KEY = 'anizord:convidado'
@@ -49,7 +49,7 @@ function shuffled<T>(list: readonly T[]): T[] {
   return copy
 }
 
-const newItem = (kind: Item['kind'], ref: string): Item => ({
+const newItem = (kind: CardKind, ref: string): Item => ({
   id: `local-${random(2 ** 31)}-${random(2 ** 31)}`,
   kind,
   ref,

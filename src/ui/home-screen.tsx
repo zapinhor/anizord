@@ -2,6 +2,8 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { play } from '@/audio/engine'
+import { coins } from '@/audio/sounds'
 import { GAME_NAME } from '@/config'
 import { RULES } from '@/data/economy'
 import { OPPONENTS } from '@/data/opponents'
@@ -17,7 +19,9 @@ import { buildOf } from '@/state/robot-items'
 import { act, playAsGuest, refresh, useSession } from '@/state/session'
 import { ErrorNote, Panel, Steps } from './bits'
 import { Button, LinkButton } from './button'
-import { openingOf, Reveal, type Opening } from './reveal'
+import { openingOf, type Opening } from './opening'
+import { OpeningScene } from './opening-scene'
+import { cycleBoxLook } from './pack-art'
 import { RobotArt } from './robot-art'
 import { Screen } from './screen'
 import { duration, useServerNow } from './time'
@@ -29,6 +33,11 @@ function CyclePanel({ game }: { game: GameState }) {
   const { run, busy, error } = useAction()
   const left = game.nextCycleAt - now
   const { pending, income } = game.player
+  const claim = () =>
+    void run(async () => {
+      await act(() => rpc('claim_cycle', {}))
+      play(coins)
+    })
   const stored = income > 0 ? Math.min(RULES.maxCycles, Math.ceil(pending / income)) : 0
   return (
     <Panel title={t(HOME.cycle)} className="flex flex-col gap-3">
@@ -36,7 +45,7 @@ function CyclePanel({ game }: { game: GameState }) {
       <Steps done={stored} total={RULES.maxCycles} className="bg-energy" />
       <ErrorNote error={error} />
       {left > 0 ? (
-        <Button tone="energy" disabled={busy || pending <= 0} onClick={() => void run(() => act(() => rpc('claim_cycle', {})))}>
+        <Button tone="energy" disabled={busy || pending <= 0} onClick={claim}>
           {t(HOME.collect, { count: pending })}
         </Button>
       ) : (
@@ -63,19 +72,20 @@ function BoxPanel({ game }: { game: GameState }) {
     })
   return (
     <Panel title={t(BOX.title)} className="flex flex-col gap-3">
-      <p className="text-soft">{t(BOX.text, { count: RULES.maxCycles })}</p>
+      <p className="text-soft">{t(BOX.text, { count: RULES.maxCycles, cards: RULES.cardsPerPack })}</p>
       <ErrorNote error={error} />
       <Button tone="gold" disabled={busy || boxes <= 0} onClick={open}>
         {boxes > 0 ? t(BOX.open, { count: boxes }) : t(BOX.empty)}
       </Button>
       {opening && (
-        <Reveal key={opening.items[0]?.id} title={t(BOX.title)} opening={opening} onClose={() => setOpening(null)}>
+        <OpeningScene key={opening.items[0]?.id} title={t(BOX.title)} wrapped={{ look: cycleBoxLook(BOX.title) }} opening={opening} onClose={() => setOpening(null)}>
+          <ErrorNote error={error} />
           {boxes > 0 && (
             <Button tone="gold" disabled={busy} onClick={open}>
               {t(BOX.open, { count: boxes })}
             </Button>
           )}
-        </Reveal>
+        </OpeningScene>
       )}
     </Panel>
   )

@@ -1,10 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { partIncome, pilotIncome, RULES } from '@/data/economy'
+import { CLASS_IDS } from '@/data/classes'
+import { partIncome, pilotIncome, RARITY_WEIGHT, RULES } from '@/data/economy'
+import { PART_PACKS } from '@/data/packs'
 import { PILOT_BY_ID } from '@/data/pilots'
-import { parsePartRef } from '@/data/sets'
+import { RARITY_IDS, type RarityId } from '@/data/rarities'
+import { parsePartRef, SETS } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
 import { totalBonus } from '@/state/bonus'
-import { openDb, robotSlots, type ItemRow, type State } from './helpers'
+import { isExtra, openDb, robotSlots, type ItemRow, type State } from './helpers'
 
 let game: Awaited<ReturnType<typeof openDb>>
 beforeAll(async () => {
@@ -14,9 +17,10 @@ beforeAll(async () => {
 /** Só a melhor cópia de cada carta rende. */
 function incomeOf(items: readonly ItemRow[]): number {
   const best = new Map<string, number>()
-  for (const { kind, ref, level } of items) {
+  for (const { kind, ref, level, special } of items) {
+    if (kind === 'coringa') continue
     const pilot = PILOT_BY_ID.get(Number(ref))
-    const coins = pilot && kind === 'piloto' ? pilotIncome(pilot.rarity, level) : partIncome(level)
+    const coins = (pilot && kind === 'piloto' ? pilotIncome(pilot.rarity, level) : partIncome(level)) * (special ? RULES.specialIncome : 1)
     best.set(`${kind}:${ref}`, Math.max(best.get(`${kind}:${ref}`) ?? 0, coins))
   }
   return [...best.values()].reduce((sum, coins) => sum + coins, 0)
@@ -64,7 +68,7 @@ describe('ciclo de 4 horas', () => {
     const duda = await game.player('Duda')
     const before = (await duda.state()).player.income
     await game.advance(4)
-    await duda.call('open_box', { p_set: null })
+    await duda.call('open_part_pack', { p_pack: 'geral' })
     const { player } = await duda.state()
     expect(player.pending).toBe(before)
     expect(player.income).toBe(incomeOf((await duda.state()).items) + totalBonus((await duda.state()).items))
@@ -72,33 +76,76 @@ describe('ciclo de 4 horas', () => {
 })
 
 describe('lojas', () => {
-  it('universo entrega de 2 a 5 personagens só daquele anime e cobra o preço', async () => {
+  it('pacote geral mistura animes, traz 5 pilotos ou mais e cobra o preço', async () => {
     const eva = await game.player('Eva')
-    await eva.setCoins(RULES.universePrice * 40)
+    await eva.setCoins(RULES.pilotPackPrice * 40)
     const counts = new Set<number>()
+    const animes = new Set<number | undefined>()
     for (let i = 0; i < 40; i++) {
-      const { items } = await eva.call<{ items: ItemRow[] }>('open_universe', { p_anime: 20 })
+      const { items } = await eva.call<{ items: ItemRow[] }>('open_pilot_pack', { p_pack: 'geral' })
       counts.add(items.length)
-      expect(items.every((item) => PILOT_BY_ID.get(Number(item.ref))?.animeId === 20 && !item.bound)).toBe(true)
+      const base = items.filter((item) => !isExtra(item))
+      expect(base).toHaveLength(RULES.cardsPerPack)
+      for (const item of base) animes.add(PILOT_BY_ID.get(Number(item.ref))?.animeId)
+      expect(base.every((item) => item.kind === 'piloto')).toBe(true)
+      expect(items.every(({ bound }) => !bound)).toBe(true)
     }
-    expect(Math.min(...counts)).toBe(2)
-    expect(Math.max(...counts)).toBeLessThanOrEqual(5)
+    expect(Math.min(...counts)).toBe(RULES.cardsPerPack)
+    expect(Math.max(...counts)).toBeLessThanOrEqual(RULES.cardsPerPack + 2)
     expect(counts.size).toBeGreaterThan(1)
+    expect(animes.size).toBeGreaterThan(5)
     expect((await eva.state()).player.coins).toBe(0)
-    await expect(eva.call('open_universe', { p_anime: 20 })).rejects.toThrow('sem-moedas')
-    await expect(eva.call('open_universe', { p_anime: 999 })).rejects.toThrow('universo-invalido')
+    await expect(eva.call('open_pilot_pack', { p_pack: 'geral' })).rejects.toThrow('sem-moedas')
   })
 
-  it('caixa entrega 3 peças diferentes, e a do set só peças dele', async () => {
+  it('pacote de poder só entrega pilotos daquele poder, em cada um dos poderes', async () => {
+    const nina = await game.player('Nina')
+    await nina.setCoins(RULES.powerPackPrice * CLASS_IDS.length)
+    for (const id of CLASS_IDS) {
+      const { items } = await nina.call<{ items: ItemRow[] }>('open_pilot_pack', { p_pack: id })
+      const pilots = items.filter(({ kind }) => kind === 'piloto')
+      expect(pilots.map((item) => PILOT_BY_ID.get(Number(item.ref))?.classId)).toEqual(pilots.map(() => id))
+    }
+    expect((await nina.state()).player.coins).toBe(0)
+    for (const p_pack of ['nada', '', null]) await expect(nina.call('open_pilot_pack', { p_pack })).rejects.toThrow('pacote-invalido')
+  })
+
+  it('a raridade sai na chance anunciada, em qualquer poder', async () => {
+    for (const pool of [null, 'ataque', 'resistencia']) {
+      const { rows } = await game.db.pg.query<{ rarity: RarityId; share: number }>(
+        `select p.rarity, (count(*) * 100.0 / 6000)::float8 as share
+         from (select game.draw_pilot(case when n > 0 then $1::text end) as id from generate_series(1, 6000) n) drawn
+         join game.pilot p on p.id::text = drawn.id group by 1`,
+        [pool],
+      )
+      for (const id of RARITY_IDS) expect(Math.abs((rows.find((row) => row.rarity === id)?.share ?? 0) - RARITY_WEIGHT[id])).toBeLessThan(3)
+    }
+  })
+
+  it('caixa traz 5 peças diferentes ou mais, e a de atributo só peças que dão aquele atributo', async () => {
+    const expectParts = (items: readonly ItemRow[]) => {
+      const base = items.filter((item) => !isExtra(item)).map(({ ref }) => ref)
+      expect([base.length, new Set(base).size]).toEqual([RULES.cardsPerPack, RULES.cardsPerPack])
+    }
     const fabio = await game.player('Fabio')
-    await fabio.setCoins(RULES.mixedBoxPrice + RULES.setBoxPrice)
-    const mixed = await fabio.call<{ items: ItemRow[] }>('open_box', { p_set: null })
-    expect(new Set(mixed.items.map((item) => item.ref)).size).toBe(3)
-    const ofSet = await fabio.call<{ items: ItemRow[] }>('open_box', { p_set: 'farol' })
-    expect(new Set(ofSet.items.map((item) => item.ref)).size).toBe(3)
-    expect(ofSet.items.every((item) => item.ref.startsWith('farol:'))).toBe(true)
+    await fabio.setCoins(RULES.partPackPrice + RULES.statPackPrice * 30)
+    const mixed = await fabio.call<{ items: ItemRow[] }>('open_part_pack', { p_pack: 'geral' })
+    expectParts(mixed.items)
+    for (const pack of PART_PACKS.filter(({ id }) => id !== 'geral')) {
+      const sets = new Set<string>()
+      for (let i = 0; i < 10; i++) {
+        const { items } = await fabio.call<{ items: ItemRow[] }>('open_part_pack', { p_pack: pack.id })
+        expectParts(items)
+        for (const { ref } of items.filter(({ kind }) => kind === 'peca')) {
+          const set = parsePartRef(ref)!.setId
+          sets.add(set)
+          expect(pack.stats.some((stat) => (SETS[set].stats[stat] ?? 0) > 0)).toBe(true)
+        }
+      }
+      expect(sets.size).toBeGreaterThan(1)
+    }
     expect((await fabio.state()).player.coins).toBe(0)
-    await expect(fabio.call('open_box', { p_set: 'nada' })).rejects.toThrow('set-invalido')
+    await expect(fabio.call('open_part_pack', { p_pack: 'guardiao' })).rejects.toThrow('pacote-invalido')
   })
 })
 

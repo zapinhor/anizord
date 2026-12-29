@@ -2,9 +2,10 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { ANIMES } from '../src/data/animes'
 import { BATTLE_VERSION, ENERGY } from '../src/data/balance'
-import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, UNIVERSE_COUNT } from '../src/data/economy'
+import { AUCTION_HOURS, LEVELS, partIncome, pilotIncome, RARITY_WEIGHT, RULES, EXTRA_COUNT } from '../src/data/economy'
 import { JOBS } from '../src/data/jobs'
 import { OPPONENTS } from '../src/data/opponents'
+import { PART_PACKS, partWeights } from '../src/data/packs'
 import { PILOTS } from '../src/data/pilots'
 import { RARITY_IDS } from '../src/data/rarities'
 import { PART_REFS, parsePartRef } from '../src/data/sets'
@@ -62,8 +63,9 @@ export function catalogSql(): string {
     ),
     `update game.pilot set active = id in (${PILOTS.map(({ id }) => id).join(', ')});`,
     upsert('game.part', ['ref', 'set_id', 'slot'], ['ref'], parts),
+    upsert('game.part_pack', ['pack', 'ref', 'weight'], ['pack', 'ref'], PART_PACKS.flatMap((pack) => partWeights(pack).map(({ ref, weight }) => [pack.id, ref, weight] as const))),
     upsert('game.income', ['kind', 'rarity', 'level', 'coins'], ['kind', 'rarity', 'level'], income),
-    upsert('game.universe_count', ['count', 'percent'], ['count'], UNIVERSE_COUNT.map(({ count, percent }) => [count, percent])),
+    upsert('game.extra_count', ['count', 'percent'], ['count'], EXTRA_COUNT.map(({ count, percent }) => [count, percent])),
     upsert('game.job', ['id', 'coins', 'cycles', 'prize', 'slots'], ['id'], JOBS.map(({ id, coins, cycles, prize, slots }) => [id, coins, cycles, prize ?? null, JSON.stringify(slots)])),
     upsert('game.auction_hours', ['hours'], ['hours'], AUCTION_HOURS.map((hours) => [hours])),
     upsert(

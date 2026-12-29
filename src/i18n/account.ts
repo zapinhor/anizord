@@ -36,8 +36,8 @@ export const ACCOUNT = {
 export const HOME = {
   pitch: { pt: 'Cinco pilotos. Um robô. Nenhum manual.', en: 'Five pilots. One mecha. No manual.' },
   pitchText: {
-    pt: 'Abra universos, junte peças, monte seu mecha e veja ele lutar sozinho.',
-    en: 'Open universes, collect parts, build your mecha and watch it fight on its own.',
+    pt: 'Abra pacotes, junte peças, monte seu mecha e veja ele lutar sozinho.',
+    en: 'Open packs, collect parts, build your mecha and watch it fight on its own.',
   },
   openWorkshop: { pt: 'Abrir a Oficina', en: 'Open the workshop' },
   cycle: { pt: 'Ciclo de 4 horas', en: '4-hour cycle' },

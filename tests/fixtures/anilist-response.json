@@ -8,60 +8,10 @@
             "romaji": "NARUTO",
             "english": "Naruto"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 14,
-                  "name": {
-                    "full": "Itachi Uchiha"
-                  },
-                  "favourites": 19403,
-                  "siteUrl": "https://anilist.co/character/14"
-                }
-              },
-              {
-                "node": {
-                  "id": 85,
-                  "name": {
-                    "full": "Kakashi Hatake"
-                  },
-                  "favourites": 18827,
-                  "siteUrl": "https://anilist.co/character/85"
-                }
-              },
-              {
-                "node": {
-                  "id": 17,
-                  "name": {
-                    "full": "Naruto Uzumaki"
-                  },
-                  "favourites": 16540,
-                  "siteUrl": "https://anilist.co/character/17"
-                }
-              },
-              {
-                "node": {
-                  "id": 13,
-                  "name": {
-                    "full": "Sasuke Uchiha"
-                  },
-                  "favourites": 12061,
-                  "siteUrl": "https://anilist.co/character/13"
-                }
-              },
-              {
-                "node": {
-                  "id": 2007,
-                  "name": {
-                    "full": "Shikamaru Nara"
-                  },
-                  "favourites": 7770,
-                  "siteUrl": "https://anilist.co/character/2007"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20-dE6UHbFFg1A5.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/20-HHxhPj5JD13a.jpg"
         },
         {
           "id": 21,
@@ -69,60 +19,10 @@
             "romaji": "ONE PIECE",
             "english": "ONE PIECE"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 40,
-                  "name": {
-                    "full": "Luffy Monkey"
-                  },
-                  "favourites": 29079,
-                  "siteUrl": "https://anilist.co/character/40"
-                }
-              },
-              {
-                "node": {
-                  "id": 62,
-                  "name": {
-                    "full": "Zoro Roronoa"
-                  },
-                  "favourites": 22881,
-                  "siteUrl": "https://anilist.co/character/62"
-                }
-              },
-              {
-                "node": {
-                  "id": 61,
-                  "name": {
-                    "full": "Robin Nico"
-                  },
-                  "favourites": 12461,
-                  "siteUrl": "https://anilist.co/character/61"
-                }
-              },
-              {
-                "node": {
-                  "id": 305,
-                  "name": {
-                    "full": "Sanji"
-                  },
-                  "favourites": 12369,
-                  "siteUrl": "https://anilist.co/character/305"
-                }
-              },
-              {
-                "node": {
-                  "id": 13767,
-                  "name": {
-                    "full": "Law Trafalgar"
-                  },
-                  "favourites": 8625,
-                  "siteUrl": "https://anilist.co/character/13767"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21-ELSYx3yMPcKM.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21-wf37VakJmZqs.jpg"
         },
         {
           "id": 269,
@@ -130,60 +30,10 @@
             "romaji": "BLEACH",
             "english": "Bleach"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 5,
-                  "name": {
-                    "full": "Ichigo Kurosaki"
-                  },
-                  "favourites": 13561,
-                  "siteUrl": "https://anilist.co/character/5"
-                }
-              },
-              {
-                "node": {
-                  "id": 210,
-                  "name": {
-                    "full": "Kisuke Urahara"
-                  },
-                  "favourites": 7679,
-                  "siteUrl": "https://anilist.co/character/210"
-                }
-              },
-              {
-                "node": {
-                  "id": 6,
-                  "name": {
-                    "full": "Rukia Kuchiki"
-                  },
-                  "favourites": 7142,
-                  "siteUrl": "https://anilist.co/character/6"
-                }
-              },
-              {
-                "node": {
-                  "id": 1086,
-                  "name": {
-                    "full": "Sousuke Aizen"
-                  },
-                  "favourites": 6696,
-                  "siteUrl": "https://anilist.co/character/1086"
-                }
-              },
-              {
-                "node": {
-                  "id": 908,
-                  "name": {
-                    "full": "Yoruichi Shihouin"
-                  },
-                  "favourites": 6643,
-                  "siteUrl": "https://anilist.co/character/908"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx269-d2GmRkJbMopq.png"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/269-08ar2HJOUAuL.jpg"
         },
         {
           "id": 530,
@@ -191,60 +41,10 @@
             "romaji": "Bishoujo Senshi Sailor Moon",
             "english": "Sailor Moon"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 2030,
-                  "name": {
-                    "full": "Usagi Tsukino"
-                  },
-                  "favourites": 2627,
-                  "siteUrl": "https://anilist.co/character/2030"
-                }
-              },
-              {
-                "node": {
-                  "id": 2367,
-                  "name": {
-                    "full": "Rei Hino"
-                  },
-                  "favourites": 1630,
-                  "siteUrl": "https://anilist.co/character/2367"
-                }
-              },
-              {
-                "node": {
-                  "id": 2825,
-                  "name": {
-                    "full": "Makoto Kino"
-                  },
-                  "favourites": 1152,
-                  "siteUrl": "https://anilist.co/character/2825"
-                }
-              },
-              {
-                "node": {
-                  "id": 2826,
-                  "name": {
-                    "full": "Minako Aino"
-                  },
-                  "favourites": 1106,
-                  "siteUrl": "https://anilist.co/character/2826"
-                }
-              },
-              {
-                "node": {
-                  "id": 2366,
-                  "name": {
-                    "full": "Ami Mizuno"
-                  },
-                  "favourites": 994,
-                  "siteUrl": "https://anilist.co/character/2366"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx530-O8q6KpJ244Qk.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/530.jpg"
         },
         {
           "id": 813,
@@ -252,60 +52,10 @@
             "romaji": "Dragon Ball Z",
             "english": "Dragon Ball Z"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 246,
-                  "name": {
-                    "full": "Gokuu Son"
-                  },
-                  "favourites": 8981,
-                  "siteUrl": "https://anilist.co/character/246"
-                }
-              },
-              {
-                "node": {
-                  "id": 913,
-                  "name": {
-                    "full": "Vegeta"
-                  },
-                  "favourites": 6768,
-                  "siteUrl": "https://anilist.co/character/913"
-                }
-              },
-              {
-                "node": {
-                  "id": 2707,
-                  "name": {
-                    "full": "Trunks"
-                  },
-                  "favourites": 3619,
-                  "siteUrl": "https://anilist.co/character/2707"
-                }
-              },
-              {
-                "node": {
-                  "id": 2093,
-                  "name": {
-                    "full": "Gohan Son"
-                  },
-                  "favourites": 3597,
-                  "siteUrl": "https://anilist.co/character/2093"
-                }
-              },
-              {
-                "node": {
-                  "id": 914,
-                  "name": {
-                    "full": "Piccolo"
-                  },
-                  "favourites": 3362,
-                  "siteUrl": "https://anilist.co/character/914"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx813-ZhnFNOeCU5dQ.png"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/813-03ZLvWJgR6Wd.jpg"
         },
         {
           "id": 1726,
@@ -313,60 +63,10 @@
             "romaji": "Devil May Cry",
             "english": "Devil May Cry"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 2880,
-                  "name": {
-                    "full": "Dante"
-                  },
-                  "favourites": 1296,
-                  "siteUrl": "https://anilist.co/character/2880"
-                }
-              },
-              {
-                "node": {
-                  "id": 3521,
-                  "name": {
-                    "full": "Lady"
-                  },
-                  "favourites": 187,
-                  "siteUrl": "https://anilist.co/character/3521"
-                }
-              },
-              {
-                "node": {
-                  "id": 2883,
-                  "name": {
-                    "full": "Trish"
-                  },
-                  "favourites": 80,
-                  "siteUrl": "https://anilist.co/character/2883"
-                }
-              },
-              {
-                "node": {
-                  "id": 5500,
-                  "name": {
-                    "full": "Patty Lowell"
-                  },
-                  "favourites": 32,
-                  "siteUrl": "https://anilist.co/character/5500"
-                }
-              },
-              {
-                "node": {
-                  "id": 5501,
-                  "name": {
-                    "full": "J.D.  Morrison"
-                  },
-                  "favourites": 13,
-                  "siteUrl": "https://anilist.co/character/5501"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1726-IrpH32PVADiO.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1726-HAUfEfHx4a0c.jpg"
         },
         {
           "id": 1816,
@@ -374,60 +74,10 @@
             "romaji": "Sonic X",
             "english": "Sonic X"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 2882,
-                  "name": {
-                    "full": "Sonic the Hedgehog"
-                  },
-                  "favourites": 1006,
-                  "siteUrl": "https://anilist.co/character/2882"
-                }
-              },
-              {
-                "node": {
-                  "id": 6379,
-                  "name": {
-                    "full": "Shadow the Hedgehog"
-                  },
-                  "favourites": 868,
-                  "siteUrl": "https://anilist.co/character/6379"
-                }
-              },
-              {
-                "node": {
-                  "id": 6377,
-                  "name": {
-                    "full": "Miles Prower"
-                  },
-                  "favourites": 296,
-                  "siteUrl": "https://anilist.co/character/6377"
-                }
-              },
-              {
-                "node": {
-                  "id": 6378,
-                  "name": {
-                    "full": "Knuckles the Echidna"
-                  },
-                  "favourites": 256,
-                  "siteUrl": "https://anilist.co/character/6378"
-                }
-              },
-              {
-                "node": {
-                  "id": 5507,
-                  "name": {
-                    "full": "Amy Rose"
-                  },
-                  "favourites": 221,
-                  "siteUrl": "https://anilist.co/character/5507"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx1816-yxbOVMuD7SAJ.png"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/1816-Kht0BR1Ft5An.jpg"
         },
         {
           "id": 11061,
@@ -435,60 +85,10 @@
             "romaji": "HUNTER×HUNTER (2011)",
             "english": "Hunter x Hunter (2011)"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 27,
-                  "name": {
-                    "full": "Killua Zoldyck"
-                  },
-                  "favourites": 31852,
-                  "siteUrl": "https://anilist.co/character/27"
-                }
-              },
-              {
-                "node": {
-                  "id": 28,
-                  "name": {
-                    "full": "Kurapika"
-                  },
-                  "favourites": 19401,
-                  "siteUrl": "https://anilist.co/character/28"
-                }
-              },
-              {
-                "node": {
-                  "id": 30,
-                  "name": {
-                    "full": "Gon Freecss"
-                  },
-                  "favourites": 13950,
-                  "siteUrl": "https://anilist.co/character/30"
-                }
-              },
-              {
-                "node": {
-                  "id": 31,
-                  "name": {
-                    "full": "Hisoka Morow"
-                  },
-                  "favourites": 12753,
-                  "siteUrl": "https://anilist.co/character/31"
-                }
-              },
-              {
-                "node": {
-                  "id": 58,
-                  "name": {
-                    "full": "Chrollo Lucilfer"
-                  },
-                  "favourites": 8755,
-                  "siteUrl": "https://anilist.co/character/58"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx11061-y5gsT1hoHuHw.png"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/11061-8WkkTZ6duKpq.jpg"
         },
         {
           "id": 14719,
@@ -496,60 +96,10 @@
             "romaji": "JoJo no Kimyou na Bouken (TV)",
             "english": "JoJo's Bizarre Adventure (TV)"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 6356,
-                  "name": {
-                    "full": "Joseph Joestar"
-                  },
-                  "favourites": 15918,
-                  "siteUrl": "https://anilist.co/character/6356"
-                }
-              },
-              {
-                "node": {
-                  "id": 4003,
-                  "name": {
-                    "full": "Joutarou Kuujou"
-                  },
-                  "favourites": 12979,
-                  "siteUrl": "https://anilist.co/character/4003"
-                }
-              },
-              {
-                "node": {
-                  "id": 4004,
-                  "name": {
-                    "full": "Dio Brando"
-                  },
-                  "favourites": 8693,
-                  "siteUrl": "https://anilist.co/character/4004"
-                }
-              },
-              {
-                "node": {
-                  "id": 8087,
-                  "name": {
-                    "full": "Jonathan Joestar"
-                  },
-                  "favourites": 2989,
-                  "siteUrl": "https://anilist.co/character/8087"
-                }
-              },
-              {
-                "node": {
-                  "id": 21959,
-                  "name": {
-                    "full": "Caesar Zeppeli"
-                  },
-                  "favourites": 2548,
-                  "siteUrl": "https://anilist.co/character/21959"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx14719-VT5dRzTBSZ0w.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/14719-m7Hv2AxcNNjM.jpg"
         },
         {
           "id": 21087,
@@ -557,60 +107,10 @@
             "romaji": "One Punch Man",
             "english": "One-Punch Man"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 73935,
-                  "name": {
-                    "full": "Saitama"
-                  },
-                  "favourites": 13622,
-                  "siteUrl": "https://anilist.co/character/73935"
-                }
-              },
-              {
-                "node": {
-                  "id": 81929,
-                  "name": {
-                    "full": "Tatsumaki"
-                  },
-                  "favourites": 8426,
-                  "siteUrl": "https://anilist.co/character/81929"
-                }
-              },
-              {
-                "node": {
-                  "id": 89277,
-                  "name": {
-                    "full": "Garou"
-                  },
-                  "favourites": 5848,
-                  "siteUrl": "https://anilist.co/character/89277"
-                }
-              },
-              {
-                "node": {
-                  "id": 73979,
-                  "name": {
-                    "full": "Genos"
-                  },
-                  "favourites": 5829,
-                  "siteUrl": "https://anilist.co/character/73979"
-                }
-              },
-              {
-                "node": {
-                  "id": 81931,
-                  "name": {
-                    "full": "Fubuki"
-                  },
-                  "favourites": 4114,
-                  "siteUrl": "https://anilist.co/character/81931"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21087-B5DHjqZ3kW4b.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21087-sHb9zUZFsHe1.jpg"
         },
         {
           "id": 21459,
@@ -618,60 +118,10 @@
             "romaji": "Boku no Hero Academia",
             "english": "My Hero Academia"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 89220,
-                  "name": {
-                    "full": "Shouto Todoroki"
-                  },
-                  "favourites": 16179,
-                  "siteUrl": "https://anilist.co/character/89220"
-                }
-              },
-              {
-                "node": {
-                  "id": 88892,
-                  "name": {
-                    "full": "Katsuki Bakugou"
-                  },
-                  "favourites": 15795,
-                  "siteUrl": "https://anilist.co/character/88892"
-                }
-              },
-              {
-                "node": {
-                  "id": 89028,
-                  "name": {
-                    "full": "Izuku Midoriya"
-                  },
-                  "favourites": 13434,
-                  "siteUrl": "https://anilist.co/character/89028"
-                }
-              },
-              {
-                "node": {
-                  "id": 89225,
-                  "name": {
-                    "full": "Shouta Aizawa"
-                  },
-                  "favourites": 8347,
-                  "siteUrl": "https://anilist.co/character/89225"
-                }
-              },
-              {
-                "node": {
-                  "id": 89224,
-                  "name": {
-                    "full": "Toshinori Yagi"
-                  },
-                  "favourites": 6591,
-                  "siteUrl": "https://anilist.co/character/89224"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/21459-yeVkolGKdGUV.jpg"
         },
         {
           "id": 34751,
@@ -679,40 +129,10 @@
             "romaji": "Kamen Rider",
             "english": "Kamen Rider"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 12291,
-                  "name": {
-                    "full": "Takeshi Hongo"
-                  },
-                  "favourites": 80,
-                  "siteUrl": "https://anilist.co/character/12291"
-                }
-              },
-              {
-                "node": {
-                  "id": 18032,
-                  "name": {
-                    "full": "Hayato Ichimonji"
-                  },
-                  "favourites": 39,
-                  "siteUrl": "https://anilist.co/character/18032"
-                }
-              },
-              {
-                "node": {
-                  "id": 18031,
-                  "name": {
-                    "full": "Taki Kazuya"
-                  },
-                  "favourites": 7,
-                  "siteUrl": "https://anilist.co/character/18031"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/medium/b34751-nidQJ7LwOsyQ.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/manga/banner/34751-GRvKCja6WNUA.jpg"
         },
         {
           "id": 101922,
@@ -720,60 +140,10 @@
             "romaji": "Kimetsu no Yaiba",
             "english": "Demon Slayer: Kimetsu no Yaiba"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 126071,
-                  "name": {
-                    "full": "Tanjirou Kamado"
-                  },
-                  "favourites": 16612,
-                  "siteUrl": "https://anilist.co/character/126071"
-                }
-              },
-              {
-                "node": {
-                  "id": 127518,
-                  "name": {
-                    "full": "Nezuko Kamado"
-                  },
-                  "favourites": 13619,
-                  "siteUrl": "https://anilist.co/character/127518"
-                }
-              },
-              {
-                "node": {
-                  "id": 129130,
-                  "name": {
-                    "full": "Inosuke Hashibira"
-                  },
-                  "favourites": 13433,
-                  "siteUrl": "https://anilist.co/character/129130"
-                }
-              },
-              {
-                "node": {
-                  "id": 129131,
-                  "name": {
-                    "full": "Zenitsu Agatsuma"
-                  },
-                  "favourites": 12514,
-                  "siteUrl": "https://anilist.co/character/129131"
-                }
-              },
-              {
-                "node": {
-                  "id": 130050,
-                  "name": {
-                    "full": "Giyuu Tomioka"
-                  },
-                  "favourites": 11567,
-                  "siteUrl": "https://anilist.co/character/130050"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx101922-WBsBl0ClmgYL.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/101922-33MtJGsUSxga.jpg"
         },
         {
           "id": 113415,
@@ -781,93 +151,741 @@
             "romaji": "Jujutsu Kaisen",
             "english": "JUJUTSU KAISEN"
           },
-          "characters": {
-            "edges": [
-              {
-                "node": {
-                  "id": 127691,
-                  "name": {
-                    "full": "Satoru Gojou"
-                  },
-                  "favourites": 36417,
-                  "siteUrl": "https://anilist.co/character/127691"
-                }
-              },
-              {
-                "node": {
-                  "id": 127212,
-                  "name": {
-                    "full": "Yuuji Itadori"
-                  },
-                  "favourites": 19412,
-                  "siteUrl": "https://anilist.co/character/127212"
-                }
-              },
-              {
-                "node": {
-                  "id": 126635,
-                  "name": {
-                    "full": "Megumi Fushiguro"
-                  },
-                  "favourites": 16169,
-                  "siteUrl": "https://anilist.co/character/126635"
-                }
-              },
-              {
-                "node": {
-                  "id": 133704,
-                  "name": {
-                    "full": "Kento Nanami"
-                  },
-                  "favourites": 12917,
-                  "siteUrl": "https://anilist.co/character/133704"
-                }
-              },
-              {
-                "node": {
-                  "id": 133700,
-                  "name": {
-                    "full": "Nobara Kugisaki"
-                  },
-                  "favourites": 12421,
-                  "siteUrl": "https://anilist.co/character/133700"
-                }
-              }
-            ]
-          }
+          "coverImage": {
+            "extraLarge": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx113415-LHBAeoZDIsnF.jpg"
+          },
+          "bannerImage": "https://s4.anilist.co/file/anilistcdn/media/anime/banner/113415-jQBSkxWAAk83.jpg"
         }
       ]
     },
-    "chosen": {
+    "characters1": {
       "characters": [
+        {
+          "id": 5,
+          "name": {
+            "full": "Ichigo Kurosaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b5-a7bkJgjhhigE.png"
+          },
+          "favourites": 13561,
+          "siteUrl": "https://anilist.co/character/5"
+        },
+        {
+          "id": 6,
+          "name": {
+            "full": "Rukia Kuchiki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6-25WoBeWMZXBc.png"
+          },
+          "favourites": 7142,
+          "siteUrl": "https://anilist.co/character/6"
+        },
+        {
+          "id": 7,
+          "name": {
+            "full": "Orihime Inoue"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b7-JdR4betokDjR.jpg"
+          },
+          "favourites": 3723,
+          "siteUrl": "https://anilist.co/character/7"
+        },
+        {
+          "id": 13,
+          "name": {
+            "full": "Sasuke Uchiha"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b13-SISLEw1oAD7a.png"
+          },
+          "favourites": 12061,
+          "siteUrl": "https://anilist.co/character/13"
+        },
+        {
+          "id": 14,
+          "name": {
+            "full": "Itachi Uchiha"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b14-9Kb1E5oel1ke.png"
+          },
+          "favourites": 19403,
+          "siteUrl": "https://anilist.co/character/14"
+        },
+        {
+          "id": 17,
+          "name": {
+            "full": "Naruto Uzumaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b17-phjcWCkRuIhu.png"
+          },
+          "favourites": 16540,
+          "siteUrl": "https://anilist.co/character/17"
+        },
+        {
+          "id": 27,
+          "name": {
+            "full": "Killua Zoldyck"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b27-Z5O02kQUydpT.jpg"
+          },
+          "favourites": 31852,
+          "siteUrl": "https://anilist.co/character/27"
+        },
+        {
+          "id": 28,
+          "name": {
+            "full": "Kurapika"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b28-ivA7UGnfE40a.png"
+          },
+          "favourites": 19401,
+          "siteUrl": "https://anilist.co/character/28"
+        },
+        {
+          "id": 29,
+          "name": {
+            "full": "Leorio Paradinight"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b29-RgzoSeKmDYzl.jpg"
+          },
+          "favourites": 5935,
+          "siteUrl": "https://anilist.co/character/29"
+        },
+        {
+          "id": 30,
+          "name": {
+            "full": "Gon Freecss"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b30-lyFExKyDhefc.jpg"
+          },
+          "favourites": 13950,
+          "siteUrl": "https://anilist.co/character/30"
+        },
+        {
+          "id": 31,
+          "name": {
+            "full": "Hisoka Morow"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b31-FZckOuu7L1un.png"
+          },
+          "favourites": 12753,
+          "siteUrl": "https://anilist.co/character/31"
+        },
+        {
+          "id": 40,
+          "name": {
+            "full": "Luffy Monkey"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b40-MNypXsxSRb1R.png"
+          },
+          "favourites": 29079,
+          "siteUrl": "https://anilist.co/character/40"
+        },
+        {
+          "id": 57,
+          "name": {
+            "full": "Illumi Zoldyck"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b57-pTFguojSOQZW.png"
+          },
+          "favourites": 2265,
+          "siteUrl": "https://anilist.co/character/57"
+        },
+        {
+          "id": 58,
+          "name": {
+            "full": "Chrollo Lucilfer"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b58-USOmsz3nursi.jpg"
+          },
+          "favourites": 8755,
+          "siteUrl": "https://anilist.co/character/58"
+        },
+        {
+          "id": 61,
+          "name": {
+            "full": "Robin Nico"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b61-ywXUyyocEEqt.png"
+          },
+          "favourites": 12461,
+          "siteUrl": "https://anilist.co/character/61"
+        },
+        {
+          "id": 62,
+          "name": {
+            "full": "Zoro Roronoa"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b62-S7oAeA9WInjV.png"
+          },
+          "favourites": 22881,
+          "siteUrl": "https://anilist.co/character/62"
+        },
+        {
+          "id": 85,
+          "name": {
+            "full": "Kakashi Hatake"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b85-mkVBh2yjxjmx.png"
+          },
+          "favourites": 18827,
+          "siteUrl": "https://anilist.co/character/85"
+        },
+        {
+          "id": 145,
+          "name": {
+            "full": "Sakura Haruno"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b145-IorfpI8arxeX.png"
+          },
+          "favourites": 2680,
+          "siteUrl": "https://anilist.co/character/145"
+        },
+        {
+          "id": 210,
+          "name": {
+            "full": "Kisuke Urahara"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b210-mw01NrQfRjzT.png"
+          },
+          "favourites": 7679,
+          "siteUrl": "https://anilist.co/character/210"
+        },
+        {
+          "id": 245,
+          "name": {
+            "full": "Toushirou Hitsugaya"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b245-buy3Cfn6IFSB.jpg"
+          },
+          "favourites": 3329,
+          "siteUrl": "https://anilist.co/character/245"
+        },
+        {
+          "id": 246,
+          "name": {
+            "full": "Gokuu Son"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/246-wsRRr6z1kii8.png"
+          },
+          "favourites": 8981,
+          "siteUrl": "https://anilist.co/character/246"
+        },
+        {
+          "id": 305,
+          "name": {
+            "full": "Sanji"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b305-6lisPmHtCnLT.png"
+          },
+          "favourites": 12369,
+          "siteUrl": "https://anilist.co/character/305"
+        },
+        {
+          "id": 306,
+          "name": {
+            "full": "Rock Lee"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b306-oUTOO45xInXt.png"
+          },
+          "favourites": 4766,
+          "siteUrl": "https://anilist.co/character/306"
+        },
+        {
+          "id": 309,
+          "name": {
+            "full": "Chopper Tony Tony"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b309-H64NhbJ2ywIQ.jpg"
+          },
+          "favourites": 7044,
+          "siteUrl": "https://anilist.co/character/309"
+        },
+        {
+          "id": 678,
+          "name": {
+            "full": "Bulma"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b678-2YCe13F0tFos.jpg"
+          },
+          "favourites": 1457,
+          "siteUrl": "https://anilist.co/character/678"
+        },
+        {
+          "id": 723,
+          "name": {
+            "full": "Nami"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b723-vp5hPptgnNEC.png"
+          },
+          "favourites": 8299,
+          "siteUrl": "https://anilist.co/character/723"
+        },
+        {
+          "id": 724,
+          "name": {
+            "full": "Usopp"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b724-GFGgI9AJQkfy.jpg"
+          },
+          "favourites": 5192,
+          "siteUrl": "https://anilist.co/character/724"
+        },
+        {
+          "id": 727,
+          "name": {
+            "full": "Shanks"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b727-wUJx7M1z5xON.png"
+          },
+          "favourites": 4786,
+          "siteUrl": "https://anilist.co/character/727"
+        },
+        {
+          "id": 907,
+          "name": {
+            "full": "Byakuya Kuchiki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b907-kgnDKeMtEN5y.png"
+          },
+          "favourites": 3166,
+          "siteUrl": "https://anilist.co/character/907"
+        },
+        {
+          "id": 908,
+          "name": {
+            "full": "Yoruichi Shihouin"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b908-JSYUkJLCw1f0.png"
+          },
+          "favourites": 6643,
+          "siteUrl": "https://anilist.co/character/908"
+        },
+        {
+          "id": 909,
+          "name": {
+            "full": "Kenpachi Zaraki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b909-slhoFBon7oiH.jpg"
+          },
+          "favourites": 5680,
+          "siteUrl": "https://anilist.co/character/909"
+        },
+        {
+          "id": 913,
+          "name": {
+            "full": "Vegeta"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b913-NIFkKazWM8VO.png"
+          },
+          "favourites": 6768,
+          "siteUrl": "https://anilist.co/character/913"
+        },
+        {
+          "id": 914,
+          "name": {
+            "full": "Piccolo"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b914-KuS8AWjqBrqa.jpg"
+          },
+          "favourites": 3362,
+          "siteUrl": "https://anilist.co/character/914"
+        },
+        {
+          "id": 1012,
+          "name": {
+            "full": "Majin Boo"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/1012.jpg"
+          },
+          "favourites": 611,
+          "siteUrl": "https://anilist.co/character/1012"
+        },
+        {
+          "id": 1080,
+          "name": {
+            "full": "Grimmjow Jaegerjaquez"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1080-JUNo2Or0UGZg.jpg"
+          },
+          "favourites": 3950,
+          "siteUrl": "https://anilist.co/character/1080"
+        },
+        {
+          "id": 1081,
+          "name": {
+            "full": "Ulquiorra Cifer"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1081-xLTqHfLL2I2W.png"
+          },
+          "favourites": 4307,
+          "siteUrl": "https://anilist.co/character/1081"
+        },
+        {
+          "id": 1084,
+          "name": {
+            "full": "Shinji Hirako"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1084-36qzqGdvxVLI.jpg"
+          },
+          "favourites": 2389,
+          "siteUrl": "https://anilist.co/character/1084"
+        },
+        {
+          "id": 1086,
+          "name": {
+            "full": "Sousuke Aizen"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1086-qR9218BjZTC0.png"
+          },
+          "favourites": 6696,
+          "siteUrl": "https://anilist.co/character/1086"
+        },
+        {
+          "id": 1555,
+          "name": {
+            "full": "Hinata Hyuuga"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1555-Q41GLTV3FvYF.png"
+          },
+          "favourites": 5466,
+          "siteUrl": "https://anilist.co/character/1555"
+        },
+        {
+          "id": 1662,
+          "name": {
+            "full": "Gaara"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b1662-4E5J0LX9jZKZ.png"
+          },
+          "favourites": 6761,
+          "siteUrl": "https://anilist.co/character/1662"
+        },
+        {
+          "id": 2007,
+          "name": {
+            "full": "Shikamaru Nara"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2007-QaesJlIZDifj.jpg"
+          },
+          "favourites": 7770,
+          "siteUrl": "https://anilist.co/character/2007"
+        },
+        {
+          "id": 2030,
+          "name": {
+            "full": "Usagi Tsukino"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2030-GQvVYPEYkXCy.jpg"
+          },
+          "favourites": 2627,
+          "siteUrl": "https://anilist.co/character/2030"
+        },
+        {
+          "id": 2072,
+          "name": {
+            "full": "Ace Portgas"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2072-Lc6jEdsueJUK.jpg"
+          },
+          "favourites": 6699,
+          "siteUrl": "https://anilist.co/character/2072"
+        },
+        {
+          "id": 2093,
+          "name": {
+            "full": "Gohan Son"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2093-kdFZhqcNSsqW.png"
+          },
+          "favourites": 3597,
+          "siteUrl": "https://anilist.co/character/2093"
+        },
+        {
+          "id": 2159,
+          "name": {
+            "full": "Kuririn"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2159-qtEuMYyOUkwY.jpg"
+          },
+          "favourites": 901,
+          "siteUrl": "https://anilist.co/character/2159"
+        },
+        {
+          "id": 2366,
+          "name": {
+            "full": "Ami Mizuno"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2366-IJmfKZoSYT3N.png"
+          },
+          "favourites": 994,
+          "siteUrl": "https://anilist.co/character/2366"
+        },
+        {
+          "id": 2367,
+          "name": {
+            "full": "Rei Hino"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2367-KAExXjTB13mJ.png"
+          },
+          "favourites": 1630,
+          "siteUrl": "https://anilist.co/character/2367"
+        },
+        {
+          "id": 2423,
+          "name": {
+            "full": "Jiraiya"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2423-RO5MyoXSA9OL.png"
+          },
+          "favourites": 5985,
+          "siteUrl": "https://anilist.co/character/2423"
+        },
+        {
+          "id": 2535,
+          "name": {
+            "full": "Minato Namikaze"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2535-Xq9WKNPJQEt3.png"
+          },
+          "favourites": 5447,
+          "siteUrl": "https://anilist.co/character/2535"
+        },
+        {
+          "id": 2707,
+          "name": {
+            "full": "Trunks"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2707-YKWmn4q87oF8.png"
+          },
+          "favourites": 3619,
+          "siteUrl": "https://anilist.co/character/2707"
+        }
+      ]
+    },
+    "characters2": {
+      "characters": [
+        {
+          "id": 2825,
+          "name": {
+            "full": "Makoto Kino"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2825-d7HrsHjJgixD.png"
+          },
+          "favourites": 1152,
+          "siteUrl": "https://anilist.co/character/2825"
+        },
+        {
+          "id": 2826,
+          "name": {
+            "full": "Minako Aino"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2826-BwX3oCmxTo6A.png"
+          },
+          "favourites": 1106,
+          "siteUrl": "https://anilist.co/character/2826"
+        },
+        {
+          "id": 2827,
+          "name": {
+            "full": "Chibiusa"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2827-XDpzQoIQSPL8.jpg"
+          },
+          "favourites": 456,
+          "siteUrl": "https://anilist.co/character/2827"
+        },
+        {
+          "id": 2828,
+          "name": {
+            "full": "Setsuna Meiou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2828-1mJZhqN5Tzoo.png"
+          },
+          "favourites": 382,
+          "siteUrl": "https://anilist.co/character/2828"
+        },
+        {
+          "id": 2829,
+          "name": {
+            "full": "Michiru Kaiou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2829-UlgVH6pJExiB.png"
+          },
+          "favourites": 616,
+          "siteUrl": "https://anilist.co/character/2829"
+        },
+        {
+          "id": 2830,
+          "name": {
+            "full": "Haruka Tenou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2830-m2n08NMoFPRy.jpg"
+          },
+          "favourites": 769,
+          "siteUrl": "https://anilist.co/character/2830"
+        },
+        {
+          "id": 2875,
+          "name": {
+            "full": "Hotaru Tomoe"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2875-kces9U1sPUNm.png"
+          },
+          "favourites": 903,
+          "siteUrl": "https://anilist.co/character/2875"
+        },
         {
           "id": 2880,
           "name": {
             "full": "Dante"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n2880-gaED0etMoJSk.png"
+          },
           "favourites": 1296,
           "siteUrl": "https://anilist.co/character/2880"
+        },
+        {
+          "id": 2882,
+          "name": {
+            "full": "Sonic the Hedgehog"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b2882-i2rD5jJr1zlZ.png"
+          },
+          "favourites": 1006,
+          "siteUrl": "https://anilist.co/character/2882"
         },
         {
           "id": 2883,
           "name": {
             "full": "Trish"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/2883.jpg"
+          },
           "favourites": 80,
           "siteUrl": "https://anilist.co/character/2883"
+        },
+        {
+          "id": 3180,
+          "name": {
+            "full": "Pain"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b3180-ITMGBLWNBOgV.png"
+          },
+          "favourites": 4971,
+          "siteUrl": "https://anilist.co/character/3180"
+        },
+        {
+          "id": 3195,
+          "name": {
+            "full": "Feitan Portor"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/3195.jpg"
+          },
+          "favourites": 3955,
+          "siteUrl": "https://anilist.co/character/3195"
         },
         {
           "id": 3521,
           "name": {
             "full": "Lady"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b3521-qtBGC2WUX1m9.png"
+          },
           "favourites": 187,
           "siteUrl": "https://anilist.co/character/3521"
+        },
+        {
+          "id": 3694,
+          "name": {
+            "full": "Freeza"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b3694-bDfOdSSdFfPv.png"
+          },
+          "favourites": 1358,
+          "siteUrl": "https://anilist.co/character/3694"
+        },
+        {
+          "id": 3908,
+          "name": {
+            "full": "Cell"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/3908.jpg"
+          },
+          "favourites": 1078,
+          "siteUrl": "https://anilist.co/character/3908"
         },
         {
           "id": 4003,
           "name": {
             "full": "Joutarou Kuujou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b4003-gWDSEGbeOAll.png"
           },
           "favourites": 12979,
           "siteUrl": "https://anilist.co/character/4003"
@@ -877,77 +895,1028 @@
           "name": {
             "full": "Dio Brando"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b4004-w0OtWuvjhftG.png"
+          },
           "favourites": 8693,
           "siteUrl": "https://anilist.co/character/4004"
+        },
+        {
+          "id": 4013,
+          "name": {
+            "full": "Mamoru Chiba"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b4013-pnQ2obKyW7Tv.png"
+          },
+          "favourites": 694,
+          "siteUrl": "https://anilist.co/character/4013"
+        },
+        {
+          "id": 4318,
+          "name": {
+            "full": "Jinzouningen 18-gou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b4318-HfIy9rOIOZXM.png"
+          },
+          "favourites": 1176,
+          "siteUrl": "https://anilist.co/character/4318"
+        },
+        {
+          "id": 4368,
+          "name": {
+            "full": "Jean-Pierre Polnareff"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b4368-1KToX8uSi1U1.png"
+          },
+          "favourites": 4380,
+          "siteUrl": "https://anilist.co/character/4368"
+        },
+        {
+          "id": 5407,
+          "name": {
+            "full": "Luna"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/5407.jpg"
+          },
+          "favourites": 489,
+          "siteUrl": "https://anilist.co/character/5407"
+        },
+        {
+          "id": 5500,
+          "name": {
+            "full": "Patty Lowell"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/5500.jpg"
+          },
+          "favourites": 32,
+          "siteUrl": "https://anilist.co/character/5500"
+        },
+        {
+          "id": 5501,
+          "name": {
+            "full": "J.D.  Morrison"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/5501.jpg"
+          },
+          "favourites": 13,
+          "siteUrl": "https://anilist.co/character/5501"
+        },
+        {
+          "id": 5507,
+          "name": {
+            "full": "Amy Rose"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b5507-i813suldoh4r.jpg"
+          },
+          "favourites": 221,
+          "siteUrl": "https://anilist.co/character/5507"
+        },
+        {
+          "id": 5627,
+          "name": {
+            "full": "Brook"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b5627-av8oD3zhKvDl.png"
+          },
+          "favourites": 4178,
+          "siteUrl": "https://anilist.co/character/5627"
+        },
+        {
+          "id": 5833,
+          "name": {
+            "full": "Shizuku Murasaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/5833.jpg"
+          },
+          "favourites": 2487,
+          "siteUrl": "https://anilist.co/character/5833"
+        },
+        {
+          "id": 6122,
+          "name": {
+            "full": "Bardock"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6122-N8XCxV2YPd1r.png"
+          },
+          "favourites": 735,
+          "siteUrl": "https://anilist.co/character/6122"
         },
         {
           "id": 6356,
           "name": {
             "full": "Joseph Joestar"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6356-RImEfUfHpC58.png"
+          },
           "favourites": 15918,
           "siteUrl": "https://anilist.co/character/6356"
+        },
+        {
+          "id": 6377,
+          "name": {
+            "full": "Miles Prower"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6377-JMNcOGMs7sI2.jpg"
+          },
+          "favourites": 296,
+          "siteUrl": "https://anilist.co/character/6377"
+        },
+        {
+          "id": 6378,
+          "name": {
+            "full": "Knuckles the Echidna"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6378-xVv7UVBsk8r8.jpg"
+          },
+          "favourites": 256,
+          "siteUrl": "https://anilist.co/character/6378"
+        },
+        {
+          "id": 6379,
+          "name": {
+            "full": "Shadow the Hedgehog"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6379-QHHZ9Ksx0ZGo.png"
+          },
+          "favourites": 868,
+          "siteUrl": "https://anilist.co/character/6379"
+        },
+        {
+          "id": 6380,
+          "name": {
+            "full": "Rouge the Bat"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6380-yI9lAyTDZHsu.png"
+          },
+          "favourites": 163,
+          "siteUrl": "https://anilist.co/character/6380"
+        },
+        {
+          "id": 6672,
+          "name": {
+            "full": "Ivo Robotnik"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b6672-mfpc0HEGdLBz.jpg"
+          },
+          "favourites": 146,
+          "siteUrl": "https://anilist.co/character/6672"
         },
         {
           "id": 7805,
           "name": {
             "full": "Minami Kotarou"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b7805-xgF5IoGUpcFh.png"
+          },
           "favourites": 28,
           "siteUrl": "https://anilist.co/character/7805"
+        },
+        {
+          "id": 8945,
+          "name": {
+            "full": "Noriaki Kakyouin"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/8945-gyPfrVpCb5CF.jpg"
+          },
+          "favourites": 4604,
+          "siteUrl": "https://anilist.co/character/8945"
         },
         {
           "id": 10529,
           "name": {
             "full": "Giorno Giovanna"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b10529-AloL8jjZwjsg.png"
+          },
           "favourites": 6282,
           "siteUrl": "https://anilist.co/character/10529"
+        },
+        {
+          "id": 11222,
+          "name": {
+            "full": "Jolyne Kuujou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b11222-Se9QoJHDSeYY.png"
+          },
+          "favourites": 7568,
+          "siteUrl": "https://anilist.co/character/11222"
+        },
+        {
+          "id": 12055,
+          "name": {
+            "full": "Yoshikage Kira"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b12055-eCEkIVV4qoCu.png"
+          },
+          "favourites": 7981,
+          "siteUrl": "https://anilist.co/character/12055"
         },
         {
           "id": 12291,
           "name": {
             "full": "Takeshi Hongo"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b12291-sbDYHrbP4Fbw.png"
+          },
           "favourites": 80,
           "siteUrl": "https://anilist.co/character/12291"
+        },
+        {
+          "id": 12300,
+          "name": {
+            "full": "Neferpitou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b12300-kYzopQUTLa9A.png"
+          },
+          "favourites": 2476,
+          "siteUrl": "https://anilist.co/character/12300"
         },
         {
           "id": 12359,
           "name": {
             "full": "Vergil"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b12359-utQI3ScA2WE5.png"
+          },
           "favourites": 449,
           "siteUrl": "https://anilist.co/character/12359"
+        },
+        {
+          "id": 12659,
+          "name": {
+            "full": "Rohan Kishibe"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b12659-hgT3g7q7oHnU.png"
+          },
+          "favourites": 6346,
+          "siteUrl": "https://anilist.co/character/12659"
+        },
+        {
+          "id": 13045,
+          "name": {
+            "full": "Bruno Bucciarati"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b13045-TIpIF82cMkG9.png"
+          },
+          "favourites": 6190,
+          "siteUrl": "https://anilist.co/character/13045"
+        },
+        {
+          "id": 13084,
+          "name": {
+            "full": "Guido Mista"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b13084-DMCv7SP1uRBq.png"
+          },
+          "favourites": 4168,
+          "siteUrl": "https://anilist.co/character/13084"
         },
         {
           "id": 13085,
           "name": {
             "full": "Jousuke Higashikata"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b13085-CkmgXL7SSLxL.jpg"
+          },
           "favourites": 8108,
           "siteUrl": "https://anilist.co/character/13085"
+        },
+        {
+          "id": 13767,
+          "name": {
+            "full": "Law Trafalgar"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b13767-U604OJN9dxCn.jpg"
+          },
+          "favourites": 8625,
+          "siteUrl": "https://anilist.co/character/13767"
+        },
+        {
+          "id": 14489,
+          "name": {
+            "full": "Isaac Netero"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b14489-WgGsdlQJka65.jpg"
+          },
+          "favourites": 2533,
+          "siteUrl": "https://anilist.co/character/14489"
+        },
+        {
+          "id": 14739,
+          "name": {
+            "full": "Cream the Rabbit"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/14739.jpg"
+          },
+          "favourites": 104,
+          "siteUrl": "https://anilist.co/character/14739"
+        },
+        {
+          "id": 14742,
+          "name": {
+            "full": "Cosmo"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/14742.jpg"
+          },
+          "favourites": 56,
+          "siteUrl": "https://anilist.co/character/14742"
+        },
+        {
+          "id": 14763,
+          "name": {
+            "full": "Espio the Chameleon"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/14763.jpg"
+          },
+          "favourites": 33,
+          "siteUrl": "https://anilist.co/character/14763"
+        }
+      ]
+    },
+    "characters3": {
+      "characters": [
+        {
+          "id": 14764,
+          "name": {
+            "full": "Vector the Crocodile"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/14764.jpg"
+          },
+          "favourites": 34,
+          "siteUrl": "https://anilist.co/character/14764"
+        },
+        {
+          "id": 16342,
+          "name": {
+            "full": "Hancock Boa"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b16342-kVOF6V5Q94go.png"
+          },
+          "favourites": 3806,
+          "siteUrl": "https://anilist.co/character/16342"
+        },
+        {
+          "id": 16500,
+          "name": {
+            "full": "Sparda"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/16500.jpg"
+          },
+          "favourites": 9,
+          "siteUrl": "https://anilist.co/character/16500"
+        },
+        {
+          "id": 17655,
+          "name": {
+            "full": "Metal Sonic"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/17655.jpg"
+          },
+          "favourites": 129,
+          "siteUrl": "https://anilist.co/character/17655"
         },
         {
           "id": 18032,
           "name": {
             "full": "Hayato Ichimonji"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b18032-5wi2O79ItXt3.png"
+          },
           "favourites": 39,
           "siteUrl": "https://anilist.co/character/18032"
+        },
+        {
+          "id": 18044,
+          "name": {
+            "full": "Daisuke Yamamoto"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b18044-7ccWq7L4RZLQ.png"
+          },
+          "favourites": 13,
+          "siteUrl": "https://anilist.co/character/18044"
+        },
+        {
+          "id": 23277,
+          "name": {
+            "full": "Meruem"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b23277-EYmIxzL64Mji.png"
+          },
+          "favourites": 8661,
+          "siteUrl": "https://anilist.co/character/23277"
+        },
+        {
+          "id": 41081,
+          "name": {
+            "full": "Shigeru Jou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b41081-LqGAsm7iB6Sh.png"
+          },
+          "favourites": 9,
+          "siteUrl": "https://anilist.co/character/41081"
+        },
+        {
+          "id": 73935,
+          "name": {
+            "full": "Saitama"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b73935-ON5d0mAcrItd.jpg"
+          },
+          "favourites": 13622,
+          "siteUrl": "https://anilist.co/character/73935"
+        },
+        {
+          "id": 73979,
+          "name": {
+            "full": "Genos"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b73979-tVi9maPID881.jpg"
+          },
+          "favourites": 5829,
+          "siteUrl": "https://anilist.co/character/73979"
+        },
+        {
+          "id": 74167,
+          "name": {
+            "full": "Onsoku no Sonic"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b74167-FE8EtGtHUM77.png"
+          },
+          "favourites": 1954,
+          "siteUrl": "https://anilist.co/character/74167"
+        },
+        {
+          "id": 81141,
+          "name": {
+            "full": "Bang "
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n81141-1ml7Q6X2B508.png"
+          },
+          "favourites": 1077,
+          "siteUrl": "https://anilist.co/character/81141"
+        },
+        {
+          "id": 81929,
+          "name": {
+            "full": "Tatsumaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b81929-WPVp2LQoWgkc.png"
+          },
+          "favourites": 8426,
+          "siteUrl": "https://anilist.co/character/81929"
+        },
+        {
+          "id": 81931,
+          "name": {
+            "full": "Fubuki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b81931-fmouMoprPVbV.png"
+          },
+          "favourites": 4114,
+          "siteUrl": "https://anilist.co/character/81931"
+        },
+        {
+          "id": 81935,
+          "name": {
+            "full": "Satoru"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b81935-NGDgB9J4MMlF.png"
+          },
+          "favourites": 1838,
+          "siteUrl": "https://anilist.co/character/81935"
+        },
+        {
+          "id": 88892,
+          "name": {
+            "full": "Katsuki Bakugou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b88892-bdOha3lNcaN6.png"
+          },
+          "favourites": 15795,
+          "siteUrl": "https://anilist.co/character/88892"
+        },
+        {
+          "id": 88907,
+          "name": {
+            "full": "King"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n88907-M7QLjYvp2LEp.png"
+          },
+          "favourites": 1412,
+          "siteUrl": "https://anilist.co/character/88907"
+        },
+        {
+          "id": 89028,
+          "name": {
+            "full": "Izuku Midoriya"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89028-8w1I9o1ISHMg.png"
+          },
+          "favourites": 13434,
+          "siteUrl": "https://anilist.co/character/89028"
+        },
+        {
+          "id": 89156,
+          "name": {
+            "full": "Bad"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89156-kGKJyhWnCTHy.png"
+          },
+          "favourites": 1338,
+          "siteUrl": "https://anilist.co/character/89156"
+        },
+        {
+          "id": 89220,
+          "name": {
+            "full": "Shouto Todoroki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89220-KNBwaVFAR8FD.png"
+          },
+          "favourites": 16179,
+          "siteUrl": "https://anilist.co/character/89220"
+        },
+        {
+          "id": 89221,
+          "name": {
+            "full": "Ochako Uraraka"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89221-gSF2a4gPbG4m.png"
+          },
+          "favourites": 5415,
+          "siteUrl": "https://anilist.co/character/89221"
+        },
+        {
+          "id": 89223,
+          "name": {
+            "full": "Tsuyu Asui"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89223-5762vburxnlz.png"
+          },
+          "favourites": 4126,
+          "siteUrl": "https://anilist.co/character/89223"
+        },
+        {
+          "id": 89224,
+          "name": {
+            "full": "Toshinori Yagi"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89224-K6KEuQAuYKzq.jpg"
+          },
+          "favourites": 6591,
+          "siteUrl": "https://anilist.co/character/89224"
+        },
+        {
+          "id": 89225,
+          "name": {
+            "full": "Shouta Aizawa"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89225-XBgvUhI9naVI.png"
+          },
+          "favourites": 8347,
+          "siteUrl": "https://anilist.co/character/89225"
+        },
+        {
+          "id": 89226,
+          "name": {
+            "full": "Tomura Shigaraki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89226-qGXqFthO4SM3.jpg"
+          },
+          "favourites": 5155,
+          "siteUrl": "https://anilist.co/character/89226"
+        },
+        {
+          "id": 89243,
+          "name": {
+            "full": "Eijirou Kirishima"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89243-R2WJlNuj3aEs.jpg"
+          },
+          "favourites": 6203,
+          "siteUrl": "https://anilist.co/character/89243"
+        },
+        {
+          "id": 89249,
+          "name": {
+            "full": "Denki Kaminari"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89249-Ygc30RlYoFta.png"
+          },
+          "favourites": 4365,
+          "siteUrl": "https://anilist.co/character/89249"
+        },
+        {
+          "id": 89263,
+          "name": {
+            "full": "Boros-sama"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n89263-GPItRQ64F27D.png"
+          },
+          "favourites": 359,
+          "siteUrl": "https://anilist.co/character/89263"
+        },
+        {
+          "id": 89277,
+          "name": {
+            "full": "Garou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89277-xBGb4B5YISXg.png"
+          },
+          "favourites": 5848,
+          "siteUrl": "https://anilist.co/character/89277"
+        },
+        {
+          "id": 89897,
+          "name": {
+            "full": "Kyouka Jirou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89897-5vU7N3ayiKRr.png"
+          },
+          "favourites": 3851,
+          "siteUrl": "https://anilist.co/character/89897"
+        },
+        {
+          "id": 89898,
+          "name": {
+            "full": "Fumikage Tokoyami"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b89898-yAYDmPQPSOTV.png"
+          },
+          "favourites": 3344,
+          "siteUrl": "https://anilist.co/character/89898"
+        },
+        {
+          "id": 126071,
+          "name": {
+            "full": "Tanjirou Kamado"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b126071-BTNEc1nRIv68.png"
+          },
+          "favourites": 16612,
+          "siteUrl": "https://anilist.co/character/126071"
+        },
+        {
+          "id": 126635,
+          "name": {
+            "full": "Megumi Fushiguro"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b126635-L0y3I92JSUkN.png"
+          },
+          "favourites": 16169,
+          "siteUrl": "https://anilist.co/character/126635"
+        },
+        {
+          "id": 127212,
+          "name": {
+            "full": "Yuuji Itadori"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b127212-FVm2tD0erQ5B.png"
+          },
+          "favourites": 19412,
+          "siteUrl": "https://anilist.co/character/127212"
+        },
+        {
+          "id": 127518,
+          "name": {
+            "full": "Nezuko Kamado"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b127518-NRlq1CQ1v1ro.png"
+          },
+          "favourites": 13619,
+          "siteUrl": "https://anilist.co/character/127518"
+        },
+        {
+          "id": 127691,
+          "name": {
+            "full": "Satoru Gojou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b127691-9zqh1xpIubn7.png"
+          },
+          "favourites": 36417,
+          "siteUrl": "https://anilist.co/character/127691"
+        },
+        {
+          "id": 129130,
+          "name": {
+            "full": "Inosuke Hashibira"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n129130-SJC0Kn1DU39E.jpg"
+          },
+          "favourites": 13433,
+          "siteUrl": "https://anilist.co/character/129130"
+        },
+        {
+          "id": 129131,
+          "name": {
+            "full": "Zenitsu Agatsuma"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b129131-FZrQ7lSlxmEr.png"
+          },
+          "favourites": 12514,
+          "siteUrl": "https://anilist.co/character/129131"
+        },
+        {
+          "id": 129132,
+          "name": {
+            "full": "Muzan Kibutsuji"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b129132-4nIZakUZ1o8W.jpg"
+          },
+          "favourites": 1888,
+          "siteUrl": "https://anilist.co/character/129132"
+        },
+        {
+          "id": 129133,
+          "name": {
+            "full": "Kyoujurou Rengoku"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b129133-VlTPowwt68rJ.png"
+          },
+          "favourites": 10621,
+          "siteUrl": "https://anilist.co/character/129133"
+        },
+        {
+          "id": 129571,
+          "name": {
+            "full": "Yuuta Okkotsu"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b129571-GHJk7gviHOOw.jpg"
+          },
+          "favourites": 11189,
+          "siteUrl": "https://anilist.co/character/129571"
+        },
+        {
+          "id": 130050,
+          "name": {
+            "full": "Giyuu Tomioka"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b130050-qsLThJs5VIbz.png"
+          },
+          "favourites": 11567,
+          "siteUrl": "https://anilist.co/character/130050"
+        },
+        {
+          "id": 133699,
+          "name": {
+            "full": "Suguru Getou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b133699-FCnXaISgazAi.png"
+          },
+          "favourites": 7865,
+          "siteUrl": "https://anilist.co/character/133699"
+        },
+        {
+          "id": 133700,
+          "name": {
+            "full": "Nobara Kugisaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b133700-f6sOO3TcgLV6.png"
+          },
+          "favourites": 12421,
+          "siteUrl": "https://anilist.co/character/133700"
+        },
+        {
+          "id": 133701,
+          "name": {
+            "full": "Sukuna"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b133701-rCQuDpHr3UZL.png"
+          },
+          "favourites": 10990,
+          "siteUrl": "https://anilist.co/character/133701"
+        },
+        {
+          "id": 133704,
+          "name": {
+            "full": "Kento Nanami"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b133704-8wLTGjc234q2.png"
+          },
+          "favourites": 12917,
+          "siteUrl": "https://anilist.co/character/133704"
+        },
+        {
+          "id": 133835,
+          "name": {
+            "full": "Zombieman"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/n133835-7dbqvi4YzpRC.png"
+          },
+          "favourites": 555,
+          "siteUrl": "https://anilist.co/character/133835"
+        },
+        {
+          "id": 134167,
+          "name": {
+            "full": "Maki Zenin"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b134167-5TCytk45YByD.png"
+          },
+          "favourites": 12218,
+          "siteUrl": "https://anilist.co/character/134167"
+        },
+        {
+          "id": 136069,
+          "name": {
+            "full": "Muichirou Tokitou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b136069-6PLglx4tETUX.png"
+          },
+          "favourites": 4878,
+          "siteUrl": "https://anilist.co/character/136069"
+        },
+        {
+          "id": 136070,
+          "name": {
+            "full": "Shinobu Kochou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b136070-MC9LLxJsHyHE.png"
+          },
+          "favourites": 8868,
+          "siteUrl": "https://anilist.co/character/136070"
+        }
+      ]
+    },
+    "characters4": {
+      "characters": [
+        {
+          "id": 136071,
+          "name": {
+            "full": "Tengen Uzui"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b136071-99Kexnnn2PiV.png"
+          },
+          "favourites": 7384,
+          "siteUrl": "https://anilist.co/character/136071"
+        },
+        {
+          "id": 136072,
+          "name": {
+            "full": "Mitsuri Kanroji"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b136072-xVwyRUKdpybi.png"
+          },
+          "favourites": 6232,
+          "siteUrl": "https://anilist.co/character/136072"
+        },
+        {
+          "id": 137975,
+          "name": {
+            "full": "Aoi Toudou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b137975-6TH7PiLWJaqy.png"
+          },
+          "favourites": 6845,
+          "siteUrl": "https://anilist.co/character/137975"
+        },
+        {
+          "id": 139038,
+          "name": {
+            "full": "Kanao Tsuyuri"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b139038-OcOoDUyLEsRn.png"
+          },
+          "favourites": 5187,
+          "siteUrl": "https://anilist.co/character/139038"
         },
         {
           "id": 143335,
           "name": {
             "full": "Nero"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b143335-uRg1M9LnlHFS.jpg"
+          },
           "favourites": 178,
           "siteUrl": "https://anilist.co/character/143335"
+        },
+        {
+          "id": 143484,
+          "name": {
+            "full": "V"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b143484-bmtxWJFKP6GE.jpg"
+          },
+          "favourites": 118,
+          "siteUrl": "https://anilist.co/character/143484"
+        },
+        {
+          "id": 157115,
+          "name": {
+            "full": "Toge Inumaki"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b157115-kdhRYQdVhH95.png"
+          },
+          "favourites": 8951,
+          "siteUrl": "https://anilist.co/character/157115"
+        },
+        {
+          "id": 157116,
+          "name": {
+            "full": "Chousou"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b157116-2jYQf3y8NeTZ.png"
+          },
+          "favourites": 6303,
+          "siteUrl": "https://anilist.co/character/157116"
         },
         {
           "id": 218641,
           "name": {
             "full": "Shoutarou Hidari"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b218641-UB2tRuO1zEOj.png"
           },
           "favourites": 179,
           "siteUrl": "https://anilist.co/character/218641"
@@ -957,8 +1926,66 @@
           "name": {
             "full": "Phillip"
           },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b218642-67j0PigV0IZP.png"
+          },
           "favourites": 152,
           "siteUrl": "https://anilist.co/character/218642"
+        },
+        {
+          "id": 265597,
+          "name": {
+            "full": "Ryuu Terui"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b265597-jMashFXPTYWq.png"
+          },
+          "favourites": 50,
+          "siteUrl": "https://anilist.co/character/265597"
+        },
+        {
+          "id": 265598,
+          "name": {
+            "full": "Akiko Narumi"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b265598-qf6SGlQaNv3w.png"
+          },
+          "favourites": 33,
+          "siteUrl": "https://anilist.co/character/265598"
+        },
+        {
+          "id": 265599,
+          "name": {
+            "full": "Tokime"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b265599-zgut5cYYCAGH.png"
+          },
+          "favourites": 179,
+          "siteUrl": "https://anilist.co/character/265599"
+        },
+        {
+          "id": 311443,
+          "name": {
+            "full": "Yuusuke Godai"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b311443-ncXiwOSEiz86.jpg"
+          },
+          "favourites": 13,
+          "siteUrl": "https://anilist.co/character/311443"
+        },
+        {
+          "id": 339150,
+          "name": {
+            "full": "Sokichi Narumi"
+          },
+          "image": {
+            "large": "https://s4.anilist.co/file/anilistcdn/character/large/b339150-WgtxLnnNKulz.png"
+          },
+          "favourites": 16,
+          "siteUrl": "https://anilist.co/character/339150"
         }
       ]
     }

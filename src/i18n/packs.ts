@@ -1,0 +1,32 @@
+import type { GameText } from '@/data/text'
+
+export const PACKS = {
+  skip: { pt: 'Pular', en: 'Skip' },
+  opening: { pt: 'Abrindo…', en: 'Opening…' },
+  result: { pt: 'Saiu: {names}', en: 'You got: {names}' },
+  rip: { pt: 'RASG!', en: 'RIP!' },
+  clang: { pt: 'CLANG!', en: 'CLANG!' },
+  fused: { pt: 'KRAK!', en: 'KRAK!' },
+  epico: { pt: 'Épico!', en: 'Epic!' },
+  lendario: { pt: 'Lendário!', en: 'Legendary!' },
+  especial: { pt: 'Especial!', en: 'Special!' },
+  coringa: { pt: 'Coringa!', en: 'Joker!' },
+  special: { pt: 'Especial', en: 'Special' },
+  specialNote: { pt: 'Carta especial: arte laminada e {count} vezes a renda. Na fusão, o resultado também sai especial.', en: 'Special card: foil art and {count} times the income. When fused, the result is special too.' },
+  joker: { pt: 'Coringa', en: 'Joker' },
+  jokerText: { pt: 'Vale como cópia de qualquer carta na fusão.', en: 'Counts as a copy of any card when fusing.' },
+  jokerShort: { pt: 'Vale uma cópia', en: 'Counts as a copy' },
+  jokerRule: { pt: 'Para subir uma carta, use tantos coringas quanto o nível dela: 1 no nível 1, 2 no nível 2, até o nível {max}.', en: 'To level a card up, use as many jokers as its level: 1 at level 1, 2 at level 2, up to level {max}.' },
+  jokerPanel: { pt: 'Usar coringas', en: 'Use jokers' },
+  jokerCount: { pt: 'Você tem {count}.', en: 'You have {count}.' },
+  jokerNone: { pt: 'Você ainda não tem nenhum. Eles saem como carta extra em pacotes e caixas.', en: 'You have none yet. They come as an extra card in packs and boxes.' },
+  jokerNoCard: { pt: 'Nenhuma carta livre que estes coringas possam subir.', en: 'No free card these jokers can level up.' },
+  jokerUse: { pt: 'Subir com {count}', en: 'Level up with {count}' },
+  extras: {
+    pt: 'Sempre vêm {base} cartas. Em {percent}% das vezes vêm uma ou mais extras: cada uma é especial ({special}%) ou coringa ({joker}%).',
+    en: 'There are always {base} cards. {percent}% of the time one or more extras come along: each is special ({special}%) or a joker ({joker}%).',
+  },
+  sound: { pt: 'Som', en: 'Sound' },
+  soundOn: { pt: 'ligado', en: 'on' },
+  soundOff: { pt: 'desligado', en: 'off' },
+} as const satisfies Record<string, GameText>

@@ -49,8 +49,11 @@ function subscribeMotion(listener: () => void): () => void {
   return () => query.removeEventListener('change', listener)
 }
 
+/** A pessoa pediu ao sistema menos movimento. */
+export const useReducedMotion = (): boolean => useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false)
+
 export function useFightPreferences(): { readonly speed: 1 | 2; readonly calm: boolean } {
   const { speed, calm } = useSyncExternalStore(subscribe, get, () => DEFAULTS)
-  const system = useSyncExternalStore(subscribeMotion, () => motionQuery().matches, () => false)
+  const system = useReducedMotion()
   return { speed, calm: calm ?? system }
 }

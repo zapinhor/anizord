@@ -1,6 +1,8 @@
 'use client'
 
 import { useState } from 'react'
+import { play } from '@/audio/engine'
+import { coins as coinSound } from '@/audio/sounds'
 import { CLASSES, type ClassId } from '@/data/classes'
 import { RULES } from '@/data/economy'
 import { JOB_BY_ID, jobCoins, JOBS, type Job } from '@/data/jobs'
@@ -16,7 +18,10 @@ import { Button } from './button'
 import { ClassIcon } from './class-icon'
 import { ConfirmButton } from './confirm-button'
 import { ITEM_GRID, ItemCard } from './item-card'
-import { openingOf, Reveal, type Opening } from './reveal'
+import { openingOf, type Opening } from './opening'
+import { OpeningScene } from './opening-scene'
+import { cycleBoxLook } from './pack-art'
+import { PilotPhoto } from './pilot-photo'
 import { Screen } from './screen'
 import { duration, useServerNow } from './time'
 import { useAction } from './use-action'
@@ -91,7 +96,10 @@ function CrewDialog({ job, items, onClose, onStarted }: { job: Job; items: reado
                   className={`flex min-h-12 w-full cursor-pointer flex-wrap items-center justify-between gap-x-3 rounded-xl border-3 bg-ink px-3 py-1 text-left font-semibold ${index === seat ? 'border-energy' : 'border-night'}`}
                 >
                   <span className="text-soft">{t(GIGS.slot, { number: index + 1, power: t(power ? CLASSES[power].label : GIGS.anyone) })}</span>
-                  <span className="font-bold">{known?.kind === 'piloto' ? known.pilot.name : t(GIGS.empty)}</span>
+                  <span className="flex items-center gap-2 font-bold">
+                    {known?.kind === 'piloto' && <PilotPhoto pilot={known.pilot} className="size-10 rounded-lg" />}
+                    {known?.kind === 'piloto' ? known.pilot.name : t(GIGS.empty)}
+                  </span>
                 </button>
               </li>
             )
@@ -153,7 +161,10 @@ function Gigs({ game }: { game: GameState }) {
     void run(async () => {
       setNote(null)
       const { coins, items } = await act(() => rpc('finish_gig', { p_gig: gig.id }))
-      if (coins > 0) setNote(t(GIGS.paid, { count: coins }))
+      if (coins > 0) {
+        setNote(t(GIGS.paid, { count: coins }))
+        play(coinSound)
+      }
       if (items.length > 0) setOpening(openingOf(items, game.items))
     })
   const cancel = (gig: Gig) =>
@@ -209,7 +220,7 @@ function Gigs({ game }: { game: GameState }) {
           }}
         />
       )}
-      {opening && <Reveal title={t(GIGS.ready)} opening={opening} onClose={() => setOpening(null)} />}
+      {opening && <OpeningScene title={t(GIGS.ready)} wrapped={{ look: cycleBoxLook(NAV.gigs) }} opening={opening} onClose={() => setOpening(null)} />}
     </div>
   )
 }

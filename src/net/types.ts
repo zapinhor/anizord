@@ -1,15 +1,19 @@
-import type { SetId } from '@/data/sets'
+import type { PartPack, PilotPack } from '@/data/packs'
 import type { SlotId } from '@/data/slots'
 import type { RobotSnapshot } from '@/game/snapshot'
 
-export type ItemKind = 'piloto' | 'peca'
+/** Tipos que formam a coleção: rendem, vão no robô e podem ser desejados. */
+export type CardKind = 'piloto' | 'peca'
+export type ItemKind = CardKind | 'coringa'
 
-/** Item da coleção. `ref` é o id do piloto no AniList ou "set:encaixe" da peça. */
+/** Item da coleção. `ref` é o id do piloto no AniList, "set:encaixe" da peça ou "coringa". */
 export interface Item {
   readonly id: string
   readonly kind: ItemKind
   readonly ref: string
   readonly level: number
+  /** Carta especial: arte laminada e renda maior. Ausente no modo visitante, que não abre pacotes. */
+  readonly special?: boolean
   /** Item inicial ou de prêmio: não pode ser vendido nem trocado. */
   readonly bound: boolean
   /** Travado: ninguém pode pedir em troca, e não entra em fusão. */
@@ -18,7 +22,10 @@ export interface Item {
 }
 
 /** Carta sem dono definido: o que se deseja ou procura. */
-export type CardRef = Pick<Item, 'kind' | 'ref'>
+export interface CardRef {
+  readonly kind: CardKind
+  readonly ref: string
+}
 
 export interface Gig {
   readonly id: string
@@ -151,13 +158,13 @@ export interface Rpc {
   start_game: [{ p_name: string }, GameState]
   get_state: [Record<string, never>, GameState | null]
   claim_cycle: [Record<string, never>, { coins: number }]
-  open_universe: [{ p_anime: number }, Drawn]
-  open_box: [{ p_set: SetId | null }, Drawn]
+  open_pilot_pack: [{ p_pack: PilotPack['id'] }, Drawn]
+  open_part_pack: [{ p_pack: PartPack['id'] }, Drawn]
   fuse: [{ p_items: readonly string[] }, Drawn]
   open_cycle_box: [Record<string, never>, Drawn]
   set_lock: [{ p_item: string; p_locked: boolean }, null]
-  set_wish: [{ p_kind: ItemKind; p_ref: string; p_on: boolean }, null]
-  get_card: [{ p_kind: ItemKind; p_ref: string }, CardInfo]
+  set_wish: [{ p_kind: CardKind; p_ref: string; p_on: boolean }, null]
+  get_card: [{ p_kind: CardKind; p_ref: string }, CardInfo]
   start_gig: [{ p_job: string; p_items: readonly string[] }, null]
   finish_gig: [{ p_gig: string }, Drawn & { readonly coins: number }]
   cancel_gig: [{ p_gig: string }, null]

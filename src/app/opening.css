@@ -1,0 +1,198 @@
+/* Cena de abertura: pacotes, caixas e fusão. Os tempos vêm de src/ui/opening-timeline.ts, em --length. */
+
+@keyframes pack-drop {
+  from {
+    transform: translateY(-110vh) rotate(-16deg);
+  }
+  62% {
+    transform: translateY(0) rotate(3deg) scale(1.12, 0.84);
+  }
+  80% {
+    transform: translateY(-3%) rotate(-1deg) scale(0.96, 1.05);
+  }
+}
+
+@keyframes pack-charge {
+  0%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: rotate(-1deg);
+  }
+  20% {
+    transform: rotate(1.5deg) scale(1.01);
+  }
+  30% {
+    transform: rotate(-2deg) scale(1.02);
+  }
+  40% {
+    transform: translateX(3px) rotate(2.5deg) scale(1.03);
+  }
+  50% {
+    transform: translateX(-3px) rotate(-3deg) scale(1.04);
+  }
+  60% {
+    transform: translateX(4px) rotate(3.5deg) scale(1.05);
+  }
+  70% {
+    transform: translateX(-5px) rotate(-4deg) scale(1.07);
+    filter: brightness(1.15);
+  }
+  78% {
+    transform: translateX(5px) rotate(4deg) scale(1.08);
+  }
+  86% {
+    transform: translateX(-6px) rotate(-4.5deg) scale(1.1);
+    filter: brightness(1.5);
+  }
+  94% {
+    transform: translateX(6px) rotate(4.5deg) scale(1.12);
+  }
+  100% {
+    transform: scale(1.14);
+    filter: brightness(1.9);
+  }
+}
+
+@keyframes pack-lid {
+  from {
+    transform: scale(1.14);
+  }
+  to {
+    transform: translate(38%, -95vh) rotate(140deg) scale(1.14);
+  }
+}
+
+@keyframes pack-body {
+  from {
+    transform: scale(1.14);
+  }
+  35% {
+    transform: translateY(6%) scale(1.2, 1.02);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(70vh) rotate(-7deg);
+    opacity: 0;
+  }
+}
+
+/* --x e --turn dizem de que lado cada carta da fusão entra. */
+@keyframes merge-in {
+  from {
+    transform: translateX(calc(var(--x) * 4)) rotate(calc(var(--turn) * 2));
+    opacity: 0;
+  }
+  to {
+    transform: translateX(var(--x)) rotate(var(--turn));
+  }
+}
+
+@keyframes merge-charge {
+  from {
+    transform: translateX(var(--x)) rotate(var(--turn));
+  }
+  20% {
+    transform: translateX(calc(var(--x) * 0.86)) rotate(calc(var(--turn) * 0.5));
+  }
+  40% {
+    transform: translateX(calc(var(--x) * 0.96)) rotate(calc(var(--turn) * 1.1));
+    filter: brightness(1.1);
+  }
+  58% {
+    transform: translateX(calc(var(--x) * 0.84)) rotate(calc(var(--turn) * 0.4));
+  }
+  80% {
+    transform: translateX(calc(var(--x) * 1.3)) rotate(calc(var(--turn) * 1.7));
+    filter: brightness(1.5) contrast(0.8);
+  }
+  to {
+    transform: translateX(0) rotate(0) scale(0.45);
+    filter: brightness(6) contrast(0.5);
+  }
+}
+
+@keyframes card-deal {
+  from {
+    transform: translateY(18vh) rotate(var(--turn, 0deg)) scale(0.2);
+    opacity: 0;
+  }
+  70% {
+    transform: translateY(-3%) scale(1.05);
+    opacity: 1;
+  }
+}
+
+@keyframes stamp {
+  from {
+    transform: rotate(-7deg) scale(2.6);
+    opacity: 0;
+  }
+  22% {
+    transform: rotate(-7deg) scale(0.92);
+    opacity: 1;
+  }
+  32%,
+  78% {
+    transform: rotate(-7deg) scale(1);
+    opacity: 1;
+  }
+  to {
+    transform: rotate(-7deg) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes flash {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@utility scene-pack-drop {
+  animation: pack-drop var(--length) cubic-bezier(0.5, 0, 0.6, 1) both;
+}
+@utility scene-pack-charge {
+  animation: pack-charge var(--length) linear both;
+}
+@utility scene-pack-lid {
+  animation: pack-lid var(--length) cubic-bezier(0.1, 0.6, 0.5, 1) both;
+}
+@utility scene-pack-body {
+  animation: pack-body var(--length) cubic-bezier(0.4, 0, 0.8, 0.6) both;
+}
+@utility scene-merge-in {
+  animation: merge-in var(--length) cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+@utility scene-merge-charge {
+  animation: merge-charge var(--length) ease-in-out both;
+}
+@utility scene-deal {
+  animation: card-deal 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+@utility scene-stamp {
+  animation: stamp 0.95s ease-out both;
+}
+@utility scene-flash {
+  animation: flash 0.28s ease-out both;
+}
+
+/* Sem barra de rolagem da página ao lado da cena. */
+:root:has(.scene-dialog[open]) {
+  overflow: hidden;
+}
+
+/* Retícula que some para as bordas, na cor do pacote. */
+@utility scene-dots {
+  background: radial-gradient(circle, currentColor 2.6px, transparent 3px) 0 0 / 16px 16px;
+  mask-image: radial-gradient(circle at 50% 42%, #000 8%, transparent 62%);
+}
+
+@utility scene-word {
+  -webkit-text-stroke: 10px var(--color-ink);
+  paint-order: stroke fill;
+}

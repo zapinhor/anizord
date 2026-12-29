@@ -30,7 +30,7 @@ export const CARD = {
 
 export const BOX = {
   title: { pt: 'Caixa do ciclo', en: 'Cycle box' },
-  text: { pt: 'Grátis: um piloto e uma peça. Chega uma por ciclo, e cabem {count}.', en: 'Free: one pilot and one part. One arrives per cycle, up to {count}.' },
+  text: { pt: 'Grátis: {cards} cartas ou mais, entre pilotos e peças. Chega uma por ciclo, e cabem {count}.', en: 'Free: {cards} cards or more, pilots and parts. One arrives per cycle, up to {count}.' },
   open: { pt: 'Abrir caixa ({count})', en: 'Open box ({count})' },
   empty: { pt: 'Nenhuma caixa agora', en: 'No boxes right now' },
 } as const satisfies Record<string, GameText>

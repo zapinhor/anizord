@@ -12,6 +12,7 @@ import { useLang } from '@/i18n/use-lang'
 import { logout, useSession } from '@/state/session'
 import { Dialog } from './bits'
 import { NavIcon, type IconId } from './icons'
+import { SoundSwitch, useClickSound } from './sound-switch'
 
 interface Entry {
   readonly href: string
@@ -96,6 +97,7 @@ function AccountBox({ onNavigate }: { onNavigate?: () => void }) {
           {t(NAV.login)}
         </Link>
       )}
+      <SoundSwitch />
       <LanguageSwitch />
     </div>
   )
@@ -106,6 +108,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
+  useClickSound()
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
       <a href="#conteudo" className="absolute -top-20 left-2 z-50 rounded-lg bg-gold px-4 py-3 font-bold text-ink focus:top-2">

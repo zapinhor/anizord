@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './opening.css';
 
 @theme {
   --color-ink: #181324;
@@ -44,6 +45,19 @@ body {
   background:
     radial-gradient(circle, #e9cfa6 1.6px, transparent 2px) 0 0 / 11px 11px,
     var(--color-cream);
+}
+
+/* Laminado da carta especial: faixas de cor chapada que correm pela arte. */
+@utility foil {
+  background: repeating-linear-gradient(115deg, transparent 0 9%, #53ffdf 9% 13%, transparent 13% 20%, #ff93d2 20% 23%, transparent 23% 31%, #ffc01c 31% 33%, transparent 33% 40%) 0 0 / 250% 100%;
+  mix-blend-mode: overlay;
+  animation: foil 7s linear infinite;
+}
+
+@keyframes foil {
+  to {
+    background-position: 166.7% 0;
+  }
 }
 
 @utility panel {

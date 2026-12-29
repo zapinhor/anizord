@@ -3,7 +3,7 @@ import { RULES } from '@/data/economy'
 import { PILOTS } from '@/data/pilots'
 import { SET_IDS } from '@/data/sets'
 import { SLOT_IDS } from '@/data/slots'
-import type { Item } from '@/net/types'
+import type { CardKind, Item } from '@/net/types'
 
 export type MedalId = 'nenhuma' | 'bronze' | 'prata' | 'ouro' | 'diamante'
 
@@ -25,7 +25,7 @@ export interface Album {
 }
 
 /** Mesma conta de game.bonus_of, para mostrar na tela. Quem paga é o banco. */
-function albumOf(items: readonly Item[], kind: Item['kind'], refs: readonly string[], coins: number): Album {
+function albumOf(items: readonly Item[], kind: CardKind, refs: readonly string[], coins: number): Album {
   const levels = refs.map((ref) => items.reduce((best, item) => (item.kind === kind && item.ref === ref ? Math.max(best, item.level) : best), 0))
   const owned = levels.filter((level) => level > 0).length
   const level = Math.min(...levels)

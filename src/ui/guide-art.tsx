@@ -1,13 +1,13 @@
 'use client'
 
 import type { ReactNode } from 'react'
-import type { ClassId } from '@/data/classes'
+import { PILOT_BY_ID } from '@/data/pilots'
 import type { SetId } from '@/data/sets'
 import type { SlotId } from '@/data/slots'
 import type { GuideId } from '@/i18n/guide'
 import { wholeSet, type SetBySlot } from '@/render/svg'
 import { CoinIcon } from './bits'
-import { ClassBadge } from './class-icon'
+import { PilotPhoto } from './pilot-photo'
 import { PartArt, RobotArt } from './robot-art'
 
 const INK = '#181324'
@@ -25,7 +25,12 @@ function Sketch({ children, className = 'w-24 min-w-0' }: { children: ReactNode;
 const Row = ({ children }: { children: ReactNode }) => <div className="flex w-full items-center justify-center gap-2 text-ink">{children}</div>
 const Sign = ({ children }: { children: string }) => <span className="shrink-0 font-display text-4xl whitespace-nowrap">{children}</span>
 const Part = ({ set, slot }: { set: SetId; slot: SlotId }) => <PartArt set={set} slot={slot} className="w-20 min-w-0" />
-const Power = ({ id }: { id: ClassId }) => <ClassBadge id={id} className="w-14 min-w-0" />
+/** Naruto, Sasuke, Kakashi, Luffy, Killua e All Might, pelo id do AniList. */
+const FACES = { naruto: 17, sasuke: 13, kakashi: 85, luffy: 40, killua: 27, allMight: 89224 } as const
+function Face({ who }: { who: keyof typeof FACES }) {
+  const pilot = PILOT_BY_ID.get(FACES[who])
+  return pilot ? <PilotPhoto pilot={pilot} className="h-20 w-15 min-w-0 rounded-lg border-3 border-ink" /> : null
+}
 const Level = ({ value }: { value: number }) => <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-ink font-display text-xl text-gold">{value}</span>
 const Fighter = ({ set, flip = false }: { set: SetId; flip?: boolean }) => <RobotArt sets={wholeSet(set)} label="" className={`w-24 min-w-0 ${flip ? '-scale-x-100' : ''}`} />
 const Sheet = ({ children }: { children: ReactNode }) => <span className="flex h-24 w-20 shrink-0 items-center justify-center rounded-lg border-3 border-ink bg-white">{children}</span>
@@ -52,14 +57,14 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
   ),
   loja: () => (
     <Row>
-      <Power id="caos" />
-      <Power id="laser" />
+      <Face who="luffy" />
+      <Face who="killua" />
       <Part set="farol" slot="bracoDireito" />
     </Row>
   ),
   poder: () => (
     <Row>
-      <Power id="resistencia" />
+      <Face who="allMight" />
       <Sign>+</Sign>
       <Part set="guardiao" slot="bracoEsquerdo" />
     </Row>
@@ -74,9 +79,9 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
   ),
   sincronia: () => (
     <Row>
-      <Power id="velocidade" />
-      <Power id="ataque" />
-      <Power id="magia" />
+      <Face who="naruto" />
+      <Face who="sasuke" />
+      <Face who="kakashi" />
     </Row>
   ),
   par: () => (
@@ -88,9 +93,9 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
   ),
   mistura: () => (
     <Row>
-      <Power id="cura" />
-      <Power id="maldicao" />
-      <Power id="caos" />
+      <Face who="naruto" />
+      <Face who="luffy" />
+      <Face who="killua" />
       <Sign>?</Sign>
     </Row>
   ),
@@ -103,7 +108,7 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
   ),
   bicos: () => (
     <Row>
-      <Power id="velocidade" />
+      <Face who="luffy" />
       <Sketch>
         <path d="M24 28h72v42H24z" fill="#E0A066" />
         <path d="M46 28V16h28v12M24 46h72" />
@@ -172,9 +177,7 @@ const ART: Readonly<Record<GuideId, () => ReactNode>> = {
   ),
   desejo: () => (
     <Row>
-      <Sheet>
-        <Power id="laser" />
-      </Sheet>
+      <Face who="killua" />
       <Sketch>
         <path d="M60 6l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#FFC01C" />
       </Sketch>

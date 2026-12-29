@@ -7,19 +7,21 @@ export const DEFAULT_WAIT_SECONDS = 60
 const MAX_WAIT_SECONDS = 300
 const TIMEOUT_MS = 20_000
 
+/** Máximo que o AniList devolve por página. */
+const PAGE_SIZE = 50
+
+const CHARACTERS = ANIMES.flatMap(({ characters }) => characters)
+const PAGES = Array.from({ length: Math.ceil(CHARACTERS.length / PAGE_SIZE) }, (_, index) => index + 1)
+
 const QUERY = `query ($ids: [Int], $characters: [Int]) {
-  Page(perPage: 50) {
-    media(id_in: $ids) {
-      id
-      title { romaji english }
-      characters(sort: [FAVOURITES_DESC], perPage: 5) {
-        edges { node { id name { full } favourites siteUrl } }
-      }
-    }
+  Page(perPage: ${PAGE_SIZE}) {
+    media(id_in: $ids) { id title { romaji english } coverImage { extraLarge } bannerImage }
   }
-  chosen: Page(perPage: 50) {
-    characters(id_in: $characters) { id name { full } favourites siteUrl }
-  }
+${PAGES.map(
+  (page) => `  characters${page}: Page(page: ${page}, perPage: ${PAGE_SIZE}) {
+    characters(id_in: $characters, sort: [ID]) { id name { full } image { large } favourites siteUrl }
+  }`,
+).join('\n')}
 }`
 
 export interface RequestDeps {
@@ -57,7 +59,7 @@ export async function requestAniList(deps: RequestDeps = defaultDeps): Promise<u
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ query: QUERY, variables: {
           ids: ANIMES.map((anime) => anime.id),
-          characters: ANIMES.flatMap((anime) => anime.characters ?? []),
+          characters: CHARACTERS,
         },
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),

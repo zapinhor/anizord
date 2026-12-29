@@ -11,6 +11,7 @@ import type { FightReward } from '@/net/types'
 import { setsOf } from '@/render/battle/rig'
 import { Coins, Panel } from './bits'
 import { ItemFace } from './item-card'
+import { PilotPhoto } from './pilot-photo'
 import { RobotArt } from './robot-art'
 import { percentOf } from './item-details'
 
@@ -31,6 +32,7 @@ export function FightResult({ events, reward, note, children }: FightResultProps
   const { a, b } = start.robots
   const seconds = summary.seconds.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en', { maximumFractionDigits: 1 })
   const highlight = summary.sides[summary.winner].highlight
+  const star = highlight && PILOT_BY_ID.get(highlight.pilotId)
   const rows = [
     [FIGHT.damage, summary.sides.a.totalDamage, summary.sides.b.totalDamage],
     [FIGHT.fusionDamage, summary.sides.a.damage.fusao, summary.sides.b.damage.fusao],
@@ -64,8 +66,11 @@ export function FightResult({ events, reward, note, children }: FightResultProps
               ))}
             </tbody>
           </table>
-          {highlight && (
-            <p>{t(FIGHT.highlight, { name: PILOT_BY_ID.get(highlight.pilotId)?.name ?? '', slot: t(SLOT_LABELS[highlight.slot]).toLowerCase(), percent: percentOf(highlight.share) })}</p>
+          {highlight && star && (
+            <div className="flex items-center gap-3">
+              <PilotPhoto pilot={star} className="h-20 w-15 shrink-0 rounded-lg" />
+              <p>{t(FIGHT.highlight, { name: star.name, slot: t(SLOT_LABELS[highlight.slot]).toLowerCase(), percent: percentOf(highlight.share) })}</p>
+            </div>
           )}
         </Panel>
         {note}

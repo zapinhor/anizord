@@ -4,11 +4,12 @@ import { LocalDb } from '../../scripts/lib/local-db'
 
 export interface ItemRow {
   id: string
-  kind: 'piloto' | 'peca'
+  kind: 'piloto' | 'peca' | 'coringa'
   ref: string
   level: number
   bound: boolean
   locked: boolean
+  special: boolean
   busy: 'leilao' | 'robo' | 'bico' | null
 }
 
@@ -23,6 +24,9 @@ export interface State {
   wishes: { kind: string; ref: string }[]
   gigs: { id: string; job: string; level: number; endsAt: number }[]
 }
+
+/** Carta que vem além das 5: especial ou coringa, sempre livre. */
+export const isExtra = (item: ItemRow) => (item.kind === 'coringa' ? !item.special : item.special)
 
 /** Banco novo com o relógio na mão do teste. */
 export async function openDb() {
@@ -40,8 +44,8 @@ export async function openDb() {
       id,
       call: <T = unknown>(fn: string, args?: Record<string, unknown>) => db.rpc(id, fn, args) as Promise<T>,
       state: () => db.rpc(id, 'get_state') as Promise<State>,
-      give: async (kind: ItemRow['kind'], ref: string, level = 1, bound = false) => {
-        const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, $5) as id', [id, kind, ref, level, bound])
+      give: async (kind: ItemRow['kind'], ref: string, level = 1, bound = false, special = false) => {
+        const { rows } = await db.pg.query<{ id: string }>('select game.give_item($1, $2, $3, $4, $5, $6) as id', [id, kind, ref, level, bound, special])
         const row = rows[0]
         if (!row) throw new Error('item não criado')
         return row.id

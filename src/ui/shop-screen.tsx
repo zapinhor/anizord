@@ -1,38 +1,36 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
-import { ANIMES } from '@/data/animes'
-import { drawOdds, RULES, UNIVERSE_COUNT } from '@/data/economy'
-import { PILOTS } from '@/data/pilots'
-import { RARITIES } from '@/data/rarities'
-import { SET_IDS, SETS, type SetId } from '@/data/sets'
-import { SLOT_IDS } from '@/data/slots'
+import { RULES } from '@/data/economy'
+import { PART_PACKS, PILOT_PACKS, partWeights, pilotsOfPack, type PartPack, type PilotPack } from '@/data/packs'
 import { COLLECTION, SHOP } from '@/i18n/collection'
 import { NAV } from '@/i18n/ui'
 import { useLang } from '@/i18n/use-lang'
 import { rpc } from '@/net/rpc'
-import type { Drawn, GameState, Item } from '@/net/types'
-import { wholeSet, type SetBySlot } from '@/render/svg'
+import type { Drawn, GameState } from '@/net/types'
 import { act } from '@/state/session'
 import { CoinIcon, ErrorNote } from './bits'
 import { Button } from './button'
-import { ClassBadge, ClassIcon } from './class-icon'
-import { percentOf } from './item-details'
-import { openingOf, Reveal, type Opening } from './reveal'
-import { RobotArt } from './robot-art'
+import { PartOdds, PilotOdds } from './odds-dialog'
+import { openingOf, type Opening } from './opening'
+import { OpeningScene } from './opening-scene'
+import { PackArt, partPackLook, pilotPackLook, type PackLook } from './pack-art'
 import { Screen } from './screen'
 import { Tabs } from './tabs'
 import { useAction } from './use-action'
 
-interface Purchase {
+/** Um pacote ou caixa à venda, já com tudo que a vitrine mostra. */
+interface Offer {
+  readonly id: string
   readonly title: string
+  readonly text: string
+  readonly note: string
   readonly price: number
+  readonly look: PackLook
+  readonly refs: readonly string[]
   readonly open: () => Promise<Drawn>
+  readonly odds: (onClose: () => void) => ReactNode
 }
-
-type Buy = (purchase: Purchase) => void
-
-const MIXED: SetBySlot = { cabeca: 'farol', tronco: 'socorro', bracoDireito: 'curinga', bracoEsquerdo: 'campanario', pernas: 'espectro' }
 
 function PriceButton({ price, coins, busy, label, onClick }: { price: number; coins: number; busy: boolean; label: string; onClick: () => void }) {
   const { t } = useLang()
@@ -50,117 +48,93 @@ function PriceButton({ price, coins, busy, label, onClick }: { price: number; co
   )
 }
 
-function UniverseOdds({ animeId, items }: { animeId: number; items: readonly Item[] }) {
-  const { t } = useLang()
-  const pilots = PILOTS.filter((pilot) => pilot.animeId === animeId)
-  const odds = drawOdds(pilots)
-  const owned = new Set(items.map(({ ref }) => ref))
-  return (
-    <details>
-      <summary className="flex min-h-11 cursor-pointer items-center font-bold text-gold underline underline-offset-4">{t(SHOP.odds)}</summary>
-      <p className="text-soft">{UNIVERSE_COUNT.map((option) => t(SHOP.oddsCount, option)).join('. ')}.</p>
-      <p className="mt-2">{t(SHOP.oddsNote)}</p>
-      <ul>
-        {pilots.map((pilot) => (
-          <li key={pilot.id} className="flex items-center gap-2 border-t-2 border-night py-1.5">
-            <ClassIcon id={pilot.classId} className={`size-5 ${owned.has(String(pilot.id)) ? 'text-energy' : 'text-line'}`} />
-            <span className="flex-1 leading-tight">
-              {pilot.name} <span className="text-soft">{t(RARITIES[pilot.rarity].label)}</span>
-            </span>
-            <span className="font-bold tabular-nums">{percentOf(odds.get(pilot.id) ?? 0)}%</span>
-          </li>
-        ))}
-      </ul>
-    </details>
-  )
+interface ShelfProps {
+  readonly offers: readonly Offer[]
+  readonly game: GameState
+  readonly busy: boolean
+  readonly buy: (offer: Offer) => void
 }
 
-function Universes({ game, busy, buy }: { game: GameState; busy: boolean; buy: Buy }) {
+/** O primeiro da lista vai em destaque; os outros, em grade. */
+function Shelf({ offers, game, busy, buy }: ShelfProps) {
   const { t } = useLang()
+  const [odds, setOdds] = useState<Offer | null>(null)
+  const owned = new Set(game.items.map(({ ref }) => ref))
   return (
-    <ul className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      {ANIMES.map(({ id, label }) => {
-        const pilots = PILOTS.filter(({ animeId }) => animeId === id)
-        const count = pilots.filter((pilot) => game.items.some(({ ref }) => ref === String(pilot.id))).length
-        return (
-          <li key={id} className="panel overflow-hidden">
-            <div className="halftone flex justify-center gap-2 px-3 py-6 text-ink">
-              {pilots.map((pilot) => (
-                <ClassBadge key={pilot.id} id={pilot.classId} className="size-12" />
-              ))}
-            </div>
-            <div className="flex flex-col gap-3 p-4">
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="font-display text-2xl leading-tight">{label}</h2>
-                <span className="font-bold text-soft tabular-nums">{t(COLLECTION.owned, { count, total: pilots.length })}</span>
+    <>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
+        {offers.map((offer, index) => {
+          const main = index === 0
+          return (
+            <li key={offer.id} className={`panel group flex gap-3 p-3 sm:p-4 ${main ? 'col-span-full items-center sm:gap-8' : 'flex-col'}`}>
+              <button
+                type="button"
+                aria-label={`${t(SHOP.odds)}: ${offer.title}`}
+                onClick={() => setOdds(offer)}
+                className={`cursor-pointer transition-transform duration-200 group-hover:-translate-y-1 group-hover:-rotate-2 ${main ? 'w-36 shrink-0 sm:w-56' : 'mx-auto w-full max-w-44'}`}
+              >
+                <PackArt look={offer.look} />
+              </button>
+              <div className={`flex min-w-0 flex-1 flex-col gap-2 ${main ? 'max-w-md' : ''}`}>
+                <h2 className={`font-display leading-tight ${main ? 'text-3xl sm:text-5xl' : 'sr-only'}`}>{offer.title}</h2>
+                <p className="leading-snug">{offer.text}</p>
+                {main && <p className="text-soft">{offer.note}</p>}
+                <p className="font-bold text-soft tabular-nums">{t(COLLECTION.owned, { count: offer.refs.filter((ref) => owned.has(ref)).length, total: offer.refs.length })}</p>
+                <div className="mt-auto flex flex-col">
+                  <PriceButton price={offer.price} coins={game.player.coins} busy={busy} label={t(SHOP.open)} onClick={() => buy(offer)} />
+                  <button type="button" onClick={() => setOdds(offer)} className="min-h-11 cursor-pointer font-bold text-gold underline underline-offset-4">
+                    {t(SHOP.odds)}
+                  </button>
+                </div>
               </div>
-              <PriceButton
-                price={RULES.universePrice}
-                coins={game.player.coins}
-                busy={busy}
-                label={t(SHOP.open)}
-                onClick={() => buy({ title: label, price: RULES.universePrice, open: () => rpc('open_universe', { p_anime: id }) })}
-              />
-              <UniverseOdds animeId={id} items={game.items} />
-            </div>
-          </li>
-        )
-      })}
-    </ul>
+            </li>
+          )
+        })}
+      </ul>
+      {odds?.odds(() => setOdds(null))}
+    </>
   )
 }
 
-function BoxCard({ title, text, sets, footer, children }: { title: string; text: string; sets: SetBySlot; footer?: string; children: ReactNode }) {
-  return (
-    <li className="panel flex flex-col overflow-hidden">
-      <div className="halftone flex justify-center">
-        <RobotArt sets={sets} label="" className="w-44" />
-      </div>
-      <div className="flex flex-1 flex-col gap-2 p-4">
-        <h2 className="font-display text-2xl leading-tight">{title}</h2>
-        <p>{text}</p>
-        {footer && <p className="text-soft">{footer}</p>}
-        <div className="mt-auto pt-1">{children}</div>
-      </div>
-    </li>
-  )
-}
-
-function Boxes({ game, busy, buy }: { game: GameState; busy: boolean; buy: Buy }) {
+function useOffers(game: GameState) {
   const { t } = useLang()
-  const boxButton = (set: SetId | null, title: string) => {
-    const price = set ? RULES.setBoxPrice : RULES.mixedBoxPrice
-    return <PriceButton price={price} coins={game.player.coins} busy={busy} label={t(SHOP.open)} onClick={() => buy({ title, price, open: () => rpc('open_box', { p_set: set }) })} />
-  }
-  return (
-    <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-      <BoxCard title={t(SHOP.mixedBox)} text={t(SHOP.mixedBoxText)} sets={MIXED}>
-        {boxButton(null, t(SHOP.mixedBox))}
-      </BoxCard>
-      {SET_IDS.map((set) => {
-        const title = t(SHOP.setBox, { name: t(SETS[set].label) })
-        const count = SLOT_IDS.filter((slot) => game.items.some(({ ref }) => ref === `${set}:${slot}`)).length
-        return (
-          <BoxCard key={set} title={title} text={t(SHOP.setBoxText)} footer={`${t(COLLECTION.owned, { count, total: SLOT_IDS.length })}. ${t(SETS[set].lore)}`} sets={wholeSet(set)}>
-            {boxButton(set, title)}
-          </BoxCard>
-        )
-      })}
-    </ul>
-  )
+  const pilotOffer = (pack: PilotPack): Offer => ({
+    id: pack.id,
+    title: t(pack.label),
+    text: t(pack.text),
+    note: t(SHOP.packNote, { count: RULES.cardsPerPack }),
+    price: pack.id === 'geral' ? RULES.pilotPackPrice : RULES.powerPackPrice,
+    look: pilotPackLook(pack),
+    refs: pilotsOfPack(pack.id).map(({ id }) => String(id)),
+    open: () => rpc('open_pilot_pack', { p_pack: pack.id }),
+    odds: (onClose) => <PilotOdds pack={pack} items={game.items} onClose={onClose} />,
+  })
+  const partOffer = (pack: PartPack): Offer => ({
+    id: pack.id,
+    title: t(pack.label),
+    text: t(pack.text),
+    note: t(SHOP.boxNote, { count: RULES.cardsPerPack }),
+    price: pack.id === 'geral' ? RULES.partPackPrice : RULES.statPackPrice,
+    look: partPackLook(pack),
+    refs: partWeights(pack).map(({ ref }) => ref),
+    open: () => rpc('open_part_pack', { p_pack: pack.id }),
+    odds: (onClose) => <PartOdds pack={pack} items={game.items} onClose={onClose} />,
+  })
+  return { pilotos: PILOT_PACKS.map(pilotOffer), pecas: PART_PACKS.map(partOffer) }
 }
 
 function Shop({ game }: { game: GameState }) {
   const { t } = useLang()
   const { run, busy, error } = useAction()
-  const [view, setView] = useState<'universos' | 'caixas'>('universos')
-  const [result, setResult] = useState<{ purchase: Purchase; opening: Opening; round: number } | null>(null)
+  const [view, setView] = useState<'pilotos' | 'pecas'>('pilotos')
+  const [result, setResult] = useState<{ offer: Offer; opening: Opening; round: number } | null>(null)
+  const offers = useOffers(game)
 
-  const buy: Buy = (purchase) => {
+  const buy = (offer: Offer) => {
     const before = game.items
     void run(async () => {
-      const { items } = await act(purchase.open)
-      setResult((last) => ({ purchase, opening: openingOf(items, before), round: (last?.round ?? 0) + 1 }))
+      const { items } = await act(offer.open)
+      setResult((last) => ({ offer, opening: openingOf(items, before), round: (last?.round ?? 0) + 1 }))
     })
   }
 
@@ -171,19 +145,19 @@ function Shop({ game }: { game: GameState }) {
         value={view}
         onChange={setView}
         options={[
-          { id: 'universos', label: t(SHOP.universes) },
-          { id: 'caixas', label: t(SHOP.boxes) },
+          { id: 'pilotos', label: t(SHOP.packs) },
+          { id: 'pecas', label: t(SHOP.boxes) },
         ]}
       />
-      <p className="text-lg">{t(view === 'universos' ? SHOP.universeNote : SHOP.boxNote)}</p>
       <ErrorNote error={error} />
-      {view === 'universos' ? <Universes game={game} busy={busy} buy={buy} /> : <Boxes game={game} busy={busy} buy={buy} />}
+      <Shelf key={view} offers={offers[view]} game={game} busy={busy} buy={buy} />
       {result && (
-        <Reveal key={result.round} title={`${t(SHOP.cameOut)}: ${result.purchase.title}`} opening={result.opening} onClose={() => setResult(null)}>
+        <OpeningScene key={result.round} title={result.offer.title} wrapped={{ look: result.offer.look }} opening={result.opening} onClose={() => setResult(null)}>
+          <ErrorNote error={error} />
           <div className="min-w-56">
-            <PriceButton price={result.purchase.price} coins={game.player.coins} busy={busy} label={t(SHOP.openAgain)} onClick={() => buy(result.purchase)} />
+            <PriceButton price={result.offer.price} coins={game.player.coins} busy={busy} label={t(SHOP.openAgain)} onClick={() => buy(result.offer)} />
           </div>
-        </Reveal>
+        </OpeningScene>
       )}
     </div>
   )
