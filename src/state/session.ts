@@ -111,11 +111,11 @@ export async function refresh(): Promise<void> {
 }
 
 /** Faz uma ação no banco e atualiza a tela. Se a sessão caiu, volta para o login. */
-export async function act<T>(action: () => Promise<T>): Promise<T> {
+export async function act<T>(action: () => Promise<T>, thenRefresh = true): Promise<T> {
   try {
     const result = await action()
     // A ação já valeu: se só a atualização falhar, a próxima corrige.
-    await refresh().catch(() => undefined)
+    if (thenRefresh) await refresh().catch(() => undefined)
     return result
   } catch (error) {
     if (codeOf(error) === 'sem-login') update({ phase: 'fora', game: null })
@@ -128,8 +128,9 @@ const isGuest = () => session.phase === 'convidado'
 export const saveRobot = (name: string, slots: SlotItems) =>
   act(async () => (isGuest() ? guestSaveRobot(name, slots) : rpc('save_robot', { p_name: name, p_slots: slots })))
 
+/** Não atualiza a tela: os troféus da derrota já saíram no banco, e mostrar isso agora daria um susto. */
 export const startFight = (stage: number | null): Promise<FightStart> =>
-  act(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })))
+  act(async () => (isGuest() ? guestStartFight(stage) : rpc('start_fight', { p_stage: stage })), false)
 
 export const finishFight = (id: string, won: boolean): Promise<FightReward> =>
   act(async () => (isGuest() ? guestFinishFight(id, won) : rpc('finish_fight', { p_fight: id, p_won: won })))
